@@ -127,6 +127,14 @@ main>section{position:relative;min-height:100vh;min-height:100svh;overflow:hidde
 .js .por-f img{opacity:0;transition:opacity 1s ease}
 .js .por-f img.cargada{opacity:1}
 .por-v{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.95) 0%,rgba(13,13,13,.66) 28%,rgba(13,13,13,.16) 56%,rgba(13,13,13,0) 70%),linear-gradient(to bottom,rgba(13,13,13,.62) 0%,rgba(13,13,13,0) 22%)}
+@media (hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .por-f img{animation:porpar linear both;animation-timeline:scroll(root);animation-range:0vh 100vh}
+    .por-c{animation:porsale linear both;animation-timeline:scroll(root);animation-range:0vh 65vh}
+  }
+}
+@keyframes porpar{to{transform:translate3d(0,30vh,0) scale(1.06)}}
+@keyframes porsale{to{opacity:0;transform:translate3d(0,-9vh,0)}}
 .por-c{position:relative;z-index:2;width:100%;padding:0 var(--mx) clamp(36px,7vh,84px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px 56px}
 .por-h{font-size:clamp(64px,min(12.5vw,21vh),232px);font-weight:230;line-height:.82;margin-left:-.03em}
 .por-c .k{margin-bottom:clamp(12px,2vh,22px)}
@@ -742,6 +750,9 @@ main>section{position:relative;min-height:100vh;min-height:100svh;overflow:hidde
   function $$(s,c){return [].slice.call((c||d).querySelectorAll(s));}
   var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var movil=/Android.*Mobile|iPhone|iPod|Windows Phone/.test(navigator.userAgent);
+  /* En pantallas táctiles el scroll va por su cuenta y un transform puesto desde JS llega un
+     fotograma tarde: la foto de portada daba tirones. Ahí la mueve el CSS (animation-timeline) */
+  var tactil=window.matchMedia&&matchMedia('(hover: none) and (pointer: coarse)').matches;
   var secciones=$$('main > section');
   var Y=new Date().getFullYear();
   $$('.ano').forEach(function(e){e.textContent=Y;});
@@ -835,30 +846,34 @@ main>section{position:relative;min-height:100vh;min-height:100svh;overflow:hidde
   function lim(v,a,b){return Math.max(a,Math.min(b,v));}
   function mueve(){
     pend=false;var vh=innerHeight,y=window.scrollY,r,p;
+    if(quieto){cab.classList.toggle('fija',y>24);return;}
+    /* primero todas las medidas y después todos los cambios: así el navegador no recalcula estilos a mitad de fotograma */
+    var rp=pars.map(function(f){return f.getBoundingClientRect();}),
+        rg=gls.map(function(g){return g.getBoundingClientRect();}),
+        rPr=prSec.getBoundingClientRect(),rEq=eqSec.getBoundingClientRect(),rLl=llSec.getBoundingClientRect();
     cab.classList.toggle('fija',y>24);
-    if(quieto)return;
-    if(y<vh*1.2&&!h.classList.contains('arranca')){
+    if(!tactil&&y<vh*1.2&&!h.classList.contains('arranca')){
       porImg.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0) scale('+(1+y/vh*.06).toFixed(4)+')';
       porC.style.opacity=lim(1-y/(vh*.65),0,1).toFixed(3);
       porC.style.transform='translate3d(0,'+(-y*.14).toFixed(1)+'px,0)';
     }
-    pars.forEach(function(f){
-      r=f.getBoundingClientRect();if(r.bottom<-60||r.top>vh+60)return;
+    pars.forEach(function(f,i){
+      r=rp[i];if(r.bottom<-60||r.top>vh+60)return;
       var off=lim((r.top+r.height*.5-vh*.5)/vh,-1,1);
       f.firstElementChild.style.setProperty('--py',(off*-4.6).toFixed(2)+'%');
     });
-    gls.forEach(function(g){
-      r=g.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+    gls.forEach(function(g,i){
+      r=rg[i];if(r.bottom<0||r.top>vh)return;
       g.style.setProperty('--g',lim(1-(r.top+r.height*.5)/vh,0,1).toFixed(3));
     });
-    r=prSec.getBoundingClientRect();
+    r=rPr;
     if(r.bottom>0&&r.top<vh){
       p=lim((vh*.9-r.top)/(vh*.9),0,1);
       prL.forEach(function(l,i){l.style.setProperty('--f',lim(p*4-i,0,1).toFixed(3));});
     }
-    r=eqSec.getBoundingClientRect();
+    r=rEq;
     if(r.bottom>0&&r.top<vh){p=(vh-r.top)/(vh+r.height);ano.style.setProperty('--ax',((.5-p)*innerWidth*.22).toFixed(1)+'px');}
-    r=llSec.getBoundingClientRect();
+    r=rLl;
     if(r.bottom>0&&r.top<vh){p=(vh-r.top)/(vh+r.height);capa.style.transform='translate3d(0,'+((.5-p)*70).toFixed(1)+'px,0)';}
   }
   function pide(){if(!pend){pend=true;requestAnimationFrame(mueve);}}
