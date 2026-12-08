@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clínica Dental Vara Sobrino · Dentista en Leganés</title>
+<meta name="description" content="Clínica dental familiar en Leganés: ortodoncia, implantes, estética dental, endodoncia, prótesis y periodoncia. Av. Rey Juan Carlos I, 59, junto al metro El Carrascal. Cita por WhatsApp o en el 917 03 42 36.">
+<meta name="theme-color" content="#1C1D20">
+<!--s--><link rel="preload" as="font" type="font/woff2" href="assets/fonts/Red-Hat-Display.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 901px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 900px)" fetchpriority="high"><!--/s-->
+<script>
+(function(){
+  var h=document.documentElement;
+  h.classList.add('js');
+  if('scrollRestoration' in history){history.scrollRestoration='manual';}
+  var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!quieto&&!location.hash){h.classList.add('entra');}
+  document.addEventListener('DOMContentLoaded',function(){
+    if(!window.__animOk){h.classList.remove('js','entra','arranca');}
+  });
+})();
+</script>
+<style>
+@font-face{font-family:"RHD";font-style:normal;font-weight:300 500;font-display:swap;src:url(assets/fonts/Red-Hat-Display.woff2) format("woff2")}
+@font-face{font-family:"RHT";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/Red-Hat-Text.woff2) format("woff2")}
+:root{
+  --blanco:#FFFFFF;--hielo:#EEF3F5;--bruma:#DCE5EA;--tinta:#1C1D20;--gris:#56626B;--gris2:#86929A;
+  --cian:#00A5CF;--cian-o:#00789A;
+  --linea:rgba(28,29,32,.12);--linea2:rgba(28,29,32,.22);
+  --disp:"RHD","Red Hat Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --txt:"RHT","Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mx:clamp(20px,4.2vw,68px);
+  --rb:58px;--rt:34px;--cab:92px;
+  --perfil:5px;
+  --curva:cubic-bezier(.7,0,.2,1);
+  --sale:cubic-bezier(.16,1,.3,1);
+}
+@media (max-width:900px){:root{--rb:52px;--rt:26px;--cab:78px;--perfil:4px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--blanco);color:var(--tinta);-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html{overflow-x:clip}}
+body{font:400 16px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@supports (overflow:clip){body{overflow-x:clip}}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--cian);outline-offset:3px}
+.k{font:500 11px/1.4 var(--txt);letter-spacing:.2em;text-transform:uppercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.salta{position:fixed;left:12px;top:-60px;z-index:90;background:var(--tinta);color:#fff;padding:10px 16px;font-size:14px}
+.salta:focus{top:12px}
+
+/* ---------- Rótulo: banda negra de la fachada + franja esmerilada con las cinco secciones ---------- */
+.rot{position:fixed;left:0;right:0;top:0;z-index:40;transition:transform .8s var(--sale)}
+.rot-b{height:var(--rb);background:var(--tinta);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--mx)}
+.v-menu{justify-self:start;gap:12px}
+.ham{display:flex;flex-direction:column;gap:4px;width:18px;flex:none}
+.ham i{display:block;height:1.5px;background:currentColor;transform-origin:left;transition:transform .45s var(--sale)}
+.ham i:nth-child(2){background:var(--cian);transform:scaleX(.66)}
+@media (hover:hover){
+  .v-menu:hover .ham i:nth-child(1){transform:scaleX(.66)}
+  .v-menu:hover .ham i:nth-child(2){transform:none}
+  .v-menu:hover .ham i:nth-child(3){transform:scaleX(.8)}
+}
+.rot-logo{display:flex;align-items:center;gap:14px;height:36px;color:#fff;transition:opacity .5s ease,transform .5s var(--sale)}
+.rot-logo svg{display:block;height:100%;width:auto;--lc:#fff}
+.rot-n{font:400 13px/1 var(--disp);letter-spacing:.36em;text-transform:uppercase;margin-right:-.36em}
+.rot.portada .rot-logo{opacity:0;transform:translateY(6px);pointer-events:none}
+.rot-cita{justify-self:end}
+.rot-t{height:var(--rt);display:flex;border-bottom:1px solid var(--linea2)}
+.sg{flex:1;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(240,244,246,.88);-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);border-left:1px solid rgba(28,29,32,.12);color:#3C474F;font:500 11.5px/1 var(--txt);letter-spacing:.18em;text-transform:uppercase;transition:color .4s ease,background-color .4s ease}
+.sg:first-child{border-left:0}
+.sg .n{color:#76828A}
+.sg::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--cian);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--sale)}
+.sg.actual{color:var(--tinta);background:rgba(255,255,255,.97)}
+.sg.actual .n{color:var(--cian-o)}
+.sg.actual::after{transform:scaleX(1)}
+@media (hover:hover){.sg:hover{color:var(--tinta);background:rgba(255,255,255,.95)}}
+@media (max-width:900px){
+  .rot-b{grid-template-columns:auto 1fr auto;gap:12px}
+  .rot-logo{justify-self:center;height:30px;gap:10px}
+  .rot-n{font-size:11px;letter-spacing:.26em;margin-right:-.26em}
+  .sg .t{display:none}
+  .sg{font-size:11px}
+  .v-menu{padding:0 12px;gap:9px}
+}
+@media (max-width:420px){.rot-logo{height:27px}}
+@media (max-width:400px){.rot-n{display:none}}
+
+/* ---------- Botones: una escarcha cruza al pasar ---------- */
+.bt{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border:1px solid var(--tinta);font:500 13px/1 var(--txt);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+.bt::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,.75) 52%,transparent 100%);transform:translateX(-120%) skewX(-12deg);pointer-events:none}
+.bt.lleno{background:var(--tinta);color:#fff}
+.bt.lleno::after{background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.16) 45%,rgba(255,255,255,.28) 52%,transparent 100%)}
+.bt .p{width:7px;height:7px;border-radius:50%;background:var(--cian);flex:none}
+.bt.cl{border-color:rgba(255,255,255,.55);color:#fff;height:38px;padding:0 16px;font-size:11.5px}
+.bt.cl .p{width:6px;height:6px}
+@media (hover:hover){
+  .bt:hover::after{transform:translateX(260%) skewX(-12deg);transition:transform .9s var(--sale)}
+  .bt:hover{background:var(--hielo)}
+  .bt.lleno:hover{background:#2A2C30}
+  .bt.cl:hover{background:rgba(255,255,255,.1);border-color:#fff}
+}
+@media (max-width:420px){.bt.cl .tx{display:none}.bt.cl{padding:0 13px}}
+
+/* ---------- Fotos: la nítida y, encima, su gemela empañada (el cristal esmerilado) ---------- */
+.ft{position:relative;overflow:hidden;background:var(--ph,var(--bruma)) center/cover no-repeat}
+.ft-m,.ft-e{position:absolute;inset:0}
+.ft-m{transform:translate3d(0,var(--py,0%),0);will-change:transform}
+.ft-e{transform:scale(1.08);transition:transform 1.6s var(--sale)}
+.ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ft .nit{opacity:0;transition:opacity .9s ease}
+.ft .nit.cargada{opacity:1}
+.vh{position:absolute;inset:0;pointer-events:none}
+.vh::after{content:"";position:absolute;inset:0;background:rgba(246,249,250,.4)}
+.ft .vh{clip-path:inset(var(--vt,62%) 0 var(--vb,0%) 0);-webkit-clip-path:inset(var(--vt,62%) 0 var(--vb,0%) 0);transition:clip-path 1.25s var(--curva) .15s,-webkit-clip-path 1.25s var(--curva) .15s}
+.js .pre .ft .vh{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}
+.js .pre .ft-e{transform:scale(1.14)}
+.marco{border:var(--perfil) solid var(--tinta)}
+
+/* ---------- Entradas al asomar ---------- */
+.rv{transition:opacity .9s ease,transform .9s var(--sale);transition-delay:calc(var(--d,0) * 120ms)}
+.js .pre .rv{opacity:0;transform:translateY(14px)}
+
+/* ---------- Secciones ---------- */
+main>section{position:relative;min-height:100vh;min-height:100svh;border-top:1px solid var(--linea)}
+main>section:first-child{border-top:0}
+.pad{padding:calc(var(--cab) + clamp(26px,6vh,64px)) var(--mx) clamp(28px,6vh,64px)}
+.ceja{display:flex;gap:14px;align-items:baseline;color:var(--gris)}
+.ceja .n{color:var(--cian-o)}
+h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,52px);line-height:1.06;margin-top:16px}
+h2 em,h1 em{font-style:normal;color:var(--cian-o)}
+.lead{color:var(--gris);max-width:44ch;margin-top:16px;font-size:clamp(15px,1.15vw,17px)}
+@media (max-width:900px){.pad{padding:calc(var(--cab) + 18px) var(--mx) 22px}}
+
+/* 01 · Portada */
+.por{height:100vh;height:100svh;min-height:500px;overflow:hidden;background:var(--hielo);--panel:inset(0 56% 0 0);--n:0}
+.por-f{position:absolute;inset:0;will-change:transform}
+.por-f .ft-e{transform:none}
+.por-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.por .vh{z-index:1;clip-path:inset(0 calc(56% - 56% * var(--n)) 0 0);-webkit-clip-path:inset(0 calc(56% - 56% * var(--n)) 0 0);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 17%,transparent 17%,transparent 18.1%,#000 18.1%,#000 90%,transparent 90%,transparent 91.1%,#000 91.1%);
+  mask-image:linear-gradient(to bottom,#000 0,#000 17%,transparent 17%,transparent 18.1%,#000 18.1%,#000 90%,transparent 90%,transparent 91.1%,#000 91.1%)}
+.por .vh::after{background:rgba(247,250,251,.5)}
+.por-perfil{position:absolute;z-index:2;top:0;bottom:0;left:44%;width:var(--perfil);background:var(--tinta);opacity:calc(1 - var(--n))}
+.rasqueta{display:none}
+.por-c{position:absolute;z-index:3;left:var(--mx);width:calc(44% - var(--mx) - clamp(24px,3.4vw,56px));top:var(--cab);bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:4vh}
+.por-logo{width:min(400px,100%);--lc:var(--cian)}
+.por-logo svg{display:block;width:100%;height:auto}
+.por h1{font-size:clamp(30px,3.3vw,50px);line-height:1.08;margin-top:clamp(22px,4.4vh,44px)}
+.por .lead{color:#3F4A52;margin-top:14px}
+.por-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,3.6vh,32px)}
+.ahora{display:inline-flex;align-items:center;gap:10px;color:var(--gris)}
+.ahora i{width:7px;height:7px;border-radius:50%;background:var(--gris2)}
+.ahora.on i{background:#2BA84A;box-shadow:0 0 0 4px rgba(43,168,74,.16)}
+.por .ahora{margin-top:18px}
+@media (max-width:900px){
+  .por-f img{object-position:50% 30%}
+  .por .vh{clip-path:inset(calc(40% - 40% * var(--n)) 0 0 0);-webkit-clip-path:inset(calc(40% - 40% * var(--n)) 0 0 0);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 96%,transparent 96%,transparent 96.8%,#000 96.8%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 96%,transparent 96%,transparent 96.8%,#000 96.8%)}
+  .por-perfil{left:0;right:0;top:40%;bottom:auto;width:auto;height:var(--perfil)}
+  .por-c{left:var(--mx);right:var(--mx);width:auto;top:calc(40% + 24px);bottom:16px;justify-content:flex-start;padding-bottom:0}
+  .por-logo{width:min(230px,62%)}
+  .por h1{font-size:clamp(24px,6.4vw,32px);margin-top:14px}
+  .por .lead{font-size:14px;line-height:1.5;margin-top:8px}
+  .por-b{gap:10px;margin-top:14px;flex-wrap:nowrap}
+  .por-b .bt{height:46px;padding:0 14px;flex:1 1 auto;font-size:12px}
+  .por .ahora{margin-top:12px}
+}
+@media (max-width:900px) and (max-height:640px){.por .lead{display:none}.por-logo{width:min(190px,52%)}}
+
+/* 02 · Tratamientos */
+.tr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:center}
+.tr-f{grid-column:1/6;height:min(72vh,720px);--vt:58%;--vb:26%}
+.tr-f .vh{transition:clip-path .8s var(--curva),-webkit-clip-path .8s var(--curva)}
+.tr-banda{position:absolute;z-index:2;left:0;right:0;top:var(--vt);height:calc(100% - var(--vt) - var(--vb));display:flex;align-items:center;padding:0 clamp(16px,2vw,28px);transition:top .8s var(--curva),height .8s var(--curva)}
+.tr-banda span{font:400 clamp(13px,1.05vw,15px)/1 var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--tinta);transition:opacity .3s ease}
+.tr-c{grid-column:7/13}
+.tr-l{list-style:none;margin-top:clamp(18px,3.6vh,34px);border-top:1px solid var(--linea)}
+.tr-l li{border-bottom:1px solid var(--linea)}
+.tr-l a{position:relative;overflow:hidden;display:grid;grid-template-columns:40px auto minmax(0,1fr);align-items:baseline;column-gap:16px;padding:clamp(10px,1.7vh,16px) 4px}
+.tr-l a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,243,245,0) 0%,rgba(238,243,245,1) 40%,rgba(238,243,245,1) 100%);transform:translateX(-101%);transition:transform .6s var(--sale)}
+.tr-l .n,.tr-l .nm,.tr-l .ds,.tr-l .ir{position:relative}
+.tr-l .n{font:500 11px/1 var(--txt);letter-spacing:.14em;color:var(--gris2)}
+.tr-l .nm{font:400 clamp(18px,1.55vw,22px)/1.2 var(--disp);white-space:nowrap;transition:color .35s ease,transform .5s var(--sale)}
+.tr-l .ds{grid-row:1;grid-column:3;justify-self:end;text-align:right;color:var(--gris);font-size:13.5px;line-height:1.35;transition:opacity .3s ease,transform .45s var(--sale)}
+.tr-l .ir{position:absolute;right:4px;top:50%;margin-top:-6px;font:500 10.5px/12px var(--txt);letter-spacing:.18em;text-transform:uppercase;color:var(--cian-o);opacity:0;transform:translateX(10px);transition:opacity .35s ease,transform .45s var(--sale)}
+@media (hover:hover){
+  .tr-l a:hover::before{transform:translateX(0)}
+  .tr-l a:hover .nm{color:var(--cian-o);transform:translateX(6px)}
+  .tr-l a:hover .ds{opacity:0;transform:translateX(-10px)}
+  .tr-l a:hover .ir{opacity:1;transform:none}
+}
+@media (max-width:900px){
+  .tr{display:block}
+  .tr-f{height:clamp(110px,19svh,210px);margin:0 calc(var(--mx) * -1);border-left:0;border-right:0;--vt:56%;--vb:0%}
+  .tr-c{margin-top:18px}
+  .tr h2{font-size:clamp(26px,7vw,34px);margin-top:10px}
+  .tr-l{margin-top:14px}
+  .tr-l a{grid-template-columns:34px 1fr;padding:8px 2px}
+  .tr-l .ds,.tr-l .ir{display:none}
+  .tr-l .nm{font-size:18px}
+}
+@media (max-width:900px) and (max-height:620px){.tr-f{display:none}.tr-c{margin-top:0}}
+
+/* 03 · La clínica: tres paños de escaparate con perfiles negros */
+.vit{background:var(--hielo);display:flex;flex-direction:column}
+.cl-cab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:end}
+.cl-cab>div{grid-column:1/7}
+.cl-cab .lead{grid-column:8/13;margin:0}
+.cl-v{flex:1;min-height:300px;max-height:620px;margin-top:clamp(20px,4vh,40px);display:grid;grid-template-columns:1.3fr .68fr 1.06fr;gap:var(--perfil);background:var(--tinta);border:var(--perfil) solid var(--tinta)}
+.cl-v .ft{--vt:76%;--vb:0%;height:100%}
+.cl-v .ft .ft-e{transition-delay:calc(var(--d,0) * 150ms)}
+.cl-v .ft .vh{transition-delay:calc(.15s + var(--d,0) * 150ms)}
+.cl-v figcaption{position:absolute;z-index:2;left:0;right:0;bottom:0;height:calc(100% - var(--vt));display:flex;flex-direction:column;justify-content:center;padding:0 clamp(12px,1.6vw,24px);transition:height .7s var(--curva)}
+.cl-v figcaption b{font:400 clamp(12px,1vw,14px)/1.2 var(--disp);letter-spacing:.24em;text-transform:uppercase}
+.cl-v figcaption span{font-size:13px;color:#3F4A52;margin-top:6px}
+.tirador{position:absolute;z-index:2;left:clamp(10px,1.2vw,18px);top:28%;height:36%;width:5px;border-radius:3px;background:var(--tinta);box-shadow:1px 0 0 rgba(255,255,255,.35)}
+.cl-v .ft .ft-e{will-change:transform}
+@media (hover:hover){
+  .cl-v .ft:hover{--vt:66%}
+  .cl-v .ft:hover .ft-e{transform:scale(1.12)}
+}
+@media (max-width:900px){
+  .cl-cab{display:block}
+  .cl-cab .lead{margin-top:12px}
+  .vit h2{font-size:clamp(26px,7vw,34px);margin-top:10px}
+  .cl-v{grid-template-columns:1fr .62fr 1fr;min-height:240px;max-height:none;margin-top:18px}
+  .cl-v .ft{--vt:80%}
+  .cl-v figcaption{padding:0 8px}
+  .cl-v figcaption b{font-size:10px;letter-spacing:.16em}
+  .cl-v figcaption span{display:none}
+  .tirador{left:8px;width:4px}
+}
+
+/* 04 · Doctores */
+.dr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:center}
+.dr-f{grid-column:1/6;height:min(74vh,700px);--vt:80%;--vb:4%}
+.dr-f img{object-position:50% 22%}
+.dr-vin{position:absolute;z-index:2;left:0;right:0;top:80%;bottom:4%;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(14px,1.8vw,26px)}
+.dr-vin b{font:400 clamp(12px,1.02vw,15px)/1.25 var(--disp);letter-spacing:.2em;text-transform:uppercase}
+.dr-vin span{font-size:12.5px;color:#3F4A52;letter-spacing:.06em;margin-top:4px}
+.dr-c{grid-column:7/13}
+.placas{margin-top:clamp(18px,3.6vh,34px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px)}
+.placa{border-top:var(--perfil) solid var(--tinta);padding-top:16px}
+.placa h3{font:400 clamp(14px,1.15vw,17px)/1.3 var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.placa .col{color:var(--cian-o);font:500 11px/1 var(--txt);letter-spacing:.18em;text-transform:uppercase;margin-top:8px;display:block}
+.placa ul{list-style:none;margin-top:14px}
+.placa li{font-size:14px;line-height:1.45;color:var(--gris);padding:7px 0;border-top:1px solid var(--linea)}
+.placa li b{color:var(--tinta);font-weight:500}
+.cita-t{margin-top:clamp(22px,4.4vh,40px);font:300 clamp(20px,1.9vw,28px)/1.3 var(--disp);max-width:30ch}
+.cita-t q{quotes:"«" "»"}
+.cita-t q::before,.cita-t q::after{color:var(--cian)}
+.cita-t small{display:block;margin-top:8px;font:500 11px/1.4 var(--txt);letter-spacing:.2em;text-transform:uppercase;color:var(--gris2)}
+@media (max-width:900px){
+  .dr{display:block}
+  .dr-f{height:clamp(150px,30svh,280px);margin:0 calc(var(--mx) * -1);border-left:0;border-right:0;--vt:70%;--vb:0%}
+  .dr-f img{object-position:50% 18%}
+  .dr-vin{top:70%;bottom:0}
+  .dr-vin span{display:none}
+  .dr-c{margin-top:16px}
+  .dr h2{font-size:clamp(26px,7vw,34px);margin-top:10px}
+  .placas{grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .placa{padding-top:10px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+  .placa .col{margin-top:0}
+  .placa ul{grid-column:1/3;margin-top:6px}
+  .placa li{padding:3px 0;border-top:0;font-size:13.5px}
+  .placa li.ex{display:none}
+  .cita-t{display:none}
+}
+
+/* 05 · Cita y cómo llegar */
+.ci{background:var(--hielo);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px);align-items:center}
+.ci-c{grid-column:1/6}
+.ci-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(18px,3.4vh,30px)}
+.ci-b .bt{flex:1 1 220px}
+.ci-d{margin-top:clamp(20px,3.8vh,34px);border-top:1px solid var(--linea2)}
+.ci-d>div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.ci-d dt{color:var(--gris2);padding-top:3px}
+.ci-d dd{font-size:15px;line-height:1.5}
+.ci-d dd a{border-bottom:1px solid var(--linea2);transition:border-color .3s ease,color .3s ease}
+@media (hover:hover){.ci-d dd a:hover{color:var(--cian-o);border-color:var(--cian-o)}}
+.ci-d .sl{display:none}
+.horas{border-collapse:collapse}
+.horas td{padding:1px 18px 1px 0;font-size:15px}
+.horas td:first-child{color:var(--gris)}
+.horas tr.hoy td{color:var(--tinta);font-weight:500}
+.ci-m{grid-column:7/13;position:relative}
+.mapa{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#E9EFF2;--cx:56.26%;--cy:66.69%;--ex:74.23%;--ey:63.29%;--zx:29.62%;--zy:18.52%}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapa .ft-e{transform:none}
+.pin{position:absolute;z-index:2;transform:translate(-50%,-50%)}
+.pin.clin{width:46px;height:46px;border-radius:50%;background:var(--tinta);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(0,165,207,.18)}
+.pin.clin svg{width:22px;height:auto;--lc:#fff}
+.pin.est{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--tinta)}
+.pin-t{position:absolute;z-index:2;font:500 10.5px/1.25 var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta);background:rgba(255,255,255,.86);padding:5px 8px;white-space:nowrap}
+.pin-t.cl{transform:translate(calc(-100% - 30px),-50%)}
+.pin-t.e1{transform:translate(-50%,calc(-100% - 14px))}
+.pin-t.e2{transform:translate(14px,-50%)}
+.mapa-r{position:absolute;z-index:3;right:12px;bottom:12px;height:40px;background:var(--tinta);color:#fff;border:0}
+.mapa-osm{position:absolute;z-index:3;left:8px;bottom:6px;font-size:10.5px;color:var(--gris)}
+.noche{position:absolute;z-index:4;left:calc(var(--perfil) * -1 - clamp(16px,2.4vw,36px));top:clamp(20px,4vh,40px);width:clamp(150px,15vw,220px);aspect-ratio:3/2}
+.noche figcaption{position:absolute;left:0;right:0;top:100%;margin-top:6px;font:500 10px/1.3 var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.tra{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px);margin-top:16px}
+.tra li{font-size:13.5px;line-height:1.45;color:var(--gris);border-top:1px solid var(--linea2);padding-top:10px}
+.tra b{display:block;color:var(--tinta);font-weight:500;font-size:14px}
+@media (max-width:900px){
+  .ci{display:block}
+  .ci h2{font-size:clamp(26px,7vw,34px);margin-top:10px}
+  .ci .lead{display:none}
+  .ci-b{margin-top:16px;gap:10px}
+  .ci-b{flex-wrap:nowrap}
+  .ci-b .bt{flex:1 1 0;height:46px;padding:0 12px;font-size:12px}
+  .ci-b .nmr{display:none}
+  .ci-d{margin-top:14px}
+  .ci-d>div{grid-template-columns:1fr;padding:8px 0}
+  .ci-d dt{display:none}
+  .ci-d dd{font-size:14px}
+  .ci-d dd br,.ci-d .mad{display:none}
+  .ci-d .sl{display:inline}
+  .horas td{font-size:14px;padding-right:14px}
+  .ci-d .ml{display:none}
+  .ci-m{margin-top:14px}
+  .mapa{aspect-ratio:auto;height:clamp(170px,28svh,280px)}
+  .mapa-r{top:8px;right:8px;bottom:auto;height:30px;padding:0 12px;font-size:10.5px}
+  .pin-t .lrg,.ci-d .ahora{display:none}
+  .ci-b{margin-top:14px}
+  .ci-d{margin-top:12px}
+  .pin.clin{width:38px;height:38px;box-shadow:0 0 0 5px rgba(0,165,207,.18)}
+  .pin.clin svg{width:18px}
+  .pin-t.cl{transform:translate(calc(-100% - 25px),-50%)}
+  .noche{display:none}
+  .pin-t.e2{transform:translate(-4px,14px)}
+  .tra{grid-template-columns:1fr;gap:0;margin-top:10px}
+  .tra li{padding:7px 0;font-size:13px}
+  .tra li span{display:none}
+  .tra b{display:inline;font-size:13.5px;margin-right:6px}
+}
+
+@media (min-width:901px) and (max-height:760px){
+  .placa li.ex,.ci .lead,.tra li span{display:none}
+  .cita-t{margin-top:18px}
+  .ci-d>div{padding:9px 0}
+  .mapa{aspect-ratio:16/10}
+}
+@media (max-width:900px) and (max-height:620px){
+  .tra{display:none}
+  .dr-f{height:112px}
+  .placa li{font-size:13px}
+  .ci-d>div{padding:6px 0}
+  .ci h2{font-size:26px;margin-top:6px}
+}
+
+/* Pie: la banda negra otra vez */
+.pie{background:var(--tinta);color:#C9D0D4;padding:clamp(36px,7vh,64px) var(--mx) 28px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;font-size:14px;line-height:1.6}
+.pie svg{display:block;width:min(260px,100%);height:auto;--lc:#fff}
+.pie .k{display:block;color:#fff;margin-bottom:10px}
+.pie a{border-bottom:1px solid rgba(255,255,255,.2)}
+.pie-b{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;margin-top:8px;font-size:12px;color:#8E989F}
+@media (max-width:900px){.pie{grid-template-columns:1fr 1fr}.pie>div:first-child{grid-column:1/-1}}
+@media (max-width:480px){.pie{grid-template-columns:1fr}}
+
+/* ---------- Índice: una mampara de cristal que entra desde la derecha ---------- */
+.menu{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s linear .8s}
+.menu.abierto{visibility:visible;transition:none}
+.mp-fondo{position:absolute;inset:0;background:rgba(28,29,32,.22);opacity:0;transition:opacity .6s ease}
+.menu.abierto .mp-fondo{opacity:1}
+.mp{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:rgba(240,245,247,.7);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border-left:6px solid var(--tinta);transform:translateX(104%);transition:transform .8s var(--curva);display:flex;flex-direction:column;padding:22px clamp(24px,4vw,44px) 28px clamp(48px,6vw,70px);overflow-y:auto}
+.menu.abierto .mp{transform:none}
+.mp::before{content:"";position:absolute;left:16px;top:32%;height:36%;width:5px;border-radius:3px;background:var(--tinta)}
+.mp-top{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.mp-top .k{color:var(--gris)}
+.mp-x{display:flex;align-items:center;gap:12px;height:40px;font:500 12px/1 var(--txt);letter-spacing:.2em;text-transform:uppercase}
+.mp-x .x{position:relative;width:18px;height:18px}
+.mp-x .x::before,.mp-x .x::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:currentColor;transform:rotate(45deg)}
+.mp-x .x::after{transform:rotate(-45deg)}
+.mp ol{list-style:none;margin:auto 0;padding:24px 0}
+.mp .it{position:relative;overflow:hidden;width:100%;display:flex;align-items:baseline;gap:18px;text-align:left;padding:clamp(6px,1.3vh,12px) 0;border-bottom:1px solid var(--linea);opacity:0;transform:translateX(26px);transition:opacity .5s ease,transform .7s var(--sale)}
+.menu.abierto .it{opacity:1;transform:none;transition-delay:calc(.25s + var(--i) * 70ms)}
+.mp .it .n{font:500 11px/1 var(--txt);letter-spacing:.16em;color:var(--gris2);width:26px}
+.mp .it .t{font:300 clamp(28px,4.2vw,44px)/1.1 var(--disp);transition:color .3s ease,transform .5s var(--sale)}
+.mp .it.actual .t{color:var(--cian-o)}
+.mp .it.actual .n{color:var(--cian-o)}
+@media (hover:hover){.mp .it:hover .t{color:var(--cian-o);transform:translateX(8px)}}
+.mp dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;border-top:var(--perfil) solid var(--tinta);padding-top:16px}
+.mp dt{color:var(--gris2)}
+.mp dd{font-size:14.5px;line-height:1.45;margin-top:4px}
+@media (max-height:560px){.mp dl{display:none}}
+
+/* ---------- Ficha del teléfono (en el ordenador) ---------- */
+.ficha{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(28,29,32,.3);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+.ficha.abierta{opacity:1;visibility:visible;transition:opacity .4s ease}
+.ficha-c{position:relative;width:min(440px,100%);background:rgba(244,247,248,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:6px solid var(--tinta);padding:30px 30px 26px;transform:translateY(12px);transition:transform .5s var(--sale)}
+.ficha.abierta .ficha-c{transform:none}
+.ficha-x{position:absolute;right:12px;top:12px;width:36px;height:36px}
+.ficha-x::before,.ficha-x::after{content:"";position:absolute;left:9px;right:9px;top:17px;height:2px;background:var(--tinta);transform:rotate(45deg)}
+.ficha-x::after{transform:rotate(-45deg)}
+.ficha .k{color:var(--gris)}
+.ficha-num{font:300 40px/1.1 var(--disp);margin:10px 0 6px;letter-spacing:.02em}
+.ficha .ahora{margin-top:4px;font-size:11px}
+.ficha-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ficha-b .bt{flex:1 1 160px}
+
+/* ---------- Entrada: el cristal se limpia y queda el vinilo ---------- */
+.entra .rot{transform:translateY(-100%)}
+.entra .por .vh{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}
+.entra .por-perfil{opacity:0}
+.entra .por-logo{opacity:0;transform:translateY(10px)}
+.entra .por-c .rv{opacity:0;transform:translateY(14px)}
+.entra .por-f .ft-e{transform:scale(1.05)}
+.entra .rasqueta{display:block;position:absolute;z-index:2;top:0;bottom:0;left:100%;width:3px;margin-left:-3px;background:rgba(255,255,255,.95);box-shadow:0 0 28px 10px rgba(255,255,255,.55);opacity:0}
+.entra.arranca .por-logo{animation:posa 1s var(--sale) .15s both}
+.entra.arranca .por .vh{animation:limpia 1.2s var(--curva) 1.05s both}
+.entra.arranca .rasqueta{animation:barre 1.2s var(--curva) 1.05s both}
+.entra.arranca .por-perfil{animation:aparece .5s ease 2.05s both}
+.entra.arranca .por-f .ft-e{animation:acerca 3.2s var(--sale) .2s both}
+.entra.arranca .por-c .rv{animation:sube .9s var(--sale) both;animation-delay:calc(2s + var(--d,0) * 120ms)}
+.entra.arranca .rot{animation:baja .8s var(--sale) 2.3s both}
+@keyframes posa{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes limpia{from{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}to{clip-path:inset(0 56% 0 0);-webkit-clip-path:inset(0 56% 0 0)}}
+@keyframes barre{0%{left:100%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:44%;opacity:0}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes acerca{from{transform:scale(1.05)}to{transform:none}}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes baja{from{transform:translateY(-100%)}to{transform:none}}
+@media (max-width:900px){
+  .entra .rasqueta{top:0;bottom:auto;left:0;right:0;width:auto;height:3px;margin:0;margin-top:-3px}
+  .entra.arranca .por .vh{animation-name:limpia-m}
+  .entra.arranca .rasqueta{animation-name:barre-m}
+  @keyframes limpia-m{from{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}to{clip-path:inset(40% 0 0 0);-webkit-clip-path:inset(40% 0 0 0)}}
+  @keyframes barre-m{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:40%;opacity:0}}
+}
+
+/* En pantallas táctiles el scroll lo lleva el compositor: la portada se mueve con CSS */
+@media (hover:none) and (pointer:coarse){
+  @supports (animation-timeline:scroll()){
+    html:not(.entra) .por-f{animation:por-sube linear both;animation-timeline:scroll(root);animation-range:0vh 100vh}
+    html:not(.entra) .por-c{animation:por-va linear both;animation-timeline:scroll(root);animation-range:0vh 60vh}
+    html:not(.entra) .por .vh{animation:niebla-m linear both;animation-timeline:scroll(root);animation-range:0vh 80vh}
+    @keyframes por-sube{from{transform:none}to{transform:translate3d(0,30vh,0) scale(1.06)}}
+    @keyframes por-va{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,-8vh,0)}}
+    @keyframes niebla-m{from{clip-path:inset(40% 0 0 0);-webkit-clip-path:inset(40% 0 0 0)}to{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important;animation-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<button class="salta" type="button" data-ir="tratamientos">Saltar al contenido</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lg-diente" viewBox="18 37 257 353"><path fill="var(--lc,#00A5CF)" fill-rule="evenodd" d="M148.4 39.8 157.0 39.6 162.0 39.9 169.2 42.0 175.7 45.0 176.1 45.8 174.8 46.1 165.0 45.8 160.2 46.2 150.2 48.2 144.2 50.2 134.3 54.5 128.5 57.7 119.0 64.4 114.5 68.5 110.9 72.2 108.5 75.2 104.3 80.5 100.8 86.8 98.2 92.5 96.3 99.2 95.2 104.5 94.7 112.8 95.2 114.2 96.3 115.2 106.5 123.1 109.2 124.8 112.5 127.5 125.5 135.4 140.3 143.5 148.1 147.2 157.8 151.5 172.1 157.2 172.2 157.5 171.8 157.7 170.5 157.7 164.5 156.2 156.8 155.0 154.2 154.2 150.2 153.8 141.8 152.2 138.8 151.8 131.2 150.0 129.9 150.2 130.0 151.0 136.2 155.4 154.8 167.2 165.0 173.2 165.3 173.0 165.2 172.8 163.0 170.5 156.0 165.2 148.5 160.2 139.5 155.3 138.0 153.8 136.8 153.2 143.8 153.9 164.8 158.1 177.2 161.9 183.5 164.7 189.8 168.0 193.0 170.1 201.8 177.4 207.8 184.0 211.9 191.2 213.8 198.1 213.8 202.2 212.7 207.2 209.8 212.2 204.9 217.5 199.8 221.5 189.6 227.8 185.5 229.9 182.8 231.0 182.0 231.7 180.0 232.2 177.7 233.5 177.7 233.8 178.2 233.8 179.6 233.5 182.2 232.1 185.0 231.3 188.5 229.6 190.8 229.3 191.5 229.5 192.1 230.5 191.7 232.8 189.2 236.5 186.0 239.8 182.0 241.8 179.5 241.8 177.8 240.8 176.2 239.2 175.2 236.4 174.2 236.3 170.5 237.8 159.2 241.6 156.5 242.2 151.8 243.8 142.2 246.1 141.6 246.5 141.4 247.0 141.4 249.5 142.3 257.8 144.1 271.2 148.1 295.5 149.7 302.2 150.4 307.0 151.9 312.5 152.3 315.8 153.7 320.5 154.4 324.5 155.7 328.5 156.1 330.8 158.2 338.2 160.3 344.8 164.2 355.6 166.7 361.5 169.8 367.5 174.5 373.7 176.2 375.4 179.5 377.5 180.8 377.5 183.8 375.3 185.5 373.3 189.2 368.0 192.9 361.2 195.5 355.1 199.6 343.5 201.6 335.2 202.0 332.2 203.6 325.5 204.1 320.8 205.6 311.5 207.4 295.0 207.8 288.5 209.6 271.0 210.2 255.0 209.9 248.5 215.4 226.8 215.8 224.2 217.7 218.8 218.1 216.5 224.1 200.8 240.9 161.8 247.4 145.2 253.2 127.0 255.5 117.4 257.5 106.5 258.1 96.8 257.6 91.0 257.1 88.5 255.6 84.5 253.5 80.5 250.9 77.0 247.5 71.5 245.6 69.2 242.5 66.5 239.0 64.9 235.7 64.2 229.8 63.7 228.8 62.8 228.7 60.8 230.9 58.2 233.8 56.2 237.0 54.9 239.0 54.4 241.0 54.2 247.2 54.4 250.5 54.9 255.5 56.2 258.2 58.0 260.5 60.0 263.8 64.0 267.6 72.2 269.8 78.5 270.9 82.8 272.0 88.5 272.1 95.2 271.9 103.5 269.8 115.8 265.8 130.0 264.2 134.2 262.9 139.0 257.4 153.8 252.2 166.2 251.9 167.8 250.3 171.0 236.2 205.1 232.9 215.5 232.2 216.7 231.7 219.8 230.2 224.5 228.5 232.8 226.2 245.1 224.7 256.8 222.2 280.8 221.6 290.0 220.3 301.8 219.9 307.2 217.8 322.5 215.8 332.8 211.8 348.0 208.2 357.2 207.7 359.2 207.0 360.2 205.1 364.5 202.7 369.2 198.3 375.8 194.8 379.9 189.8 383.8 183.5 386.6 179.8 387.1 175.2 387.0 170.5 385.6 167.3 383.8 164.0 381.0 160.0 376.6 156.4 371.0 154.2 367.2 150.0 357.5 144.0 340.0 138.0 317.5 135.9 307.8 135.6 304.5 135.1 303.2 134.0 297.8 132.6 288.5 132.1 287.0 131.4 280.8 128.0 258.5 127.2 251.2 126.8 250.3 125.8 249.9 122.8 250.2 119.5 251.0 103.2 253.7 96.8 254.4 87.2 255.9 81.2 256.3 79.2 256.8 72.8 257.4 71.2 257.8 64.8 258.2 63.2 258.6 53.2 259.7 52.0 259.6 50.8 258.9 48.0 255.9 36.2 239.8 24.1 221.8 21.5 217.4 20.5 215.0 20.8 213.8 22.0 212.9 24.2 211.8 30.2 210.1 31.5 209.9 36.5 210.7 42.8 211.9 52.5 214.7 62.8 218.2 80.8 225.3 93.5 227.5 109.2 229.5 119.0 230.0 120.0 229.5 122.2 226.2 124.5 225.0 124.8 224.5 125.1 209.0 125.4 206.5 125.9 205.2 128.2 202.9 131.5 201.9 133.2 201.8 135.4 202.0 136.5 202.5 138.1 203.8 138.9 205.2 139.1 206.8 138.8 209.0 138.9 222.8 139.2 225.2 139.8 225.8 146.5 225.8 151.0 225.4 153.5 224.8 159.1 223.2 163.2 220.9 165.0 219.5 165.8 219.3 166.8 219.8 170.4 225.5 171.5 226.0 175.2 223.2 178.9 219.5 180.8 217.3 182.2 215.0 181.8 214.2 170.5 211.2 169.9 210.5 169.3 208.5 168.3 207.2 162.8 203.6 160.0 201.5 151.7 193.5 144.2 185.3 136.2 175.2 123.8 158.2 109.8 138.1 107.8 136.3 102.8 133.0 101.0 131.0 99.6 128.2 98.6 127.2 76.6 109.5 74.2 107.2 72.9 105.5 73.0 105.1 73.5 105.1 76.0 105.9 83.0 109.5 84.0 109.7 84.5 109.5 82.0 103.5 81.4 99.5 81.3 95.5 82.2 91.2 83.9 86.5 86.8 80.2 88.8 77.0 92.0 72.1 94.8 68.5 100.5 62.7 108.5 56.2 114.0 52.7 122.2 48.2 126.0 46.5 136.2 42.7 142.2 40.9 148.2 39.8ZM179.1 43.0 179.8 43.2 180.5 44.5 181.0 48.0 180.8 49.2 180.0 49.1 177.8 47.5 176.3 45.8 179.0 43.0ZM181.4 50.5 183.0 51.2 185.8 54.2 187.4 56.2 189.6 59.8 191.9 64.2 193.8 69.0 195.7 77.2 195.8 79.1 195.5 79.5 195.0 79.4 192.0 73.9 186.1 62.0 183.6 56.0 182.0 53.1 181.5 50.8ZM88.5 113.0 94.5 115.5 103.2 128.5 103.6 130.0 102.0 129.0 101.2 128.2 100.0 127.5 97.6 124.8 96.4 123.8 95.6 122.5 90.8 117.2 88.2 113.2ZM145.7 168.2 146.2 168.1 147.2 168.4 150.0 169.9 157.5 173.2 175.0 181.7 176.8 182.2 179.2 183.8 181.6 188.0 183.6 193.0 183.9 195.2 184.5 196.8 184.5 197.2 184.2 197.3 183.2 196.4 177.5 188.3 177.0 188.5 176.8 189.2 176.9 193.0 176.8 193.4 176.2 193.3 169.6 186.8 163.8 181.8 145.7 168.5ZM173.0 177.5 173.5 177.3 175.0 177.5 176.8 179.1 176.8 179.5 176.5 179.7 175.8 179.6 174.5 179.0 173.0 177.5ZM162.7 186.5 163.2 186.5 165.4 188.0 168.8 191.1 175.0 198.0 176.6 199.2 176.9 200.5 175.6 204.2 174.0 205.8 173.0 206.2 171.5 206.3 170.5 206.1 169.8 205.6 169.2 204.8 165.7 193.5 162.7 186.8ZM169.8 228.0 170.5 227.8 171.2 228.3 174.0 233.2 173.6 234.0 170.5 235.3 156.9 239.5 143.2 242.7 141.5 242.8 140.7 242.2 140.4 239.8 141.0 239.0 148.8 237.1 155.8 234.9 163.5 231.6 167.5 229.5 169.8 228.0Z"/></symbol>
+    <symbol id="lg-entero" viewBox="18 37 753 353"><path fill="var(--lc,#00A5CF)" fill-rule="evenodd" d="M148.4 39.8 157.0 39.6 162.0 39.9 169.2 42.0 175.7 45.0 176.1 45.8 174.8 46.1 165.0 45.8 160.2 46.2 150.2 48.2 144.2 50.2 134.3 54.5 128.5 57.7 119.0 64.4 114.5 68.5 110.9 72.2 108.5 75.2 104.3 80.5 100.8 86.8 98.2 92.5 96.3 99.2 95.2 104.5 94.7 112.8 95.2 114.2 96.3 115.2 106.5 123.1 109.2 124.8 112.5 127.5 125.5 135.4 140.3 143.5 148.1 147.2 157.8 151.5 172.1 157.2 172.2 157.5 171.8 157.7 170.5 157.7 164.5 156.2 156.8 155.0 154.2 154.2 150.2 153.8 141.8 152.2 138.8 151.8 131.2 150.0 129.9 150.2 130.0 151.0 136.2 155.4 154.8 167.2 165.0 173.2 165.3 173.0 165.2 172.8 163.0 170.5 156.0 165.2 148.5 160.2 139.5 155.3 138.0 153.8 136.8 153.2 143.8 153.9 164.8 158.1 177.2 161.9 183.5 164.7 189.8 168.0 193.0 170.1 201.8 177.4 207.8 184.0 211.9 191.2 213.8 198.1 213.8 202.2 212.7 207.2 209.8 212.2 204.9 217.5 199.8 221.5 189.6 227.8 185.5 229.9 182.8 231.0 182.0 231.7 180.0 232.2 177.7 233.5 177.7 233.8 178.2 233.8 179.6 233.5 182.2 232.1 185.0 231.3 188.5 229.6 190.8 229.3 191.5 229.5 192.1 230.5 191.7 232.8 189.2 236.5 186.0 239.8 182.0 241.8 179.5 241.8 177.8 240.8 176.2 239.2 175.2 236.4 174.2 236.3 170.5 237.8 159.2 241.6 156.5 242.2 151.8 243.8 142.2 246.1 141.6 246.5 141.4 247.0 141.4 249.5 142.3 257.8 144.1 271.2 148.1 295.5 149.7 302.2 150.4 307.0 151.9 312.5 152.3 315.8 153.7 320.5 154.4 324.5 155.7 328.5 156.1 330.8 158.2 338.2 160.3 344.8 164.2 355.6 166.7 361.5 169.8 367.5 174.5 373.7 176.2 375.4 179.5 377.5 180.8 377.5 183.8 375.3 185.5 373.3 189.2 368.0 192.9 361.2 195.5 355.1 199.6 343.5 201.6 335.2 202.0 332.2 203.6 325.5 204.1 320.8 205.6 311.5 207.4 295.0 207.8 288.5 209.6 271.0 210.2 255.0 209.9 248.5 215.4 226.8 215.8 224.2 217.7 218.8 218.1 216.5 224.1 200.8 240.9 161.8 247.4 145.2 253.2 127.0 255.5 117.4 257.5 106.5 258.1 96.8 257.6 91.0 257.1 88.5 255.6 84.5 253.5 80.5 250.9 77.0 247.5 71.5 245.6 69.2 242.5 66.5 239.0 64.9 235.7 64.2 229.8 63.7 228.8 62.8 228.7 60.8 230.9 58.2 233.8 56.2 237.0 54.9 239.0 54.4 241.0 54.2 247.2 54.4 250.5 54.9 255.5 56.2 258.2 58.0 260.5 60.0 263.8 64.0 267.6 72.2 269.8 78.5 270.9 82.8 272.0 88.5 272.1 95.2 271.9 103.5 269.8 115.8 265.8 130.0 264.2 134.2 262.9 139.0 257.4 153.8 252.2 166.2 251.9 167.8 250.3 171.0 236.2 205.1 232.9 215.5 232.2 216.7 231.7 219.8 230.2 224.5 228.5 232.8 226.2 245.1 224.7 256.8 222.2 280.8 221.6 290.0 220.3 301.8 219.9 307.2 217.8 322.5 215.8 332.8 211.8 348.0 208.2 357.2 207.7 359.2 207.0 360.2 205.1 364.5 202.7 369.2 198.3 375.8 194.8 379.9 189.8 383.8 183.5 386.6 179.8 387.1 175.2 387.0 170.5 385.6 167.3 383.8 164.0 381.0 160.0 376.6 156.4 371.0 154.2 367.2 150.0 357.5 144.0 340.0 138.0 317.5 135.9 307.8 135.6 304.5 135.1 303.2 134.0 297.8 132.6 288.5 132.1 287.0 131.4 280.8 128.0 258.5 127.2 251.2 126.8 250.3 125.8 249.9 122.8 250.2 119.5 251.0 103.2 253.7 96.8 254.4 87.2 255.9 81.2 256.3 79.2 256.8 72.8 257.4 71.2 257.8 64.8 258.2 63.2 258.6 53.2 259.7 52.0 259.6 50.8 258.9 48.0 255.9 36.2 239.8 24.1 221.8 21.5 217.4 20.5 215.0 20.8 213.8 22.0 212.9 24.2 211.8 30.2 210.1 31.5 209.9 36.5 210.7 42.8 211.9 52.5 214.7 62.8 218.2 80.8 225.3 93.5 227.5 109.2 229.5 119.0 230.0 120.0 229.5 122.2 226.2 124.5 225.0 124.8 224.5 125.1 209.0 125.4 206.5 125.9 205.2 128.2 202.9 131.5 201.9 133.2 201.8 135.4 202.0 136.5 202.5 138.1 203.8 138.9 205.2 139.1 206.8 138.8 209.0 138.9 222.8 139.2 225.2 139.8 225.8 146.5 225.8 151.0 225.4 153.5 224.8 159.1 223.2 163.2 220.9 165.0 219.5 165.8 219.3 166.8 219.8 170.4 225.5 171.5 226.0 175.2 223.2 178.9 219.5 180.8 217.3 182.2 215.0 181.8 214.2 170.5 211.2 169.9 210.5 169.3 208.5 168.3 207.2 162.8 203.6 160.0 201.5 151.7 193.5 144.2 185.3 136.2 175.2 123.8 158.2 109.8 138.1 107.8 136.3 102.8 133.0 101.0 131.0 99.6 128.2 98.6 127.2 76.6 109.5 74.2 107.2 72.9 105.5 73.0 105.1 73.5 105.1 76.0 105.9 83.0 109.5 84.0 109.7 84.5 109.5 82.0 103.5 81.4 99.5 81.3 95.5 82.2 91.2 83.9 86.5 86.8 80.2 88.8 77.0 92.0 72.1 94.8 68.5 100.5 62.7 108.5 56.2 114.0 52.7 122.2 48.2 126.0 46.5 136.2 42.7 142.2 40.9 148.2 39.8ZM179.1 43.0 179.8 43.2 180.5 44.5 181.0 48.0 180.8 49.2 180.0 49.1 177.8 47.5 176.3 45.8 179.0 43.0ZM181.4 50.5 183.0 51.2 185.8 54.2 187.4 56.2 189.6 59.8 191.9 64.2 193.8 69.0 195.7 77.2 195.8 79.1 195.5 79.5 195.0 79.4 192.0 73.9 186.1 62.0 183.6 56.0 182.0 53.1 181.5 50.8ZM88.5 113.0 94.5 115.5 103.2 128.5 103.6 130.0 102.0 129.0 101.2 128.2 100.0 127.5 97.6 124.8 96.4 123.8 95.6 122.5 90.8 117.2 88.2 113.2ZM145.7 168.2 146.2 168.1 147.2 168.4 150.0 169.9 157.5 173.2 175.0 181.7 176.8 182.2 179.2 183.8 181.6 188.0 183.6 193.0 183.9 195.2 184.5 196.8 184.5 197.2 184.2 197.3 183.2 196.4 177.5 188.3 177.0 188.5 176.8 189.2 176.9 193.0 176.8 193.4 176.2 193.3 169.6 186.8 163.8 181.8 145.7 168.5ZM173.0 177.5 173.5 177.3 175.0 177.5 176.8 179.1 176.8 179.5 176.5 179.7 175.8 179.6 174.5 179.0 173.0 177.5ZM162.7 186.5 163.2 186.5 165.4 188.0 168.8 191.1 175.0 198.0 176.6 199.2 176.9 200.5 175.6 204.2 174.0 205.8 173.0 206.2 171.5 206.3 170.5 206.1 169.8 205.6 169.2 204.8 165.7 193.5 162.7 186.8ZM169.8 228.0 170.5 227.8 171.2 228.3 174.0 233.2 173.6 234.0 170.5 235.3 156.9 239.5 143.2 242.7 141.5 242.8 140.7 242.2 140.4 239.8 141.0 239.0 148.8 237.1 155.8 234.9 163.5 231.6 167.5 229.5 169.8 228.0Z"/><path fill="var(--lc,#00A5CF)" fill-rule="evenodd" d="M327.9 195.8 333.0 195.7 333.8 196.1 334.0 197.0 334.0 252.5 333.9 254.8 333.5 255.3 333.0 255.4 327.2 255.2 326.2 254.5 325.9 253.2 325.9 197.0 326.2 196.2 327.8 195.8ZM755.9 195.8 761.2 195.8 762.0 196.2 762.3 197.0 762.2 253.2 761.9 254.8 761.5 255.3 761.0 255.4 755.2 255.3 754.5 254.8 754.2 254.0 754.2 197.0 754.5 196.2 755.8 195.8ZM355.1 197.8 360.8 197.8 361.8 198.2 361.9 198.8 352.8 209.2 351.5 210.0 348.0 209.9 347.3 209.5 347.2 208.8 352.7 200.0 354.0 198.2 355.0 197.8ZM418.1 197.8 420.0 197.9 422.0 198.9 423.3 200.5 423.8 202.2 423.6 204.0 422.2 206.0 421.5 206.6 419.0 207.5 417.8 207.4 416.0 206.7 414.2 204.8 413.8 203.2 413.9 201.5 414.5 200.0 416.1 198.5 418.0 197.8ZM301.7 198.0 307.5 198.1 311.5 198.7 316.5 199.9 317.0 200.5 317.1 201.5 315.8 205.5 315.2 206.0 314.2 206.1 311.2 205.2 306.0 204.2 301.8 204.3 296.2 205.2 294.0 206.0 292.2 206.7 288.8 208.8 286.5 211.0 284.5 213.7 283.2 215.9 282.4 218.2 281.2 224.0 281.2 231.0 282.4 236.2 284.7 241.0 288.3 245.0 292.2 247.5 296.8 249.0 302.2 249.7 308.5 249.3 311.5 248.8 314.8 247.8 315.8 248.1 317.0 252.2 316.7 253.5 311.5 255.1 306.5 255.8 299.8 256.0 296.0 255.6 293.0 255.0 288.5 253.6 283.8 250.9 280.1 247.8 278.3 245.8 275.8 241.8 273.9 237.0 272.8 231.0 272.9 224.0 274.0 218.2 276.1 213.0 278.1 209.8 280.0 207.3 283.8 204.0 288.5 201.1 292.2 199.7 296.2 198.7 301.5 198.0ZM548.6 198.2 558.8 198.7 565.0 199.9 570.3 202.0 573.5 204.1 575.8 206.0 576.6 207.2 577.8 208.1 579.7 211.2 581.6 215.2 582.9 222.0 583.1 224.8 582.6 231.5 581.8 235.2 580.4 239.2 577.7 244.0 574.5 247.8 571.8 249.9 569.0 251.5 563.5 253.8 559.0 254.9 554.5 255.5 549.5 255.8 539.2 255.6 535.8 255.2 534.7 254.2 534.4 252.8 534.5 200.5 535.0 199.8 536.8 199.1 544.5 198.4 548.5 198.3ZM545.5 204.2 553.5 204.1 559.0 204.8 563.5 206.2 567.2 208.2 570.8 212.0 573.2 216.0 574.4 221.0 574.7 226.5 574.4 231.5 573.3 235.5 571.6 239.5 570.3 241.2 569.0 242.9 567.2 244.5 562.8 247.4 559.2 248.6 553.5 249.6 544.0 249.6 543.0 249.3 542.5 248.5 542.5 206.5 542.7 205.5 543.2 204.8 545.2 204.3ZM690.7 205.8 692.5 205.6 693.3 206.5 693.3 212.8 693.8 214.4 694.8 214.6 703.0 214.7 703.7 215.0 704.0 215.8 704.1 219.0 703.5 220.3 694.5 220.7 693.7 221.0 693.3 222.0 693.2 241.2 694.0 247.0 695.0 248.3 696.8 249.5 702.2 249.6 703.3 250.0 703.7 252.5 703.7 254.2 703.0 255.0 701.5 255.6 697.2 256.0 694.0 255.8 690.0 254.1 687.8 252.0 686.4 249.5 685.8 247.2 685.6 244.8 685.5 221.5 685.2 221.0 684.5 220.6 680.0 220.3 679.5 220.0 679.1 219.0 679.0 216.2 679.8 215.0 680.8 214.7 684.5 214.7 685.2 214.2 685.6 212.5 685.6 208.8 685.8 207.8 690.5 205.8ZM608.1 213.8 611.5 213.8 615.5 214.6 618.7 216.0 621.5 218.4 623.6 221.0 625.1 223.8 626.0 227.0 626.6 231.2 626.7 235.0 626.1 235.8 625.2 236.1 599.0 236.2 597.8 236.3 597.3 236.8 597.3 239.2 598.7 243.5 600.2 245.8 602.0 247.5 603.8 248.5 606.2 249.5 609.2 250.1 615.2 250.0 622.0 248.7 622.8 248.8 623.3 249.2 623.8 250.2 624.1 252.2 624.0 253.2 623.5 253.8 617.5 255.4 612.2 256.0 606.2 255.8 603.0 255.0 599.8 253.8 596.8 251.9 594.0 249.2 592.0 246.5 590.2 242.0 589.7 239.2 589.6 235.8 589.9 230.0 592.0 224.2 594.0 221.0 596.5 218.3 599.8 216.0 603.2 214.6 606.0 213.9 608.0 213.8ZM387.2 214.0 391.2 214.3 395.5 216.0 398.0 218.1 399.8 220.0 401.9 224.2 402.8 231.2 402.8 253.2 402.4 254.8 401.2 255.3 395.5 255.3 394.9 254.8 394.7 249.5 394.7 231.0 393.5 224.8 391.0 222.1 388.2 220.7 386.0 220.3 384.2 220.3 381.8 221.0 378.5 222.8 376.5 225.2 375.1 228.2 374.7 231.2 374.8 251.5 374.5 254.7 374.0 255.1 373.0 255.4 367.8 255.3 367.2 255.1 367.0 254.5 366.6 252.8 366.8 215.4 367.5 214.8 370.0 214.7 371.8 214.7 373.0 215.1 373.5 215.8 373.9 219.2 374.5 220.2 376.2 218.4 380.0 215.8 382.8 214.7 387.0 214.0ZM453.3 214.0 455.2 213.9 459.8 214.5 463.0 215.2 464.8 216.0 465.1 216.5 465.1 217.2 463.8 221.0 463.0 221.5 457.8 220.2 453.0 220.1 448.3 221.2 445.2 223.1 442.5 226.0 441.0 229.2 440.1 232.8 440.2 238.5 441.4 241.8 443.0 244.5 446.0 247.5 448.2 248.6 451.5 249.6 453.5 249.7 458.2 249.6 462.8 248.3 463.6 248.5 464.8 251.5 465.0 252.8 464.7 253.5 463.5 254.3 457.5 255.8 452.5 256.0 448.8 255.8 442.8 253.9 440.2 252.4 438.0 250.5 435.4 247.5 433.9 244.8 432.7 241.5 432.1 238.8 432.0 232.8 432.9 229.0 434.8 224.2 438.0 220.2 440.2 218.2 444.8 215.8 448.5 214.7 453.2 214.0ZM485.6 214.0 489.8 214.0 495.2 215.2 497.2 216.1 499.5 217.9 501.8 220.8 503.4 225.0 504.0 229.0 504.2 253.8 504.0 254.9 503.2 255.3 499.0 255.4 498.2 255.2 497.4 254.2 496.9 251.2 496.5 250.8 492.5 253.7 489.5 255.1 485.8 255.9 480.8 255.8 477.8 254.8 475.3 253.5 473.5 251.8 472.0 249.7 470.8 245.2 470.8 242.8 472.0 238.6 474.8 235.2 478.0 232.9 479.9 232.0 483.2 230.9 488.0 229.9 495.0 229.6 495.8 229.0 495.8 227.0 495.4 224.5 493.8 222.2 491.2 220.4 489.2 219.9 485.0 219.9 480.5 220.3 476.8 222.0 475.8 221.9 475.0 221.2 474.2 218.5 474.3 217.8 474.8 217.1 476.8 215.9 479.0 215.5 480.2 214.8 485.5 214.0ZM655.7 214.0 657.2 213.9 660.0 214.3 663.2 215.3 665.2 216.3 667.6 218.2 669.0 220.0 671.1 224.2 671.8 227.5 672.0 230.0 672.0 247.8 671.9 254.2 671.6 255.0 671.0 255.3 665.5 255.3 664.5 255.0 664.0 254.5 663.9 231.2 663.5 227.2 662.3 224.2 660.5 222.4 657.8 220.8 655.0 220.3 653.2 220.4 651.0 221.0 648.2 222.4 646.1 224.5 644.2 228.2 644.0 230.2 644.1 252.0 643.8 255.0 643.0 255.4 637.2 255.2 636.5 255.0 636.0 254.2 635.8 217.2 636.0 215.2 636.5 214.9 637.5 214.7 640.8 214.7 642.2 215.1 642.7 215.8 643.5 220.2 648.8 216.1 652.0 214.7 655.5 214.0ZM724.2 214.0 729.0 214.0 732.8 214.9 735.5 216.0 737.6 217.5 739.6 219.8 741.7 224.0 742.5 230.8 742.5 249.5 743.0 254.0 742.8 254.9 741.8 255.3 737.2 255.4 736.2 255.1 735.9 254.5 735.5 251.5 735.0 250.9 730.8 253.9 727.2 255.3 724.0 256.0 720.8 256.0 718.5 255.7 713.9 253.5 712.0 251.8 710.5 249.5 709.7 247.2 709.4 243.0 709.9 240.0 712.2 236.0 714.2 234.3 716.8 232.8 720.5 231.3 725.2 230.1 733.5 229.4 734.4 228.8 734.2 226.2 733.1 223.2 731.5 221.6 729.2 220.3 725.5 219.8 720.8 220.1 718.8 220.6 715.2 222.1 714.5 222.2 713.9 221.8 712.7 218.5 712.7 217.8 713.2 217.1 715.3 216.0 718.8 214.9 724.0 214.0ZM348.2 214.8 353.2 214.7 354.1 215.0 354.4 215.8 354.5 252.8 354.1 254.5 353.0 255.3 347.5 255.3 346.8 254.8 346.5 254.0 346.4 218.0 346.7 215.5 347.2 215.0 348.0 214.8ZM415.9 214.8 421.2 214.7 422.3 215.2 422.7 216.0 422.7 253.8 422.5 254.8 421.2 255.3 415.5 255.3 415.1 254.8 414.7 253.2 414.7 217.5 414.8 215.5 415.8 214.8ZM606.7 219.5 608.0 219.3 610.5 219.4 613.4 220.2 615.6 221.5 617.5 223.8 618.7 226.8 619.1 229.8 618.6 230.5 600.2 230.7 598.2 230.6 597.6 230.2 597.4 229.8 598.0 227.2 599.1 224.8 600.3 223.0 602.0 221.5 603.5 220.5 606.5 219.6ZM491.8 235.0 495.0 234.8 495.9 235.5 496.2 239.8 495.6 244.2 493.6 247.2 492.0 248.5 489.5 249.8 487.2 250.2 483.2 249.9 480.2 248.3 479.5 247.0 478.9 244.8 478.8 242.8 479.2 241.0 480.5 238.7 484.0 236.5 488.2 235.2 491.8 235.0ZM729.8 235.0 733.8 234.8 734.6 235.2 734.6 242.8 733.5 245.4 732.0 247.4 729.2 249.2 727.2 249.9 723.5 250.1 720.2 249.3 718.2 247.5 717.4 245.0 717.3 242.8 718.2 239.8 720.5 237.4 723.2 236.1 727.0 235.2 729.8 235.0Z"/><path fill="var(--lc,#00A5CF)" fill-rule="evenodd" d="M693.8 272.0 695.5 271.8 696.4 272.5 696.5 279.8 696.8 280.6 697.5 280.6 699.0 279.7 703.2 279.0 706.2 280.0 708.7 282.8 709.7 285.8 709.7 289.2 708.9 291.8 707.8 293.5 705.3 295.5 703.0 296.1 699.8 296.0 698.8 295.7 696.5 294.3 695.9 295.5 695.2 296.0 694.0 295.8 693.3 295.2 693.3 273.0 693.8 272.0ZM663.1 272.8 664.8 272.7 667.5 273.4 668.3 274.2 668.4 275.2 667.2 275.9 663.2 275.5 660.8 276.1 659.3 278.0 659.3 279.8 660.6 281.5 665.8 283.9 667.7 285.2 669.4 287.5 669.7 290.0 669.3 291.8 667.9 294.0 665.8 295.4 663.5 296.1 660.0 296.1 657.8 295.8 656.2 295.1 655.8 294.0 656.0 292.9 656.8 292.6 660.0 293.4 663.5 293.3 665.3 292.2 666.2 290.8 666.3 288.8 665.2 287.2 664.2 286.5 660.2 284.9 658.0 283.5 656.5 281.7 655.9 280.0 655.8 278.2 656.2 276.8 657.7 274.8 659.2 273.7 663.0 272.8ZM726.3 273.0 727.5 273.1 728.5 274.5 728.3 275.5 727.2 276.6 725.5 276.3 724.7 275.2 725.0 273.8 726.2 273.0ZM583.6 273.2 585.5 273.2 586.5 274.2 591.3 289.0 592.0 290.5 592.5 291.0 593.2 289.4 598.3 274.5 599.0 273.6 599.8 273.2 601.2 273.2 601.9 273.8 601.8 275.2 596.5 288.8 595.8 291.5 594.8 294.0 593.5 295.9 591.0 295.9 590.1 295.2 583.1 275.0 583.1 274.0 583.5 273.3ZM607.6 279.2 609.0 279.0 612.8 279.8 613.8 280.5 615.2 282.8 615.8 284.8 615.9 295.0 615.8 295.7 615.2 296.0 613.8 295.8 612.2 294.8 609.5 296.0 605.5 296.0 604.8 295.7 603.1 294.0 602.3 292.0 602.2 290.8 603.5 288.0 606.2 286.1 611.5 285.3 612.2 284.5 611.8 282.8 610.5 281.9 608.2 281.6 605.0 282.1 604.1 281.8 603.8 280.8 604.2 280.1 607.5 279.3ZM627.4 279.2 628.2 279.3 629.0 279.7 629.2 281.2 628.5 281.9 626.1 282.5 624.5 284.5 624.0 286.8 624.0 295.0 623.8 295.7 623.2 296.0 621.2 295.8 620.7 295.0 620.8 280.2 621.5 279.6 622.8 279.6 623.2 279.8 624.2 280.9 625.5 279.9 627.2 279.3ZM635.7 279.2 639.0 279.2 641.2 279.9 643.6 282.8 644.0 285.5 644.1 295.0 643.8 295.8 643.2 296.0 642.0 295.8 640.5 294.7 637.5 296.0 635.8 296.2 633.8 295.9 631.9 294.8 630.9 293.0 630.5 291.8 630.6 290.5 632.0 287.6 634.5 286.2 639.8 285.2 640.2 285.0 640.6 284.5 640.5 283.8 639.9 282.8 639.0 282.0 636.5 281.7 633.0 282.2 632.2 282.0 631.9 281.0 632.2 280.2 635.5 279.3ZM679.8 279.2 680.8 279.0 682.5 279.2 685.5 280.0 687.9 282.0 688.9 284.2 689.5 288.2 689.2 290.0 688.2 292.5 687.5 293.5 684.2 295.7 680.8 296.1 677.5 295.6 675.5 294.2 674.0 292.5 672.9 289.5 672.8 286.2 674.2 282.5 676.8 280.2 679.8 279.3ZM720.1 279.2 721.0 279.1 721.5 279.3 721.9 280.0 721.9 281.2 721.5 281.9 719.8 282.2 718.6 282.8 717.2 284.8 716.7 287.0 716.8 294.8 716.5 295.5 716.0 295.8 714.2 295.9 713.6 295.0 713.7 280.2 714.2 279.5 715.2 279.5 715.8 279.8 716.3 280.8 716.8 281.1 718.2 279.8 720.0 279.3ZM740.5 279.2 743.0 279.0 745.3 280.0 747.5 283.0 748.1 285.8 748.0 294.8 747.9 295.5 747.2 296.0 745.5 295.9 744.8 295.2 744.5 284.8 743.5 282.7 742.0 281.9 739.0 282.1 738.2 282.6 737.2 283.9 736.4 286.0 736.4 295.2 736.0 295.8 735.0 296.0 734.0 295.8 733.4 295.2 733.3 282.2 733.5 280.1 734.2 279.4 735.2 279.4 735.8 279.8 736.2 280.8 736.8 281.0 738.2 279.9 740.5 279.3ZM759.0 279.2 760.8 279.0 764.5 280.0 766.8 282.1 768.0 284.3 768.3 287.8 768.0 290.5 767.6 291.8 765.8 294.2 764.0 295.3 762.5 295.9 758.8 296.0 756.2 295.5 753.7 293.5 751.9 290.0 751.8 286.0 752.2 284.5 753.2 282.5 756.0 279.9 759.0 279.3ZM725.8 279.5 726.8 279.3 727.5 279.5 728.0 280.0 728.2 280.8 728.2 294.8 728.0 295.5 727.5 295.9 725.8 295.8 725.2 295.5 725.0 295.0 725.0 281.0 725.2 280.0 725.8 279.5ZM679.9 281.8 682.2 281.7 683.5 282.1 685.3 284.0 686.0 285.8 686.1 288.5 685.5 290.8 683.5 293.0 682.5 293.6 680.5 293.7 678.5 292.9 677.1 291.5 676.1 289.2 676.1 287.2 676.4 285.0 678.0 282.7 678.8 282.1 679.8 281.8ZM700.4 281.8 703.0 281.8 704.4 282.5 705.5 283.8 706.4 286.5 706.3 289.2 705.5 291.5 703.8 293.2 702.8 293.6 700.2 293.6 699.1 293.2 697.2 291.6 696.5 289.8 696.5 286.0 697.0 284.2 698.5 282.4 700.2 281.8ZM758.9 281.8 761.0 281.6 762.8 282.2 764.4 284.0 765.0 285.5 765.3 288.0 764.9 289.8 763.5 292.0 762.5 293.0 761.5 293.5 759.2 293.7 757.2 292.9 756.2 291.7 755.2 289.2 755.2 286.2 756.1 283.8 757.0 282.6 758.8 281.8ZM609.9 287.8 611.0 287.6 612.0 288.1 612.3 288.8 612.4 290.2 612.3 291.2 611.8 292.1 610.8 293.2 609.8 293.6 608.0 293.7 606.8 293.4 606.0 292.5 605.6 291.0 605.9 289.8 606.5 288.7 607.5 288.2 609.8 287.8ZM638.3 287.8 640.3 288.0 640.7 288.8 640.6 290.5 639.4 292.8 638.5 293.4 637.5 293.7 635.8 293.6 634.5 293.0 633.9 292.0 633.9 290.5 634.3 289.5 635.5 288.3 638.2 287.8Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="rot portada">
+  <div class="rot-b">
+    <button class="v-menu bt cl" type="button" aria-controls="menu" aria-expanded="false"><span class="ham" aria-hidden="true"><i></i><i></i><i></i></span><span>Menú</span></button>
+    <button class="rot-logo" type="button" data-ir="portada" aria-label="Clínica Dental Vara Sobrino, ir al principio"><svg viewBox="0 0 257 353" aria-hidden="true"><use href="#lg-diente" xlink:href="#lg-diente"/></svg><span class="rot-n">Vara Sobrino</span></button>
+    <a class="rot-cita bt cl" href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20en%20la%20cl%C3%ADnica."><i class="p" aria-hidden="true"></i><span>Pedir<span class="tx"> cita</span></span></a>
+  </div>
+  <nav class="rot-t" aria-label="Secciones">
+    <button class="sg actual" type="button" data-ir="portada"><span class="n">01</span><span class="t">Inicio</span></button>
+    <button class="sg" type="button" data-ir="tratamientos"><span class="n">02</span><span class="t">Tratamientos</span></button>
+    <button class="sg" type="button" data-ir="clinica"><span class="n">03</span><span class="t">La clínica</span></button>
+    <button class="sg" type="button" data-ir="doctores"><span class="n">04</span><span class="t">Doctores</span></button>
+    <button class="sg" type="button" data-ir="cita"><span class="n">05</span><span class="t">Cita y cómo llegar</span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="portada" class="por" data-n="01" aria-label="Inicio">
+    <div class="por-f">
+      <div class="ft-e">
+        <picture><source media="(max-width:900px)" srcset="assets/img/portada-m.webp"><img class="nit cargada" src="assets/img/portada.webp" alt="Gabinete de la clínica con el sillón, la lámpara y el logo en la pantalla" fetchpriority="high"></picture>
+        <div class="vh"><picture><source media="(max-width:900px)" srcset="assets/img/portada-m-vaho.webp"><img src="assets/img/portada-vaho.webp" alt=""></picture></div>
+      </div>
+    </div>
+    <div class="por-perfil" aria-hidden="true"></div>
+    <div class="rasqueta" aria-hidden="true"></div>
+    <div class="por-c">
+      <div class="por-logo"><svg viewBox="0 0 753 353" role="img" aria-label="Clínica Dental Vara Sobrino"><use href="#lg-entero" xlink:href="#lg-entero"/></svg></div>
+      <h1 class="rv" style="--d:0">Clínica dental familiar <em>en Leganés</em></h1>
+      <p class="lead rv" style="--d:1">Ortodoncia, implantes, estética dental y odontología general, a pie de calle en El Carrascal.</p>
+      <div class="por-b rv" style="--d:2">
+        <a class="bt lleno" href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20en%20la%20cl%C3%ADnica."><i class="p" aria-hidden="true"></i>Cita por WhatsApp</a>
+        <a class="bt" href="tel:+34917034236">917 03 42 36</a>
+      </div>
+      <p class="ahora k rv" style="--d:3"><i></i><span class="ahora-t">Lunes a viernes, de 10:00 a 13:30 y de 17:00 a 20:00</span></p>
+    </div>
+  </section>
+
+  <section id="tratamientos" class="pad tr" data-n="02" aria-labelledby="tr-h">
+    <figure class="ft marco tr-f" style="--ph:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQBACdASocABUAPs1YpUunpaOhsBgMAPAZiWcAwcwQNa1hOifJPiC95lvs0I/JkAD9RjVXSfq3ZIb2YFScGvzD9qkEUpQLJEnm4N2zGLA9uWYeOd5GHrLbqb7Z/+W0G8D3qAAA)" data-par>
+      <div class="ft-m"><div class="ft-e">
+        <img class="nit" src="assets/img/gabinete.webp" alt="Segundo gabinete, con el sillón y el equipo junto a la mampara" loading="lazy">
+        <div class="vh"><img src="assets/img/gabinete-vaho.webp" alt=""></div>
+      </div></div>
+      <div class="tr-banda" aria-hidden="true"><span>Tratamientos</span></div>
+    </figure>
+    <div class="tr-c">
+      <p class="ceja k rv"><span class="n">02</span><span>Tratamientos</span></p>
+      <h2 id="tr-h" class="rv" style="--d:1">Todo lo que necesita tu boca, <em>en la misma consulta</em></h2>
+      <ol class="tr-l">
+        <li class="rv" style="--d:2"><a href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20ortodoncia." data-tr="Ortodoncia"><span class="n">01</span><span class="nm">Ortodoncia</span><span class="ir">Pedir cita</span><span class="ds">Brackets y aparatos, niños y adultos</span></a></li>
+        <li class="rv" style="--d:2"><a href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20est%C3%A9tica%20dental." data-tr="Estética dental"><span class="n">02</span><span class="nm">Estética dental</span><span class="ir">Pedir cita</span><span class="ds">Blanqueamiento y carillas</span></a></li>
+        <li class="rv" style="--d:3"><a href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20implantes." data-tr="Implantes"><span class="n">03</span><span class="nm">Implantes</span><span class="ir">Pedir cita</span><span class="ds">Para reponer piezas que faltan</span></a></li>
+        <li class="rv" style="--d:3"><a href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20endodoncia." data-tr="Endodoncia"><span class="n">04</span><span class="nm">Endodoncia</span><span class="ir">Pedir cita</span><span class="ds">Conductos, para salvar el diente</span></a></li>
+        <li class="rv" style="--d:4"><a href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20pr%C3%B3tesis." data-tr="Prótesis"><span class="n">05</span><span class="nm">Prótesis</span><span class="ir">Pedir cita</span><span class="ds">Coronas, puentes, fijas o removibles</span></a></li>
+        <li class="rv" style="--d:4"><a href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20periodoncia." data-tr="Periodoncia"><span class="n">06</span><span class="nm">Periodoncia</span><span class="ir">Pedir cita</span><span class="ds">El cuidado de las encías</span></a></li>
+        <li class="rv" style="--d:5"><a href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20para%20una%20revisi%C3%B3n." data-tr="Revisiones"><span class="n">07</span><span class="nm">Revisiones y empastes</span><span class="ir">Pedir cita</span><span class="ds">Limpiezas y prevención</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="clinica" class="pad vit"data-n="03" aria-labelledby="cl-h">
+    <div class="cl-cab">
+      <div>
+        <p class="ceja k rv"><span class="n">03</span><span>La clínica</span></p>
+        <h2 id="cl-h" class="rv" style="--d:1">A pie de calle, <em>en El Carrascal</em></h2>
+      </div>
+      <p class="lead rv" style="--d:2">Recepción a la vista, gabinetes separados por mamparas y la radiografía panorámica en la propia clínica, sin ir a otro centro.</p>
+    </div>
+    <div class="cl-v">
+      <figure class="ft" style="--ph:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBQCdASocABMAPs1SokunpKMht/VYAPAZiWcAzNA2N6RwMaQd/yuN1EvAYs/RHWq38AD56Dqx6qY/nL+SYQFh2v3DzVtqbpwpRVWJtPjmMA1gFnK9DKlMNSl5gbesFgsvtvZRGjNAtPQ4nP1PBCAA);--d:0" data-par>
+        <div class="ft-m"><div class="ft-e">
+          <img class="nit" src="assets/img/recepcion.webp" alt="Recepción y sala de espera, con la pared celeste y una orquídea" loading="lazy">
+          <div class="vh"><img src="assets/img/recepcion-vaho.webp" alt=""></div>
+        </div></div>
+        <figcaption><b>Recepción</b><span>y sala de espera</span></figcaption>
+      </figure>
+      <figure class="ft" style="--ph:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQBACdASoTABwAPrlKnEunJKKht+gA4BcJZwDGBDV4IaQHz5SrYcHIVA4iO0BS4AD+kBFI3TGlZhDP/w/+5qaGIPQmg1AVEjuEjpzgQU3GYjA39DGAAA==);--d:1" data-par>
+        <div class="ft-m"><div class="ft-e">
+          <img class="nit" src="assets/img/pasillo.webp" alt="Pasillo de los gabinetes, con mamparas de cristal y perfiles negros" loading="lazy">
+          <div class="vh"><img src="assets/img/pasillo-vaho.webp" alt=""></div>
+        </div></div>
+        <span class="tirador" aria-hidden="true"></span>
+        <figcaption><b>Gabinetes</b><span>tras las mamparas</span></figcaption>
+      </figure>
+      <figure class="ft" style="--ph:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwBACdASoVABwAPsFMnkunpCKht/qoAPAYCWkAAFvjli+DnnUb3sVjj1zE0B/gAP7qfaTlCgZuw1cY1xKqDhDuHxcf+aNP3lMxCkSHt9WqBlFYAAA=);--d:2" data-par>
+        <div class="ft-m"><div class="ft-e">
+          <img class="nit" src="assets/img/panoramica.webp" alt="Aparato de radiografía panorámica en su sala" loading="lazy">
+          <div class="vh"><img src="assets/img/panoramica-vaho.webp" alt=""></div>
+        </div></div>
+        <figcaption><b>Panorámica</b><span>radiografía en la clínica</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="doctores" class="pad dr" data-n="04" aria-labelledby="dr-h">
+    <figure class="ft marco dr-f" style="--ph:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABwBQCdASoXABwAPtFYpUwoJSOiKA1RABoJQBOmWqfqCpY1768Rv67kWTQ5fHgX72VwcLooAP7DSjqIxRatGPVJIsgItCrqOyk1RcxqfPVhbJIQjO9ZumdOq+4CjC2PrgnFALVVjNa88vV86nXcVoAA)" data-par>
+      <div class="ft-m"><div class="ft-e">
+        <img class="nit" src="assets/img/doctor.webp" alt="El doctor Luis Miguel Vara de la Fuente con los brazos cruzados en el gabinete" loading="lazy">
+        <div class="vh"><img src="assets/img/doctor-vaho.webp" alt=""></div>
+      </div></div>
+      <figcaption class="dr-vin"><b>Dr. L. M. Vara de la Fuente</b><span>Col. 6221</span></figcaption>
+    </figure>
+    <div class="dr-c">
+      <p class="ceja k rv"><span class="n">04</span><span>Doctores</span></p>
+      <h2 id="dr-h" class="rv" style="--d:1">Quién te <em>atiende</em></h2>
+      <div class="placas">
+        <div class="placa rv" style="--d:2">
+          <h3>Dr. Luis Miguel Vara de la Fuente</h3>
+          <span class="col">Col. 6221</span>
+          <ul>
+            <li><b>Odontología</b>, Universidad Alfonso X el Sabio</li>
+            <li><b>Posgrado en Ortodoncia</b></li>
+            <li><b>Implantología Integral</b>, Universidad Complutense</li>
+            <li class="ex">Ciencias Biológicas, Universidad Complutense</li>
+            <li class="ex">Máster en Dirección de Servicios Sanitarios, ICADE</li>
+          </ul>
+        </div>
+        <div class="placa rv" style="--d:3">
+          <h3>Dra. Alicia Vara Sobrino</h3>
+          <span class="col">Col. 16459</span>
+          <ul>
+            <li><b>Odontología</b>, Universidad de Salamanca</li>
+            <li><b>Formación continuada</b> en Ortodoncia</li>
+          </ul>
+        </div>
+      </div>
+      <p class="cita-t rv" style="--d:4"><q>Nosotros no tenemos clientes: tratamos pacientes</q><small>Clínica Dental Vara Sobrino</small></p>
+    </div>
+  </section>
+
+  <section id="cita" class="pad ci" data-n="05" aria-labelledby="ci-h">
+    <div class="ci-c">
+      <p class="ceja k rv"><span class="n">05</span><span>Cita y cómo llegar</span></p>
+      <h2 id="ci-h" class="rv" style="--d:1">Pide <em>cita</em></h2>
+      <p class="lead rv" style="--d:2">Escríbenos por WhatsApp o llámanos en horario de clínica y te damos hora.</p>
+      <div class="ci-b rv" style="--d:2">
+        <a class="bt lleno" href="https://wa.me/34629425002?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20en%20la%20cl%C3%ADnica."><i class="p" aria-hidden="true"></i><span>WhatsApp<span class="nmr"> 629 42 50 02</span></span></a>
+        <a class="bt" href="tel:+34917034236"><span>Llamar<span class="nmr"> 917 03 42 36</span></span></a>
+      </div>
+      <dl class="ci-d rv" style="--d:3">
+        <div><dt class="k">Horario</dt><dd><table class="horas"><tbody><tr data-d="1 2 3 4 5"><td>Lunes a viernes</td><td>10:00–13:30 · 17:00–20:00</td></tr><tr data-d="6 0"><td>Sábado y domingo</td><td>Cerrado</td></tr></tbody></table><p class="ahora k" style="margin-top:8px"><i></i><span class="ahora-t"></span></p></dd></div>
+        <div><dt class="k">Dirección</dt><dd>Av. Rey Juan Carlos I, 59<span class="sl">, </span><br>28916 Leganés<span class="mad">, Madrid</span></dd></div>
+        <div class="ml"><dt class="k">Correo</dt><dd><a href="mailto:contacto@clinicadentalmadridsur.es">contacto@clinicadentalmadridsur.es</a></dd></div>
+      </dl>
+    </div>
+    <div class="ci-m rv" style="--d:2">
+      <figure class="ft marco noche" style="--ph:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBQCdASocABMAPtFUpEuoJKOhsBgMAQAaCWMAygAywuIr8tkYopvh+1M8wrtRfE5AAP7xqg9BFHpsQquocyT22tlYfq0Yav3W7/9aZq387va0UIeBRCHPQz7Cmq6Mp5gAAA==)">
+        <img class="nit" src="assets/img/noche.webp" alt="La fachada de la clínica de noche, con el rótulo iluminado" loading="lazy">
+        <figcaption class="sr">La fachada, de noche</figcaption>
+      </figure>
+      <a class="mapa marco" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cl%C3%ADnica+Dental+Vara+Sobrino%2C+Av.+Rey+Juan+Carlos+I%2C+59%2C+28916+Legan%C3%A9s" aria-label="Abrir la ruta hasta la clínica en Google Maps">
+        <img src="assets/img/mapa.webp" alt="" loading="lazy">
+        <span class="pin clin" style="left:var(--cx);top:var(--cy)"><svg viewBox="0 0 257 353" aria-hidden="true"><use href="#lg-diente" xlink:href="#lg-diente"/></svg></span>
+        <span class="pin-t cl" style="left:var(--cx);top:var(--cy)">Vara Sobrino</span>
+        <span class="pin est" style="left:var(--ex);top:var(--ey)"></span>
+        <span class="pin-t e1" style="left:var(--ex);top:var(--ey)"><span class="lrg">Metro </span>El Carrascal</span>
+        <span class="pin est" style="left:var(--zx);top:var(--zy)"></span>
+        <span class="pin-t e2" style="left:var(--zx);top:var(--zy)"><span class="lrg">Cercanías </span>Zarzaquemada</span>
+        <span class="bt mapa-r">Cómo llegar</span>
+        <span class="mapa-osm">© OpenStreetMap</span>
+      </a>
+      <ul class="tra">
+        <li><b>Metro L12</b>El Carrascal, a 4 minutos andando<span>, unos 260 m</span></li>
+        <li><b>Cercanías C-5</b>Zarzaquemada, a 9 minutos<span>, unos 650 m</span></li>
+        <li><b>Bus 485 y L1</b>Parada Av. Rey Juan Carlos I – Av. Francia<span>; 481, 488 y 497 en Av. Portugal</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div><svg viewBox="0 0 753 353" role="img" aria-label="Clínica Dental Vara Sobrino"><use href="#lg-entero" xlink:href="#lg-entero"/></svg></div>
+  <div><span class="k">Clínica</span>Av. Rey Juan Carlos I, 59<br>28916 Leganés, Madrid</div>
+  <div><span class="k">Contacto</span><a href="tel:+34917034236">917 03 42 36</a><br>WhatsApp <a href="https://wa.me/34629425002">629 42 50 02</a><br><a href="mailto:contacto@clinicadentalmadridsur.es">Escribir un correo</a></div>
+  <div><span class="k">Horario</span>Lunes a viernes<br>10:00–13:30 y 17:00–20:00<br>Sábado y domingo, cerrado</div>
+  <div class="pie-b"><span>© Clínica Dental Vara Sobrino</span><span>Ortodoncia · Implantes · Estética dental · Odontología general</span></div>
+</footer>
+
+<div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="mp-fondo"></div>
+  <div class="mp">
+    <div class="mp-top"><span class="k">Menú</span><button class="mp-x" type="button"><span>Cerrar</span><span class="x" aria-hidden="true"></span></button></div>
+    <ol>
+      <li><button class="it" type="button" data-ir="portada" style="--i:0"><span class="n">01</span><span class="t">Inicio</span></button></li>
+      <li><button class="it" type="button" data-ir="tratamientos" style="--i:1"><span class="n">02</span><span class="t">Tratamientos</span></button></li>
+      <li><button class="it" type="button" data-ir="clinica" style="--i:2"><span class="n">03</span><span class="t">La clínica</span></button></li>
+      <li><button class="it" type="button" data-ir="doctores" style="--i:3"><span class="n">04</span><span class="t">Doctores</span></button></li>
+      <li><button class="it" type="button" data-ir="cita" style="--i:4"><span class="n">05</span><span class="t">Cita y cómo llegar</span></button></li>
+    </ol>
+    <dl>
+      <div><dt class="k">Teléfono</dt><dd><a href="tel:+34917034236">917 03 42 36</a></dd></div>
+      <div><dt class="k">WhatsApp</dt><dd><a href="https://wa.me/34629425002">629 42 50 02</a></dd></div>
+      <div><dt class="k">Dirección</dt><dd>Av. Rey Juan Carlos I, 59<br>28916 Leganés</dd></div>
+      <div><dt class="k">Hoy</dt><dd class="ahora k"><i></i><span class="ahora-t"></span></dd></div>
+    </dl>
+  </div>
+</div>
+
+<div id="ficha" class="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-t">
+  <div class="ficha-c">
+    <button id="ficha-x" class="ficha-x" type="button" aria-label="Cerrar"></button>
+    <p class="k" id="ficha-t">Teléfono de la clínica</p>
+    <p class="ficha-num">917 03 42 36</p>
+    <p class="ahora k"><i></i><span class="ahora-t"></span></p>
+    <div class="ficha-b">
+      <button id="copiar" class="bt lleno" type="button" hidden><i class="p" aria-hidden="true"></i><span>Copiar número</span></button>
+      <a id="f-llamar" class="bt lleno" href="tel:+34917034236"><i class="p" aria-hidden="true"></i>Llamar</a>
+      <a class="bt" href="https://wa.me/34629425002">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document,h=d.documentElement;
+  function $(s,c){return (c||d).querySelector(s);}
+  function $$(s,c){return [].slice.call((c||d).querySelectorAll(s));}
+  var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var movil=/Android.*Mobile|iPhone|iPod|Windows Phone/.test(navigator.userAgent);
+  var tactil=window.matchMedia&&matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var secciones=$$('main > section');
+
+  /* Chinchetas: se colocan sobre el recorte real del mapa (object-fit:cover), sea cual sea el tamaño del marco */
+  var mapa=$('.mapa');
+  var PIN={cx:56.26,cy:66.69,ex:74.23,ey:63.29,zx:29.62,zy:18.52},MW=1600,MH=1200;
+  function pines(){
+    var W=mapa.clientWidth,H=mapa.clientHeight;if(!W||!H)return;
+    var s=Math.max(W/MW,H/MH),ox=(W-MW*s)/2,oy=(H-MH*s)/2;
+    for(var k in PIN){var x=k.charAt(1)==='x';mapa.style.setProperty('--'+k,((x?ox:oy)+PIN[k]/100*(x?MW:MH)*s).toFixed(1)+'px');}
+  }
+  pines();addEventListener('resize',pines);
+
+  /* Entrada: el cristal está empañado, el vinilo se posa y una rasqueta lo limpia */
+  var fotoP=$('.por-f .nit');
+  function finEntrada(){h.classList.remove('entra','arranca');}
+  if(h.classList.contains('entra')){
+    if(window.scrollY>10){finEntrada();}
+    else{
+      var t0=performance.now(),va=false;
+      var arranca=function(){
+        if(va)return;va=true;void h.offsetWidth;h.classList.add('arranca');
+        $('.rot').addEventListener('animationend',function(e){if(e.animationName==='baja')finEntrada();});
+        setTimeout(finEntrada,5200);
+      };
+      (function espera(){
+        if((fotoP.complete&&fotoP.naturalWidth)||performance.now()-t0>700){arranca();}else{requestAnimationFrame(espera);}
+      })();
+      addEventListener('scroll',function(){if(window.scrollY>40)finEntrada();},{passive:true});
+      addEventListener('resize',finEntrada);
+    }
+  }
+
+  /* Abierta o cerrada, con la hora de Leganés */
+  var LV=[[600,810],[1020,1200]];
+  var HOR={1:LV,2:LV,3:LV,4:LV,5:LV};
+  var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function hhmm(m){var hh=Math.floor(m/60),mm=m%60;return hh+':'+(mm<10?'0':'')+mm;}
+  function ahora(){
+    try{
+      var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+      var o={};p.forEach(function(x){o[x.type]=x.value;});
+      return {dia:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday],min:(+o.hour%24)*60+(+o.minute)};
+    }catch(e){var n=new Date();return {dia:n.getDay(),min:n.getHours()*60+n.getMinutes()};}
+  }
+  function estado(a){
+    var t=HOR[a.dia]||[];
+    for(var i=0;i<t.length;i++){
+      if(a.min>=t[i][0]&&a.min<t[i][1])return {on:true,txt:'Abierto · hasta las '+hhmm(t[i][1])};
+      if(a.min<t[i][0])return {on:false,txt:'Cerrado · abre hoy a las '+hhmm(t[i][0])};
+    }
+    for(var k=1;k<=7;k++){var dd=(a.dia+k)%7;if(HOR[dd])return {on:false,txt:'Cerrado · abre '+(k===1?'mañana':'el '+DIAS[dd])+' a las '+hhmm(HOR[dd][0][0])};}
+    return {on:false,txt:''};
+  }
+  function pinta(){
+    var a=ahora(),e=estado(a);
+    $$('.ahora').forEach(function(x){x.classList.toggle('on',e.on);});
+    $$('.ahora-t').forEach(function(x){x.textContent=e.txt;});
+    $$('.horas tr').forEach(function(tr){tr.classList.toggle('hoy',(' '+tr.getAttribute('data-d')+' ').indexOf(' '+a.dia+' ')>-1);});
+  }
+  pinta();setInterval(pinta,60000);
+
+  /* Lo que queda por debajo de la pantalla espera a asomar empañado */
+  if(!quieto){secciones.forEach(function(s){if(s.getBoundingClientRect().top>innerHeight*.85)s.classList.add('pre');});}
+  var rot=$('.rot'),sgs=$$('.sg'),items=$$('#menu .it'),actual=null;
+  function marca(s){
+    if(s===actual)return;actual=s;
+    rot.classList.toggle('portada',s.id==='portada');
+    sgs.forEach(function(b){b.classList.toggle('actual',b.getAttribute('data-ir')===s.id);});
+    items.forEach(function(b){b.classList.toggle('actual',b.getAttribute('data-ir')===s.id);});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.classList.contains('pre')){e.target.classList.remove('pre');e.target.classList.add('vista');}});},{threshold:.14});
+    var act=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)marca(e.target);});},{rootMargin:'-45% 0px -45% 0px'});
+    secciones.forEach(function(s){io.observe(s);act.observe(s);});
+  }else{secciones.forEach(function(s){s.classList.remove('pre');});}
+
+  /* Las fotos se ven cuando ya están descodificadas; hasta entonces, el cristal empañado */
+  $$('.ft .nit').forEach(function(im){
+    function lista(){im.classList.add('cargada');}
+    function llega(){if(im.decode){im.decode().then(lista,lista);}else{lista();}}
+    if(im.complete&&im.naturalWidth){llega();}
+    else{im.addEventListener('load',llega);im.addEventListener('error',lista);}
+  });
+
+  /* Tratamientos: la franja esmerilada de la foto baja hasta el tratamiento que se señala */
+  var trF=$('.tr-f'),trB=$('.tr-banda span'),filas=$$('.tr-l a');
+  if(trF&&window.matchMedia('(hover:hover) and (min-width:901px)').matches){
+    filas.forEach(function(a,i){
+      a.addEventListener('mouseenter',function(){
+        var t=6+i*(70/(filas.length-1));
+        trF.style.setProperty('--vt',t.toFixed(1)+'%');trF.style.setProperty('--vb',(100-t-16).toFixed(1)+'%');
+        trB.textContent=a.getAttribute('data-tr');
+      });
+    });
+    $('.tr-l').addEventListener('mouseleave',function(){trF.style.removeProperty('--vt');trF.style.removeProperty('--vb');trB.textContent='Tratamientos';});
+  }
+
+  /* Con el scroll: la portada se empaña al irse y las fotos se deslizan un poco dentro de su marco */
+  var pars=$$('[data-par]'),por=$('.por'),porF=$('.por-f'),porC=$('.por-c'),pend=false;
+  function lim(v,a,b){return Math.max(a,Math.min(b,v));}
+  function mueve(){
+    pend=false;var vh=innerHeight,y=window.scrollY,r;
+    if(quieto||tactil)return;
+    /* primero todas las medidas y después todos los cambios */
+    var rp=pars.map(function(f){return f.getBoundingClientRect();});
+    if(y<vh*1.2&&!h.classList.contains('arranca')){
+      porF.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0) scale('+(1+y/vh*.05).toFixed(4)+')';
+      por.style.setProperty('--n',lim(y/(vh*.8),0,1).toFixed(3));
+      porC.style.opacity=lim(1-y/(vh*.6),0,1).toFixed(3);
+      porC.style.transform='translate3d(0,'+(-y*.12).toFixed(1)+'px,0)';
+    }
+    pars.forEach(function(f,i){
+      r=rp[i];if(r.bottom<-60||r.top>vh+60)return;
+      var off=lim((r.top+r.height*.5-vh*.5)/vh,-1,1);
+      f.style.setProperty('--py',(off*-4).toFixed(2)+'%');
+    });
+  }
+  function pide(){if(!pend){pend=true;requestAnimationFrame(mueve);}}
+  addEventListener('scroll',pide,{passive:true});
+  addEventListener('resize',pide);
+  mueve();
+
+  /* Desplazamiento propio, que se cancela si la persona toca o mueve la rueda */
+  var anim=null;
+  function para(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+  addEventListener('wheel',para,{passive:true});
+  addEventListener('touchstart',para,{passive:true});
+  function ir(id){
+    var t=d.getElementById(id);if(!t)return;
+    var y0=window.scrollY,y1=id==='portada'?0:Math.round(t.getBoundingClientRect().top+y0);
+    if(quieto){scrollTo(0,y1);return;}
+    var dur=Math.min(1900,Math.max(850,Math.abs(y1-y0)*.55)),t0=performance.now();
+    para();
+    (function paso(n){
+      var p=Math.min(1,Math.max(0,(n-t0)/dur));
+      var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      scrollTo(0,y0+(y1-y0)*e);
+      anim=p<1?requestAnimationFrame(paso):null;
+    })(t0);
+  }
+
+  /* Índice: la mampara entra desde la derecha */
+  var menu=$('#menu'),vMenu=$$('.v-menu'),ultimo=null;
+  menu.setAttribute('aria-hidden','true');
+  function abreMenu(){
+    finEntrada();ultimo=d.activeElement;pinta();
+    menu.classList.add('abierto');menu.setAttribute('aria-hidden','false');
+    vMenu.forEach(function(b){b.setAttribute('aria-expanded','true');});
+    h.style.overflow='hidden';
+    setTimeout(function(){var b=$('.it.actual',menu)||$('.it',menu);if(b)b.focus({preventScroll:true});},quieto?0:700);
+  }
+  function cierraMenu(){
+    if(!menu.classList.contains('abierto'))return;
+    menu.classList.remove('abierto');menu.setAttribute('aria-hidden','true');
+    vMenu.forEach(function(b){b.setAttribute('aria-expanded','false');});
+    h.style.overflow='';if(ultimo&&ultimo.focus)ultimo.focus({preventScroll:true});
+  }
+  vMenu.forEach(function(b){b.addEventListener('click',abreMenu);});
+  $('.mp-x').addEventListener('click',cierraMenu);
+  $('.mp-fondo').addEventListener('click',cierraMenu);
+  d.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-ir]'):null;
+    if(b){finEntrada();var dentro=menu.classList.contains('abierto');cierraMenu();var id=b.getAttribute('data-ir');if(dentro&&!quieto){setTimeout(function(){ir(id);},420);}else{ir(id);}}
+  });
+
+  /* Ficha del teléfono (en el ordenador, el número se copia en vez de llamar) */
+  var ficha=$('#ficha'),copiar=$('#copiar');
+  function abreFicha(e){if(e)e.preventDefault();finEntrada();cierraMenu();pinta();ficha.classList.add('abierta');h.style.overflow='hidden';var f=$('.ficha-b .bt:not([hidden])',ficha);if(f)f.focus({preventScroll:true});}
+  function cierraFicha(){if(!ficha.classList.contains('abierta'))return;ficha.classList.remove('abierta');h.style.overflow='';}
+  if(!movil){
+    $('#f-llamar').hidden=true;copiar.hidden=false;
+    $$('main a[href^="tel:"], #menu a[href^="tel:"], footer a[href^="tel:"]').forEach(function(a){
+      a.removeAttribute('href');a.setAttribute('role','button');a.tabIndex=0;a.style.cursor='pointer';
+      a.addEventListener('click',abreFicha);
+      a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')abreFicha(e);});
+    });
+  }
+  $('#ficha-x').addEventListener('click',cierraFicha);
+  ficha.addEventListener('click',function(e){if(e.target===ficha)cierraFicha();});
+  copiar.addEventListener('click',function(){
+    var s=copiar.querySelector('span');
+    function ok(){s.textContent='Número copiado';}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText('917034236').then(ok);}
+    else{var t=d.createElement('textarea');t.value='917034236';d.body.appendChild(t);t.select();try{d.execCommand('copy');ok();}catch(err){}d.body.removeChild(t);}
+  });
+
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){cierraFicha();cierraMenu();}});
+  window.__animOk=true;
+})();
+</script>
+</body>
+</html>
