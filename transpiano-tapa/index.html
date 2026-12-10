@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transpiano · Transporte de pianos en Leganés</title>
+<meta name="description" content="Transporte de pianos de cola y verticales desde Leganés a toda España. Embalaje, oruga salvaescaleras y camión grúa. Presupuesto sin coste.">
+<meta name="theme-color" content="#0D0D0D">
+<script>
+(function(d){var h=d.documentElement;h.classList.add('js');
+var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
+d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classList.remove('js','entra','arranca');}});})(document);
+</script>
+<!--s--><link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><!--/s-->
+<style>
+@font-face{font-family:"Gloock";src:url(assets/fonts/gloock-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(assets/fonts/host-grotesk-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(assets/fonts/host-grotesk-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Host Grotesk";src:url(assets/fonts/host-grotesk-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --laca:#0D0D0D;--laca-2:#151413;--marfil:#F2ECE1;--marfil-2:#E5DDCF;--gris:#8E8E8E;
+  --fieltro:#EA421E;--fieltro-osc:#B5300F;--tinta:#141312;--suave-o:#A9A296;--suave-c:#5C564E;
+  --cab:64px;--teclado:72px;
+  --serif:"Gloock",Georgia,"Times New Roman",serif;--sans:"Host Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --curva:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--laca);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;color:var(--marfil);background:var(--laca);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--fieltro);outline-offset:3px}
+
+/* ---------- logo en su placa de laca, como el rótulo del atril ---------- */
+.placa{display:flex;align-items:center;background:var(--laca);border:1px solid #2A2826;padding:9px 14px 9px 13px;border-radius:3px}
+.placa svg{display:block;width:150px;height:auto}
+.logo-svg{--l1:#F2ECE1;--l2:#EA421E}
+
+/* ---------- cabecera ---------- */
+.cab{position:fixed;inset:0 0 auto 0;z-index:40;height:var(--cab);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,36px);pointer-events:none}
+.cab>*{pointer-events:auto}
+.acciones{display:flex;gap:10px;align-items:center}
+
+/* botones: teclas que se hunden, con el fieltro rojo debajo */
+.boton{position:relative;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:3px;font-family:var(--sans);font-weight:500;font-size:15px;letter-spacing:.01em;text-decoration:none;white-space:nowrap;
+  background:var(--marfil);color:var(--tinta);box-shadow:0 3px 0 #BDB4A4,0 0 0 1px #CFC6B6 inset;transition:transform .18s var(--curva),box-shadow .18s var(--curva),background .18s}
+.boton::after{content:"";position:absolute;left:10px;right:10px;bottom:-9px;height:2px;background:var(--fieltro);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--curva)}
+.boton:hover{transform:translateY(2px);box-shadow:0 1px 0 #BDB4A4,0 0 0 1px #CFC6B6 inset}
+.boton:hover::after{transform:scaleX(1)}
+.boton:active{transform:translateY(3px);box-shadow:0 0 0 #BDB4A4,0 0 0 1px #CFC6B6 inset}
+.boton.rojo{background:var(--fieltro);color:#fff;box-shadow:0 3px 0 #A52D0F}
+.boton.rojo:hover{box-shadow:0 1px 0 #A52D0F}
+.boton.rojo::after{background:var(--marfil)}
+.boton.negro{background:var(--laca);color:var(--marfil);box-shadow:0 3px 0 #000,0 0 0 1px #34312D inset}
+.boton.negro:hover{box-shadow:0 1px 0 #000,0 0 0 1px #34312D inset}
+.b-menu .rayas{display:inline-grid;gap:4px;width:16px}
+.b-menu .rayas i{display:block;height:1.5px;background:currentColor;transition:transform .3s var(--curva)}
+.b-menu:hover .rayas i:nth-child(2){transform:scaleX(.6);transform-origin:left}
+.ico{width:18px;height:18px;flex:none}
+
+/* ---------- el teclado: navegación de secciones ---------- */
+.teclado{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(520px,calc(100% - 20px))}
+.caja{position:relative;display:flex;gap:3px;padding:7px 7px 8px;background:var(--laca);border:1px solid #2A2826;border-radius:5px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.caja::before{content:"";position:absolute;left:7px;right:7px;top:4px;height:2px;background:var(--fieltro)}
+.tecla{position:relative;flex:1;height:52px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 9px 6px;background:var(--marfil);color:var(--tinta);border-radius:0 0 3px 3px;
+  box-shadow:0 3px 0 #BDB4A4;transition:transform .2s var(--curva),box-shadow .2s var(--curva),background .2s;text-align:left}
+.tecla .t{position:relative;font-size:12.5px;font-weight:500;line-height:1.25;letter-spacing:.01em}
+.tecla .t::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--fieltro);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--curva)}
+.tecla:hover{transform:translateY(2px);box-shadow:0 1px 0 #BDB4A4}
+.tecla[aria-current="true"]{background:#D8CFBF;transform:translateY(3px);box-shadow:0 0 0 #BDB4A4}
+.tecla[aria-current="true"] .t::after{transform:scaleX(1)}
+.negra{position:absolute;top:6px;width:7%;height:27px;background:linear-gradient(#1A1918,#050505);border-radius:0 0 2px 2px;z-index:2;pointer-events:none;transform:translateX(-50%);box-shadow:0 2px 0 #000}
+
+/* ---------- secciones ---------- */
+.s{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.s-laca{background:var(--laca);color:var(--marfil)}
+.s-laca-2{background:var(--laca-2);color:var(--marfil)}
+.s-marfil{background:var(--marfil);color:var(--tinta)}
+.dentro{position:relative;min-height:inherit;padding:calc(var(--cab) + 28px) clamp(20px,5vw,72px) calc(var(--teclado) + 34px)}
+.eti{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--suave-o)}
+.s-marfil .eti{color:var(--suave-c)}
+.eti::before{content:"";width:28px;height:2px;background:var(--fieltro)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(40px,4.6vw,72px);line-height:1;margin:18px 0 0}
+.entrada{font-size:18px;line-height:1.55;color:var(--suave-o);max-width:34em;margin-top:18px}
+.s-marfil .entrada{color:var(--suave-c)}
+
+/* fotos: la tapa se levanta al asomar */
+.foto{position:relative;margin:0}
+.marco{position:relative;overflow:hidden;width:100%;height:100%;background:#1E1D1B center/cover no-repeat}
+.marco img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;transition:transform .9s var(--curva),filter .6s}
+.foto:hover .marco img{filter:brightness(1.06)}
+.foto figcaption{font-size:12.5px;letter-spacing:.02em;color:var(--suave-o);margin-top:10px}
+.s-marfil .foto figcaption{color:var(--suave-c)}
+@keyframes tapa{0%{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}50%{clip-path:polygon(0 100%,100% 30%,100% 100%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+.js .foto.pre .marco{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+.foto.abre .marco{animation:tapa 1.35s cubic-bezier(.62,.04,.22,1) both}
+.js .rev.pre{opacity:0;transform:translateY(14px)}
+.rev{transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.rev[style*="--i"]{transition-delay:calc(var(--i) * .12s)}
+
+/* ---------- 1 · portada ---------- */
+.portada .dentro{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:0;padding-right:0;padding-top:0;padding-bottom:0}
+.portada .texto{align-self:center;padding:calc(var(--cab) + 30px) clamp(20px,3.4vw,56px) calc(var(--teclado) + 40px) 0;position:relative;z-index:2}
+h1{font-size:clamp(58px,7.6vw,124px);line-height:.94;margin-top:22px}
+h1 .l{display:block}
+h1 em{font-style:normal;color:var(--fieltro)}
+.portada .entrada{font-size:clamp(17px,1.35vw,19px);max-width:27em}
+.botones{display:flex;flex-wrap:wrap;gap:14px 12px;margin-top:30px}
+.nota{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px;font-size:14px;color:var(--suave-o)}
+.nota b{font-weight:500;color:var(--marfil)}
+.estrellas{color:var(--fieltro);letter-spacing:.1em}
+.portada .foto{height:100%;min-height:100svh}
+.portada .marco{clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.portada .marco img{object-position:48% 60%}
+.filo{position:absolute;inset:0;pointer-events:none;z-index:2}
+.filo i{position:absolute;inset:0;background:var(--fieltro);clip-path:polygon(0 18%,100% 0,100% 3px,0 calc(18% + 3px))}
+.portada .pie-foto{position:absolute;right:clamp(16px,3vw,36px);bottom:calc(var(--teclado) + 30px);font-size:12.5px;color:rgba(242,236,225,.78);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+/* entrada: glissando del teclado y la tapa que se levanta */
+@keyframes tapa-intro{0%{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}45%{clip-path:polygon(0 100%,100% 34%,100% 100%,0 100%)}100%{clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}}
+@keyframes filo{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pulsa{0%,100%{transform:translateY(0);box-shadow:0 3px 0 #BDB4A4}40%{transform:translateY(4px);box-shadow:0 0 0 #BDB4A4;background:#D8CFBF}}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes zum{from{transform:scale(1.07)}to{transform:scale(1)}}
+.entra .portada .marco{animation:tapa-intro 1.55s cubic-bezier(.62,.04,.22,1) .35s both}
+.entra .portada .marco img{animation:zum 2.6s cubic-bezier(.2,.6,.2,1) .35s both}
+.entra .portada .filo{animation:filo .8s ease-out 1.75s both}
+.entra .tecla{animation:pulsa .42s ease both;animation-delay:calc(.2s + var(--k) * .09s)}
+.entra .portada .texto .ent{animation:sube .95s var(--curva) both;animation-delay:calc(1.05s + var(--i) * .11s)}
+.entra .cab{animation:aparece .7s ease 1.9s both}
+.entra .portada .pie-foto{animation:aparece .7s ease 2.1s both}
+.entra:not(.arranca) *,.entra:not(.arranca) *::before{animation-play-state:paused!important}
+
+/* ---------- 2 · servicios ---------- */
+.servicios .dentro{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(28px,4.5vw,80px);align-items:center}
+.lista{list-style:none;margin-top:26px;border-top:1px solid #D3CABB}
+.lista li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.15fr);align-items:baseline;gap:14px;padding:13px 0 12px;border-bottom:1px solid #D3CABB;transition:padding .35s var(--curva)}
+.lista li::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--fieltro);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--curva)}
+.lista .n{font-family:var(--serif);font-size:18px;color:var(--suave-c);transition:color .3s}
+.lista .nom{font-family:var(--serif);font-size:clamp(21px,1.75vw,27px);line-height:1.15}
+.lista .des{font-size:15px;color:var(--suave-c);line-height:1.4}
+.lista li:hover{padding-left:8px}
+.lista li:hover::after{transform:scaleX(1)}
+.lista li:hover .n{color:var(--fieltro-osc)}
+.servicios .foto{height:min(70svh,620px)}
+.servicios .marco img{object-position:50% 40%}
+
+/* ---------- 3 · cómo lo hacemos ---------- */
+.como .cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.como .entrada{margin:0;justify-self:end}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin-top:clamp(24px,3.4svh,40px)}
+.paso .foto,.paso .vale{height:clamp(170px,31svh,300px)}
+.paso .num{display:flex;align-items:center;gap:10px;margin-top:18px;font-family:var(--serif);font-size:15px;color:var(--fieltro)}
+.paso .num::after{content:"";flex:1;height:1px;background:#33302C}
+.paso h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.8vw,27px);line-height:1.1;margin-top:8px}
+.paso p{font-size:15px;line-height:1.45;color:var(--suave-o);margin-top:8px}
+.vale{display:flex;flex-direction:column;justify-content:space-between;padding:22px;border:1px solid #2E2B28;background:linear-gradient(160deg,#171614,#0E0E0D)}
+.vale strong{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.3vw,36px);line-height:1.05}
+.vale strong em{font-style:normal;color:var(--fieltro)}
+.vale .boton{align-self:flex-start;height:40px;padding:0 16px;font-size:14px}
+.paso .foto.inserto{position:absolute;left:-8px;bottom:-12px;width:54%;height:42%;z-index:2;box-shadow:0 0 0 5px var(--laca)}
+.paso .esc > .marco img{object-position:72% 50%}
+
+/* ---------- 4 · opiniones ---------- */
+.opiniones .dentro{display:grid;grid-template-columns:minmax(0,25fr) minmax(0,36fr) minmax(0,39fr);gap:clamp(24px,3.6vw,64px);align-items:center}
+.nota-g{font-family:var(--serif);font-size:clamp(110px,12vw,190px);line-height:.85;letter-spacing:-.03em}
+.nota-g small{font-size:.32em;letter-spacing:0;color:var(--suave-c)}
+.opiniones .estrellas{display:block;font-size:22px;margin-top:16px}
+.opiniones .cuenta{font-size:15px;color:var(--suave-c);margin-top:6px}
+.citas{display:grid;gap:clamp(18px,3svh,30px)}
+blockquote{position:relative;padding-left:22px;border-left:2px solid var(--fieltro)}
+blockquote p{font-family:var(--serif);font-size:clamp(20px,1.65vw,25px);line-height:1.3}
+blockquote footer{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave-c);margin-top:10px}
+.galeria{position:relative;height:min(66svh,560px)}
+.galeria .grande{position:absolute;inset:0 0 18% 12%}
+.galeria .peque{position:absolute;left:0;bottom:0;width:52%;height:38%;box-shadow:0 0 0 6px var(--marfil);z-index:2}
+
+/* ---------- 5 · contacto ---------- */
+.contacto .dentro{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);padding-right:0;padding-top:0;padding-bottom:0}
+.contacto .texto{align-self:center;padding:calc(var(--cab) + 24px) clamp(20px,3.4vw,56px) calc(var(--teclado) + 36px) 0}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin-top:28px;font-size:15px}
+.datos dt{color:var(--suave-o);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.datos dd a{text-decoration:none;border-bottom:1px solid #4A4642}
+.datos dd a:hover{border-color:var(--fieltro)}
+.pie{margin-top:26px;font-size:12.5px;color:#7D776E}
+.mapa{position:relative;height:100%;min-height:100svh;overflow:hidden;display:block;text-decoration:none;color:var(--marfil)}
+.mapa::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--fieltro);z-index:3}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 62%}
+.pin{position:absolute;z-index:2;transform:translate(-7px,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;font-weight:500}
+.pin i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--fieltro);box-shadow:0 0 0 5px rgba(234,66,30,.25),0 0 0 1px #000}
+.pin.casa span{background:var(--laca);border:1px solid #3A3733;padding:6px 10px;border-radius:3px}
+.pin.m{transform:translate(-11px,-50%)}
+.pin.m.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-50%)}
+.pin.m i{width:22px;height:22px;background:#E5E1DA;box-shadow:0 0 0 1px #000;color:#111;font-style:normal;font-size:11px;font-weight:600;display:grid;place-items:center}
+.pin.m span{color:#D9D3C9;text-shadow:0 1px 4px #000}
+.mapa .ruta{position:absolute;right:clamp(16px,3vw,36px);bottom:calc(var(--teclado) + 26px);z-index:3;font-size:13px;background:var(--laca);border:1px solid #3A3733;padding:8px 12px;border-radius:3px}
+.mapa:hover .ruta{border-color:var(--fieltro)}
+.mapa .osm{position:absolute;right:8px;bottom:6px;z-index:3;font-size:10.5px;color:#8F8981}
+.transporte{margin-top:16px;font-size:14px;line-height:1.5;color:var(--suave-o)}
+.transporte b{color:var(--marfil);font-weight:500}
+
+/* ---------- menú: la tapa del teclado que baja ---------- */
+.menu{position:fixed;inset:0;z-index:60;perspective:1400px;visibility:hidden;pointer-events:none}
+.menu .panel{position:absolute;inset:0;background:var(--laca);transform-origin:50% 0;transform:rotateX(-88deg);opacity:0;transition:transform .7s cubic-bezier(.6,.02,.2,1),opacity .4s;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);padding:calc(var(--cab) + 30px) clamp(20px,5vw,72px) 40px;overflow:auto}
+.menu .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--fieltro)}
+.abierto .menu{visibility:visible;pointer-events:auto}
+.abierto .menu .panel{transform:none;opacity:1}
+.menu-cab{position:absolute;inset:0 0 auto 0;height:var(--cab);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,36px)}
+.indice{list-style:none;align-self:center}
+.indice button{display:flex;align-items:baseline;gap:18px;width:100%;padding:10px 0;border-bottom:1px solid #26231F;text-align:left;font-family:var(--serif);font-size:clamp(38px,5vw,74px);line-height:1.05;transition:color .25s,padding .35s var(--curva)}
+.indice button .n{font-size:.32em;color:var(--suave-o);min-width:2.2em}
+.indice button:hover{color:var(--fieltro);padding-left:10px}
+.indice li{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s var(--curva)}
+.abierto .indice li{opacity:1;transform:none;transition-delay:calc(.25s + var(--i) * .06s)}
+.menu .lado{align-self:center;display:grid;gap:18px;font-size:15px;color:var(--suave-o)}
+.menu .lado strong{display:block;font-family:var(--serif);font-weight:400;font-size:28px;color:var(--marfil);line-height:1.1}
+.menu .lado .botones{margin-top:4px}
+
+/* ficha del teléfono (en el ordenador) */
+.ficha{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:20px}
+.ficha.ver{display:flex}
+.ficha .caja-f{position:relative;width:min(420px,100%);background:var(--marfil);color:var(--tinta);padding:28px 26px 26px;border-top:3px solid var(--fieltro)}
+.ficha .num-f{font-family:var(--serif);font-size:40px;line-height:1;margin:8px 0 6px}
+.ficha p{font-size:14px;color:var(--suave-c)}
+.ficha .botones{margin-top:20px}
+.ficha .cerrar-f{position:absolute;right:10px;top:8px;padding:6px 8px;font-size:14px;font-weight:500}
+
+/* ---------- escritorio bajo ---------- */
+@media (max-height:760px) and (min-width:761px){
+  :root{--cab:58px}
+  h1{font-size:clamp(54px,6.6vw,104px)}
+  .botones{margin-top:24px}.nota{margin-top:18px}
+  .lista li{padding:10px 0 9px}
+  .paso .foto,.paso .vale{height:clamp(150px,26svh,240px)}
+  .paso p{font-size:14px}
+  .galeria{height:min(60svh,520px)}
+}
+@media (max-width:1100px) and (min-width:761px){
+  .lista li{grid-template-columns:36px minmax(0,1fr)}
+  .lista .des{display:none}
+  .opiniones .dentro{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .opiniones .galeria{display:none}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paso .foto,.paso .vale{height:18svh}
+}
+
+/* ---------- móvil ---------- */
+@media (max-width:760px){
+  :root{--cab:58px;--teclado:62px}
+  body{font-size:16px}
+  .placa{padding:7px 10px}
+  .placa svg{width:118px}
+  .boton{height:42px;padding:0 15px;font-size:14.5px}
+  .acciones{gap:8px}
+  .cab .boton{height:38px;padding:0 12px;font-size:14px}
+  .tecla{height:44px;padding:0 6px 5px}
+  .tecla .t{font-size:11px}
+  .negra{height:22px}
+  .dentro{padding:calc(var(--cab) + 14px) 18px calc(var(--teclado) + 22px)}
+  h2{font-size:clamp(34px,10vw,44px);margin-top:12px}
+  .entrada{font-size:15.5px;margin-top:12px}
+  .eti{font-size:11px}
+
+  .portada .dentro{display:flex;flex-direction:column;padding:0}
+  .portada .foto{order:-1;height:36svh;min-height:0;flex:none}
+  .portada .marco{clip-path:polygon(0 22%,100% 0,100% 100%,0 100%)}
+  .filo i{clip-path:polygon(0 22%,100% 0,100% 3px,0 calc(22% + 3px))}
+  .portada .texto{padding:16px 18px calc(var(--teclado) + 22px)}
+  h1{font-size:clamp(44px,13vw,58px);margin-top:12px}
+  .portada .entrada{font-size:15.5px}
+  .botones{margin-top:18px;gap:12px 10px}
+  .nota{margin-top:14px;font-size:13px}
+  .nota span+span{display:none}
+  .portada .pie-foto{display:none}
+
+  .servicios .dentro{display:flex;flex-direction:column;gap:0}
+  .servicios .foto{order:-1;height:22svh;margin:0 -18px 16px}
+  .lista{margin-top:14px}
+  .lista li{grid-template-columns:30px minmax(0,1fr);padding:9px 0 8px;gap:8px}
+  .lista .des{display:none}
+  .lista .nom{font-size:20px}
+  .lista .n{font-size:15px}
+
+  .como .cabeza{display:block}
+  .como .entrada{margin-top:10px}
+  .pasos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;gap:12px;margin:16px -18px 0;padding:0 18px 6px;scrollbar-width:none}
+  .pasos::-webkit-scrollbar{display:none}
+  .paso{flex:0 0 74%;scroll-snap-align:start}
+  .paso .foto,.paso .vale{height:min(26svh,200px)}
+  .paso .num{margin-top:12px}
+  .paso h3{font-size:21px}
+  .paso p{font-size:14px}
+  .vale{padding:18px}
+  .vale strong{font-size:26px}
+
+  .opiniones .dentro{display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .opiniones .resumen{display:flex;align-items:flex-end;gap:16px}
+  .nota-g{font-size:92px}
+  .opiniones .estrellas{margin-top:0;font-size:18px}
+  blockquote p{font-size:19px}
+  .citas blockquote:nth-child(3){display:none}
+  .galeria{height:26svh}
+  .galeria .grande{inset:0 0 0 34%}
+  .galeria .peque{width:44%;height:70%;top:15%;bottom:auto;box-shadow:0 0 0 5px var(--marfil)}
+
+  .contacto .dentro{display:flex;flex-direction:column;padding:0}
+  .mapa{order:-1;min-height:0;height:22svh;flex:none}
+  .solo-o{display:none}
+  .pie{display:none}
+  .mapa::before{left:0;right:0;top:auto;bottom:0;width:auto;height:2px}
+  .mapa .ruta{bottom:12px;right:12px;font-size:12px;padding:6px 10px}
+  .pin.m span{display:none}
+  .contacto .texto{padding:16px 18px calc(var(--teclado) + 20px)}
+  .datos{margin-top:18px;gap:6px 16px;font-size:14px}
+  .transporte{font-size:13px;margin-top:12px}
+  .pie{margin-top:14px}
+
+  .menu .panel{grid-template-columns:1fr;align-content:start;gap:26px;padding-top:calc(var(--cab) + 14px)}
+  .indice button{font-size:34px;padding:8px 0}
+  .menu .lado strong{font-size:23px}
+}
+@media (max-width:760px) and (max-height:620px){
+  .portada .foto{height:30svh}
+  h1{font-size:44px}
+  .nota{display:none}
+  .servicios .foto{height:13svh;margin-bottom:10px}
+  .lista li{padding:7px 0 6px}
+  .lista .nom{font-size:18px}
+  .como .entrada{display:none}
+  .paso .foto,.paso .vale{height:24svh}
+  .citas blockquote:nth-child(2){display:none}
+  .galeria{height:21svh}
+  .mapa{height:20svh}
+  .transporte{display:none}
+}
+@media (min-width:761px){.solo-m{display:none}}
+@media (max-width:384px){.botones .boton{padding:0 12px;font-size:14px}.botones{gap:10px 8px}}
+@media (max-width:359px){.cab .b-pres{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before{animation:none!important;transition:none!important}
+  .js .rev.pre{opacity:1;transform:none}
+  .js .foto.pre .marco{clip-path:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="18 13 466 108"><path fill="var(--l1,#F2ECE1)" fill-rule="evenodd" d="M21.76 44.75 22.75 44.67 53.75 44.67 54.50 44.81 54.86 45.25 54.96 45.75 54.92 48.25 54.75 48.61 54.25 48.88 41.25 48.92 40.50 49.09 40.14 49.50 40.13 102.00 40.08 102.50 39.87 103.00 39.25 103.45 36.75 103.47 36.25 103.39 35.67 103.00 35.42 102.50 35.35 102.00 35.41 50.00 35.34 49.50 35.00 49.13 34.25 48.93 22.75 48.92 21.50 48.79 21.13 48.50 20.96 48.00 20.97 45.75 21.25 45.03 21.75 44.75ZM71.90 61.00 75.00 60.85 78.00 61.02 80.41 61.75 80.82 62.25 80.85 62.75 79.92 65.25 79.43 65.75 78.75 65.80 76.50 65.22 75.50 65.12 73.00 65.01 71.00 65.20 68.25 66.06 66.71 67.00 66.13 67.50 65.09 69.00 64.91 69.75 64.84 71.25 64.85 103.00 64.70 103.50 64.43 103.75 64.00 103.89 60.50 103.84 60.03 103.50 59.88 103.00 59.92 62.50 60.23 62.00 60.75 61.81 64.00 61.83 64.45 62.00 64.67 62.25 64.83 63.50 65.25 63.72 65.75 63.56 66.50 62.93 68.34 62.00 71.75 61.02ZM139.62 61.00 143.25 60.84 145.75 60.93 147.25 61.20 150.00 62.07 152.00 63.12 153.50 64.18 154.38 65.00 155.62 66.50 156.74 68.50 157.70 72.00 157.87 75.25 157.89 103.00 157.75 103.50 157.50 103.75 157.00 103.90 153.75 103.85 153.17 103.50 152.99 103.00 153.03 75.75 152.85 72.50 152.59 71.25 151.50 69.09 150.53 68.00 149.31 67.00 147.25 65.97 144.75 65.42 142.50 65.18 139.75 65.39 136.00 66.11 134.75 66.67 133.25 67.18 132.00 68.00 131.62 68.50 131.55 69.00 131.62 103.00 131.50 103.38 131.25 103.66 130.75 103.86 130.25 103.91 127.50 103.88 127.00 103.65 126.76 103.25 126.76 62.50 127.00 62.06 127.50 61.82 130.75 61.87 131.34 62.25 131.43 62.50 131.39 63.50 131.50 63.73 132.00 63.85 132.50 63.67 133.50 62.94 135.60 62.00 139.50 61.01ZM177.49 61.00 181.50 60.78 184.50 60.88 186.00 61.12 189.00 61.97 190.50 62.81 190.75 63.02 190.98 63.50 190.86 64.25 189.82 66.50 189.50 66.77 189.25 66.83 188.75 66.68 187.75 66.03 185.50 65.31 184.50 65.07 183.00 64.95 180.75 64.96 179.00 65.15 176.29 66.00 175.79 66.25 174.30 67.25 173.33 68.25 173.00 68.75 172.24 70.50 172.09 71.50 172.14 73.00 173.10 75.25 174.50 76.65 176.00 77.58 178.00 78.61 179.50 79.05 180.75 79.64 182.50 80.08 183.75 80.60 185.34 81.00 186.75 81.63 188.09 82.00 190.25 83.00 191.75 83.98 193.50 85.46 194.83 87.00 195.75 88.51 196.58 91.25 196.76 93.50 196.56 95.50 195.73 98.00 194.62 99.75 192.96 101.50 191.25 102.80 189.25 103.78 185.50 104.76 181.75 104.90 178.25 104.71 174.75 103.80 172.50 102.75 170.75 101.50 168.98 99.75 168.03 98.50 167.23 97.00 166.78 95.50 166.50 93.75 166.75 93.19 167.50 92.89 170.25 92.90 170.75 93.21 170.93 93.50 171.27 94.50 172.25 96.43 173.25 97.55 174.56 98.50 177.25 99.75 180.25 100.33 181.75 100.44 183.50 100.33 186.50 99.76 188.75 98.76 190.50 97.42 191.65 95.50 191.86 93.75 191.82 92.50 191.65 91.50 190.67 89.50 189.50 88.25 188.00 87.19 186.00 86.10 184.75 85.72 183.50 85.15 181.75 84.71 180.50 84.17 178.75 83.73 177.25 83.10 176.00 82.77 173.75 81.69 172.00 80.55 170.00 78.79 169.00 77.63 168.01 76.00 167.41 73.50 167.31 71.75 167.97 68.50 169.01 66.50 171.00 64.10 172.25 63.03 174.08 62.00 177.25 61.04ZM101.38 61.25 102.00 61.15 104.00 61.30 108.50 61.93 109.25 62.12 111.50 63.06 113.25 64.10 114.47 65.00 115.50 66.06 116.69 68.00 117.67 70.25 117.87 71.00 118.09 73.00 118.43 79.50 118.47 102.75 118.31 103.50 118.00 103.83 117.00 104.16 112.50 104.66 109.50 104.83 104.25 104.91 99.75 104.72 95.50 103.80 92.75 102.66 91.25 101.72 90.08 100.75 89.09 99.75 88.10 98.50 87.04 96.50 86.18 93.50 85.94 91.75 85.89 83.50 86.00 80.75 86.22 79.50 87.07 76.75 88.13 75.00 90.00 73.08 91.50 72.08 94.25 70.99 97.25 70.63 100.00 70.68 103.00 70.89 104.50 71.12 108.00 72.09 109.00 72.62 110.25 73.07 112.75 74.55 113.25 74.56 113.53 74.25 113.50 73.50 112.71 70.50 111.51 68.50 110.63 67.50 110.25 67.15 108.75 66.24 108.00 65.95 105.00 65.18 101.50 64.90 101.00 64.72 100.68 64.25 100.66 63.75 100.86 62.00 101.25 61.33ZM97.08 75.00 98.50 74.93 100.00 75.05 106.00 76.09 107.75 76.73 109.50 77.17 110.75 77.75 111.75 78.06 113.00 78.78 113.52 79.25 113.68 80.00 113.63 99.25 113.39 99.75 113.00 100.02 110.00 100.51 105.25 100.73 102.75 100.68 101.06 100.50 97.50 99.76 96.75 99.52 94.60 98.50 93.25 97.49 92.00 95.91 91.02 93.75 90.78 91.25 90.74 83.50 91.04 80.00 91.20 79.50 92.18 77.75 93.50 76.48 94.19 76.00 95.75 75.31 97.00 75.01Z"/><path fill="var(--l2,#EA421E)" fill-rule="evenodd" d="M241.99 36.00 250.00 35.91 250.35 36.00 250.70 36.25 250.88 37.00 250.87 43.00 250.75 43.55 250.50 43.88 250.25 44.02 242.75 44.05 242.00 43.95 241.60 43.75 241.38 43.50 241.24 43.00 241.22 36.75 241.47 36.25 241.75 36.08ZM207.36 40.00 208.00 39.91 222.75 39.98 224.75 40.20 227.75 41.10 229.59 42.25 230.65 43.25 231.59 44.50 232.70 46.75 233.55 49.50 233.80 50.75 234.42 56.75 234.47 59.75 234.28 63.25 233.62 68.75 232.65 72.00 231.53 74.25 230.60 75.50 229.57 76.50 227.50 77.75 225.25 78.46 223.75 78.73 217.25 78.86 216.75 79.04 216.39 79.50 216.43 102.75 216.25 103.40 215.75 103.72 215.00 103.83 207.75 103.83 207.25 103.71 207.00 103.51 206.80 103.00 206.80 41.00 206.86 40.50 207.25 40.04ZM217.38 47.25 220.25 47.28 221.25 47.52 222.50 48.04 223.75 49.58 224.58 52.75 224.84 55.75 224.88 60.50 224.79 63.75 224.53 66.00 223.94 68.25 223.63 69.00 222.50 70.15 221.75 70.64 221.25 70.81 219.75 70.92 217.25 70.89 216.82 70.75 216.52 70.50 216.33 70.00 216.36 48.75 216.41 48.25 216.62 47.75 217.25 47.28ZM270.62 49.75 274.00 49.52 278.00 49.91 279.00 50.10 281.50 51.18 283.42 52.75 284.62 54.25 285.60 56.00 286.52 58.75 286.93 61.75 287.15 66.00 287.21 102.75 287.13 103.25 286.96 103.50 286.25 103.81 279.00 103.84 278.25 103.73 277.90 103.50 277.75 103.25 277.68 102.75 277.78 100.50 277.63 100.00 277.50 99.83 277.25 99.82 274.80 102.50 273.00 103.69 271.25 104.08 270.00 104.21 268.00 104.05 266.25 103.75 265.58 103.50 264.25 102.69 263.20 101.75 262.04 100.25 261.03 98.00 260.25 94.74 260.00 93.06 259.89 86.50 260.08 83.00 260.94 80.00 261.25 79.28 262.11 77.75 263.25 76.31 264.39 75.25 265.84 74.25 267.75 73.17 268.83 72.75 270.00 72.12 271.25 71.74 272.50 71.14 274.00 70.72 275.25 70.14 276.55 69.75 277.18 69.25 277.50 68.50 277.47 62.25 276.93 59.00 276.75 58.48 276.25 57.91 275.25 57.26 274.50 57.05 273.50 57.02 272.75 57.16 271.50 57.87 270.93 58.50 270.11 61.00 269.94 63.00 269.91 65.75 269.79 66.25 269.50 66.57 269.00 66.72 261.75 66.71 261.05 66.50 260.70 66.00 260.81 62.00 261.14 59.00 262.06 56.00 263.13 54.00 264.50 52.30 266.00 51.16 268.25 50.14 270.50 49.77ZM313.01 49.75 315.00 49.54 317.75 49.87 318.75 50.11 320.34 51.00 321.70 52.25 322.50 53.36 323.71 56.25 324.06 59.00 324.24 62.25 324.29 102.75 324.21 103.25 324.03 103.50 323.50 103.76 315.75 103.83 315.25 103.70 314.87 103.25 314.79 61.25 314.50 60.01 313.51 58.25 312.00 57.32 310.75 57.02 309.50 57.17 308.25 57.84 307.75 58.27 307.12 59.00 306.84 59.50 306.19 61.25 306.01 62.25 305.92 103.25 305.50 103.71 305.00 103.83 297.75 103.83 297.00 103.66 296.75 103.48 296.53 103.00 296.52 51.00 296.59 50.50 297.00 50.09 297.75 49.92 304.75 49.91 305.50 50.04 305.78 50.25 305.98 50.75 305.93 54.25 306.17 54.75 306.50 54.82 308.25 52.43 309.55 51.25 311.50 50.08 313.00 49.75ZM343.80 49.75 345.75 49.54 347.00 49.53 350.75 49.95 351.75 50.21 354.00 51.32 355.29 52.25 356.32 53.25 357.61 55.00 358.72 57.25 359.53 60.00 359.75 61.17 360.06 66.75 360.06 85.75 359.96 89.50 359.64 93.25 358.61 97.00 357.63 99.00 356.58 100.50 355.50 101.60 354.25 102.53 352.00 103.59 351.00 103.82 347.50 104.21 344.50 104.11 341.25 103.64 338.75 102.48 337.42 101.50 336.50 100.49 335.10 98.25 334.11 95.75 333.16 91.00 332.94 86.50 332.97 65.00 333.19 62.25 334.03 58.25 335.25 55.41 336.25 53.92 338.00 52.12 339.25 51.19 341.50 50.17 343.75 49.76ZM242.15 50.00 250.00 49.92 250.50 50.06 250.71 50.25 250.89 50.75 250.90 102.75 250.75 103.44 250.25 103.79 242.50 103.81 241.75 103.59 241.50 103.34 241.38 103.00 241.37 51.00 241.50 50.41 242.00 50.04ZM345.36 57.25 346.25 57.02 347.25 57.09 348.50 57.71 349.11 58.25 349.67 59.00 349.87 59.50 350.37 61.75 350.57 63.50 350.64 88.25 350.55 90.75 350.33 92.25 349.71 94.75 348.92 95.75 347.75 96.52 346.78 96.75 345.75 96.66 344.50 96.01 344.00 95.59 343.01 93.75 342.64 90.50 342.60 65.25 342.67 63.00 342.90 60.50 343.19 59.50 344.00 58.15 345.25 57.30ZM276.49 75.00 277.00 75.00 277.25 75.11 277.50 75.41 277.59 75.75 277.52 92.50 276.94 94.25 276.50 94.94 275.50 95.96 274.50 96.57 274.00 96.76 272.75 96.84 271.75 96.51 270.85 95.75 269.97 94.25 269.62 90.75 269.60 84.50 269.69 82.50 270.00 80.43 271.25 78.33 272.82 77.00 274.25 76.10 276.25 75.07Z"/><path fill="var(--l1,#F2ECE1)" fill-rule="evenodd" d="M406.27 16.50 408.00 16.38 410.25 16.42 416.00 17.09 417.75 17.69 419.25 18.02 420.75 18.70 421.75 18.99 423.00 19.69 424.00 20.07 425.75 21.09 428.50 23.02 430.85 25.00 432.75 26.90 434.79 29.25 436.74 32.00 438.70 35.50 439.16 36.75 439.75 37.80 440.15 39.25 440.70 40.25 441.17 41.50 442.50 43.48 443.25 44.37 444.68 45.75 447.25 47.59 449.50 48.70 450.75 48.95 452.50 49.62 457.25 49.93 459.50 50.60 461.75 50.96 463.00 51.58 464.50 51.99 465.50 52.63 466.50 52.97 469.62 55.00 472.00 57.03 473.65 58.75 475.64 61.25 476.75 63.25 477.14 64.25 477.70 65.25 478.03 66.75 478.57 68.00 478.78 69.00 478.92 73.00 478.88 93.75 478.78 94.75 478.56 95.25 477.25 96.39 477.01 97.25 477.00 115.25 476.90 116.75 476.75 117.25 476.31 117.75 475.50 118.10 474.75 118.26 381.00 118.30 380.00 118.20 379.25 117.97 378.75 117.60 378.23 117.00 377.96 116.50 377.86 115.75 377.83 97.00 377.54 96.25 376.75 95.60 376.22 95.00 375.96 94.50 375.87 93.75 375.91 47.00 376.04 45.25 376.61 42.50 376.99 39.75 377.55 38.50 377.93 37.00 378.61 35.75 379.02 34.50 381.00 31.07 383.03 28.25 384.00 27.17 386.20 25.00 388.25 23.22 391.25 21.15 393.25 20.02 394.25 19.64 395.42 19.00 396.75 18.59 397.75 18.09 399.75 17.63 401.75 17.01 406.25 16.50ZM404.82 21.25 406.75 21.06 409.25 21.01 411.25 21.09 412.75 21.28 416.50 22.11 418.00 22.71 419.25 23.06 421.50 24.10 423.25 25.07 424.99 26.25 427.50 28.23 429.52 30.25 430.60 31.50 432.64 34.25 433.09 35.25 433.75 36.19 434.21 37.25 434.75 38.12 435.08 39.25 435.68 40.25 436.11 41.75 437.09 43.75 438.00 45.25 440.25 47.94 442.00 49.61 443.25 50.60 446.75 52.64 448.25 53.09 449.50 53.70 451.74 54.00 454.25 54.60 458.75 54.99 460.47 55.75 462.00 56.05 463.25 56.78 464.25 57.11 467.25 59.05 469.50 61.11 470.72 62.50 472.65 65.50 473.00 66.59 473.65 68.00 474.32 71.75 474.41 73.75 474.19 91.00 473.97 91.50 473.25 91.83 382.00 91.85 381.50 91.82 381.00 91.55 380.83 91.25 380.78 90.75 380.83 46.50 381.00 43.25 381.70 41.25 381.99 39.50 382.65 38.25 383.02 37.00 383.62 36.00 384.06 35.00 385.13 33.25 388.07 29.75 389.50 28.32 390.75 27.25 393.75 25.13 394.75 24.66 395.50 24.15 396.75 23.67 397.75 23.11 399.25 22.71 400.75 22.11 404.75 21.26ZM383.23 96.50 383.75 96.31 385.75 96.36 386.25 96.50 386.51 96.75 386.74 97.75 386.74 106.50 386.82 107.25 387.00 107.63 387.40 108.00 388.25 108.57 389.00 108.76 389.50 108.62 390.50 107.91 390.83 107.50 391.09 106.75 391.20 105.75 391.19 97.75 391.25 97.25 391.50 96.75 392.00 96.45 392.75 96.39 393.25 96.59 393.56 97.00 393.68 97.75 393.74 107.00 393.89 107.50 394.25 107.94 395.25 108.62 395.75 108.76 396.50 108.57 397.50 107.86 397.79 107.50 397.94 107.00 397.99 97.75 398.11 97.00 398.48 96.50 398.75 96.39 399.50 96.42 400.00 96.64 400.31 97.00 400.48 97.75 400.46 105.75 400.54 106.50 400.87 107.50 401.25 107.98 402.00 108.54 402.75 108.76 403.25 108.66 404.50 107.85 404.90 107.25 404.91 97.75 405.11 96.75 405.30 96.50 405.75 96.30 410.00 96.37 410.75 96.47 411.25 96.79 411.52 97.50 411.52 105.75 411.64 106.75 411.90 107.50 412.25 107.94 413.00 108.51 413.75 108.77 414.50 108.55 415.50 107.86 415.91 107.25 415.94 97.75 416.04 97.00 416.34 96.50 416.75 96.30 417.50 96.45 418.00 96.90 418.21 97.50 418.20 105.75 418.33 106.50 418.83 107.50 419.23 108.00 420.00 108.57 420.75 108.75 421.25 108.62 422.50 107.76 422.75 107.47 422.91 107.00 422.97 97.75 423.07 97.00 423.25 96.64 423.50 96.43 424.00 96.33 429.50 96.43 430.05 96.75 430.37 97.50 430.35 105.75 430.46 106.50 430.87 107.50 431.25 107.97 432.00 108.53 432.75 108.75 433.53 108.50 434.56 107.75 434.88 107.25 435.01 106.25 435.05 97.25 435.21 96.75 435.50 96.44 435.75 96.34 436.25 96.36 436.88 96.75 437.18 97.50 437.16 105.75 437.26 106.50 437.74 107.50 438.16 108.00 439.00 108.59 439.75 108.74 440.25 108.60 441.25 107.90 441.66 107.50 441.88 107.00 441.99 106.00 441.98 97.50 442.25 96.64 442.50 96.41 443.00 96.29 443.50 96.47 443.75 96.70 444.04 97.50 444.10 106.50 444.43 107.25 445.00 107.94 445.75 108.51 446.50 108.74 447.25 108.55 448.25 107.77 448.67 107.25 448.84 106.75 448.90 97.75 449.12 96.75 449.33 96.50 449.75 96.33 455.00 96.34 455.39 96.50 455.62 96.75 455.83 97.50 455.83 105.75 455.92 107.00 456.25 107.63 457.00 108.25 457.50 108.59 458.25 108.73 458.93 108.50 459.75 107.87 460.19 107.25 460.48 106.50 460.57 105.75 460.57 97.50 460.70 97.00 461.00 96.61 461.50 96.36 462.00 96.35 462.53 96.75 462.73 97.50 462.73 106.00 462.83 107.00 463.04 107.50 463.50 107.96 464.50 108.64 465.00 108.74 465.75 108.54 466.52 108.00 466.95 107.50 467.33 106.50 467.41 105.75 467.39 97.75 467.55 97.00 468.00 96.53 468.50 96.37 471.50 96.40 472.00 96.61 472.25 96.88 472.49 97.75 472.49 112.75 472.25 113.43 471.75 113.71 470.75 113.80 383.50 113.78 383.00 113.49 382.78 112.75 382.79 98.00 382.84 97.25 383.01 96.75Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 7.3 7.3l1.4-2.2L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+</svg>
+
+<header class="cab">
+  <button class="placa logo-svg" type="button" data-ir="inicio" aria-label="Transpiano, volver al inicio"><svg viewBox="18 13 466 108" width="150" height="35" aria-hidden="true"><use href="#logo"/></svg></button>
+  <div class="acciones">
+    <button class="boton rojo b-pres" type="button" data-ir="contacto">Presupuesto</button>
+    <button class="boton b-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="rayas" aria-hidden="true"><i></i><i></i><i></i></span>Menú</button>
+  </div>
+</header>
+
+<nav class="teclado" aria-label="Secciones">
+  <div class="caja">
+    <button class="tecla" type="button" data-ir="inicio" style="--k:0" aria-current="true"><span class="t">Inicio</span></button>
+    <button class="tecla" type="button" data-ir="servicios" style="--k:1"><span class="t">Servicios</span></button>
+    <button class="tecla" type="button" data-ir="como" style="--k:2"><span class="t">Cómo</span></button>
+    <button class="tecla" type="button" data-ir="opiniones" style="--k:3"><span class="t">Opiniones</span></button>
+    <button class="tecla" type="button" data-ir="contacto" style="--k:4"><span class="t">Contacto</span></button>
+    <i class="negra" style="left:calc(7px + (100% - 14px) * .2)"></i>
+    <i class="negra" style="left:calc(7px + (100% - 14px) * .4)"></i>
+    <i class="negra" style="left:calc(7px + (100% - 14px) * .8)"></i>
+  </div>
+</nav>
+
+<main id="principal">
+
+<section class="s s-laca portada" id="inicio" aria-label="Inicio">
+  <div class="dentro">
+    <div class="texto">
+      <p class="eti ent" style="--i:0">Leganés · toda España</p>
+      <h1><span class="l ent" style="--i:1">Transporte</span><span class="l ent" style="--i:2">de <em>pianos</em></span></h1>
+      <p class="entrada ent" style="--i:3">De cola y verticales. Embalados, subidos por la escalera o con grúa, y colocados donde usted diga.</p>
+      <div class="botones ent" style="--i:4">
+        <a class="boton rojo" href="https://wa.me/34622159399?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20trasladar%20un%20piano"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir presupuesto</a>
+        <a class="boton negro tel" href="tel:+34911309970" data-num="91 130 99 70"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>91 130 99 70</a>
+      </div>
+      <p class="nota ent" style="--i:5"><span><span class="estrellas" aria-hidden="true">★★★★★</span> <b>4,9</b> en Google, 122 reseñas</span><span>Presupuesto sin coste</span></p>
+    </div>
+    <figure class="foto">
+      <div class="marco" style="background-image:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASoYABwAPtFYpU0oJSOiKA1RABoJYgCxHzQ+AFVHD/O3M1GpIb18CMH4/lB11ESgAP73gLkGpLzhHXhr73ou8nDonbfJl5gMmOag928N8FrYaf3vPrUT2MMKNIDGrC7fkPhDl9GE5ke8D/JZZlctK3wWxj+cS04YiboMm28mAAA=)">
+        <picture><source media="(max-width:760px)" srcset="assets/img/portada-m.webp"><img src="assets/img/portada.webp" alt="Piano de cola Kawai negro en un escenario, sobre las ruedas de transporte" width="1640" height="1938" fetchpriority="high"></picture>
+      </div>
+      <div class="filo" aria-hidden="true"><i></i></div>
+      <figcaption class="pie-foto">Kawai de cola, listo para salir</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s s-marfil servicios" id="servicios" aria-labelledby="t-servicios">
+  <div class="dentro">
+    <div>
+      <p class="eti rev">Servicios</p>
+      <h2 id="t-servicios" class="rev">Lo que movemos</h2>
+      <ol class="lista">
+        <li class="rev" style="--i:1"><span class="n">01</span><span class="nom">Pianos de cola</span><span class="des">De cola corta a cola larga, con su banqueta</span></li>
+        <li class="rev" style="--i:2"><span class="n">02</span><span class="nom">Pianos verticales</span><span class="des">De casa a casa, de un piso a otro</span></li>
+        <li class="rev" style="--i:3"><span class="n">03</span><span class="nom">Mudanzas</span><span class="des">La casa entera, con el piano en las mismas manos</span></li>
+        <li class="rev" style="--i:4"><span class="n">04</span><span class="nom">Objetos pesados</span><span class="des">Cajas fuertes y lo que nadie quiere cargar</span></li>
+        <li class="rev" style="--i:5"><span class="n">05</span><span class="nom">Camión grúa</span><span class="des">Cuando no cabe por la escalera, entra por la ventana</span></li>
+        <li class="rev" style="--i:6"><span class="n">06</span><span class="nom">Alquiler de pianos</span><span class="des">Para una temporada o para un concierto</span></li>
+      </ol>
+    </div>
+    <figure class="foto">
+      <div class="marco" style="background-image:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBQCdASocABsAPtFUn0uoJKKhsBgMAQAaCWMAvdA0c+wW88zzLSzl5JzPhZifpjgP+awOAAD+mWIHyjVKazfXhv7Ex3u9GvzJv23j8RV8tUWgV0pNPY7Po88GfLx2q/we94abkTKZ2ZXvv6YqZ+LfGHgxWZCdhf80h5ii9oKhsVkoGjrrBFCAgJjN8fL4BkTG6/2ZAAA=)"><img src="assets/img/yamaha.webp" alt="Piano vertical Yamaha negro en un salón" width="1300" height="1261" loading="lazy" data-par></div>
+      <figcaption>Yamaha vertical en casa de un cliente</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s s-laca como" id="como" aria-labelledby="t-como">
+  <div class="dentro">
+    <div class="cabeza">
+      <div>
+        <p class="eti rev">Cómo lo hacemos</p>
+        <h2 id="t-como" class="rev">Cuatro pasos, siempre los mismos</h2>
+      </div>
+      <p class="entrada rev">Un piano es delicado y pesa mucho. Por eso cada traslado se estudia antes y se hace igual, sea un vertical o un cola de concierto.</p>
+    </div>
+    <ol class="pasos">
+      <li class="paso">
+        <div class="vale rev"><strong>El presupuesto <em>no se cobra</em></strong><a class="boton rojo" href="https://wa.me/34622159399?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20trasladar%20un%20piano"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Escribir</a></div>
+        <p class="num">01</p><h3>Presupuesto</h3><p>Por WhatsApp, con una foto del piano y del acceso, o por teléfono.</p>
+      </li>
+      <li class="paso">
+        <figure class="foto"><div class="marco" style="background-image:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAwBQCdASoWABwAPsVSokunpKMhsAwA8BiJZwDBzBho/o2zv6a2TLzPHhWRZSqYAel5AAD+7CStHM0STfYtvO1AGJuxLrpplDO3EcQ9T+/cFMOWmZW3cYT5l8sfTyPw+XV+8fzKShE/LVz9G3xgU0tLk0m/tAAA)"><img src="assets/img/embalaje.webp" alt="Dos operarios con un piano envuelto en film y correas" width="768" height="984" loading="lazy" data-par></div></figure>
+        <p class="num">02</p><h3>Embalaje</h3><p>Mantas, film y correas, para que no sufra ni un rasguño.</p>
+      </li>
+      <li class="paso">
+        <figure class="foto esc"><div class="marco" style="background-image:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBQCdASocABUAPtFWo0woJKMiMAgBABoJZQCsMtpDPPsixb/tC8IEAZ79NqbpWRHwAP7oU1FlwEOUW5uLnyxdkpuxtrmfBLKvSeuDQVF6qelF3/SGK5G16VlSRpAuyIMnd3zkgqCIXyctoCZHXOgTPf8VNYAA)"><img src="assets/img/escalera.webp" alt="Piano embalado subiendo una escalinata sobre una oruga salvaescaleras" width="1024" height="768" loading="lazy" data-par></div>
+          <div class="foto inserto"><div class="marco" style="background-image:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABwBACdASocAA8APtFYpkwoJSOiMAgBABoJYwCsB3rAcLd4N3Wn279gLiBXAAD+w9SiF8A0z2EueEdGnNSZBN2HG3dp/X1uRI5eNpz1m3tXx7Xh+cH7GGNDAAA=)"><img src="assets/img/grua.webp" alt="Piano colgado del brazo de un camión grúa" width="738" height="405" loading="lazy"></div></div></figure>
+        <p class="num">03</p><h3>Escalera o grúa</h3><p>Oruga salvaescaleras en los pisos sin ascensor; grúa cuando no cabe.</p>
+      </li>
+      <li class="paso">
+        <figure class="foto"><div class="marco" style="background-image:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBQCdASoVABwAPs1QpkunpKOhsBgMAPAZiWcAwoANGcpDKdX+zQdMxoO0ehqgfJPPRwAA/u/XRZkAHaZG6fAhGBusGhX4xCtnPbBJf2uUwzOT+S3+cdmY2DBXSt/BPTZsJU2VxSHQe/U49ohC9eF587A3pgAA)"><img src="assets/img/cola-blanco.webp" alt="Piano de cola negro colocado en un salón blanco" width="768" height="1024" loading="lazy" data-par></div></figure>
+        <p class="num">04</p><h3>Colocado</h3><p>Donde usted diga, limpio, y con consejo sobre el mejor sitio.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="s s-marfil opiniones" id="opiniones" aria-labelledby="t-opiniones">
+  <div class="dentro">
+    <div>
+      <p class="eti rev">Opiniones</p>
+      <div class="resumen">
+        <p class="nota-g rev" id="t-opiniones">4,9<small> / 5</small></p>
+        <div class="rev"><span class="estrellas" aria-label="Cinco estrellas">★★★★★</span><p class="cuenta">122 reseñas en Google</p></div>
+      </div>
+    </div>
+    <div class="citas">
+      <blockquote class="rev"><p>«Impecables, rápidos, muy cuidadosos y, lo mejor, aconsejan bien dónde se puede y dónde no se debe colocar»</p><footer>Nieves C.</footer></blockquote>
+      <blockquote class="rev" style="--i:1"><p>«Transportista súper profesional y puntual. Embalaje impecable»</p><footer>Ana C.</footer></blockquote>
+      <blockquote class="rev" style="--i:2"><p>«Son responsables y cumplidores»</p><footer>Manuela N.</footer></blockquote>
+    </div>
+    <div class="galeria">
+      <figure class="foto grande"><div class="marco" style="background-image:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASocABMAPtFgqE+oJSOiKAgBABoJQBOmW0gwAXYYAXyeeZyaS/0A2d1GvGxAAP6tDdB9JWRHVS9ldM8RIaUqCnvXGZw2NJeJW8XnRQRQvaC48KDSH6mG330MEZdSUmuA9hwC4SKMo5stMOUAJ0IgfX0PdYC0M6uHYaVgAAAA)"><img src="assets/img/caoba.webp" alt="Piano vertical de caoba en un salón" width="1200" height="825" loading="lazy" data-par></div></figure>
+      <figure class="foto peque"><div class="marco" style="background-image:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASocABAAPtFWpkuoJKOhsAgBABoJYwDE2CIFofiGmUfDYEe9wAD+rTHuKRhUuEkswWV4VnhPZg4EGY2rku5qzOM3mSiV8/qcBPKzZw1xo1OQ1meLTVGxaGHzMFlhlA+4rIAAAA==)"><img src="assets/img/furgoneta.webp" alt="Furgoneta rotulada de Transpiano con un piano embalado al lado" width="1200" height="680" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s s-laca contacto" id="contacto" aria-labelledby="t-contacto">
+  <div class="dentro">
+    <div class="texto">
+      <p class="eti rev">Presupuesto</p>
+      <h2 id="t-contacto" class="rev">Pida su presupuesto</h2>
+      <p class="entrada rev">No lo cobramos. Mándenos por WhatsApp una foto del piano y de la escalera.</p>
+      <div class="botones rev">
+        <a class="boton rojo" href="https://wa.me/34622159399?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20trasladar%20un%20piano"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp<span class="solo-o">622 159 399</span></a>
+        <a class="boton tel" href="tel:+34911309970" data-num="91 130 99 70"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><span class="solo-o">91 130 99 70</span><span class="solo-m">Llamar</span></a>
+      </div>
+      <dl class="datos rev">
+        <dt>Horario</dt><dd>Lunes a viernes, 9:00 a 20:30<br>Sábados, 9:00 a 14:30</dd>
+        <dt>Correo</dt><dd><a href="mailto:info@transpiano.com">info@transpiano.com</a></dd>
+        <dt>Sedes</dt><dd>Leganés, C. de los Pedroches 34<span class="solo-o"><br>Barcelona, <a class="tel" href="tel:+34930257602" data-num="93 025 76 02">93 025 76 02</a></span></dd>
+      </dl>
+      <p class="transporte rev"><b>Metro</b> Julián Besteiro (L12), a 150 m · <b>Cercanías</b> Zarzaquemada, a 700 m · <b>Bus</b> 432, 481, 483, 485, 497 y L1</p>
+      <p class="pie">Transpiano · Transporte de pianos</p>
+    </div>
+    <a class="mapa" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle%20de%20los%20Pedroches%2034%2C%20Legan%C3%A9s" aria-label="Cómo llegar a Transpiano en Google Maps">
+      <img src="assets/img/mapa.webp" alt="" width="1600" height="1200" loading="lazy">
+      <span class="pin casa" data-x="42.03" data-y="62.02" style="left:42%;top:62%"><i></i><span>Transpiano</span></span>
+      <span class="pin m" data-x="47.34" data-y="73.74" style="left:47%;top:74%"><i>M</i><span>Julián Besteiro</span></span>
+      <span class="pin m izq" data-x="71.44" data-y="10.35" style="left:71%;top:10%"><i>C</i><span>Zarzaquemada</span></span>
+      <span class="ruta">Cómo llegar ↗</span>
+      <span class="osm">© OpenStreetMap</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="panel">
+    <div class="menu-cab">
+      <span class="placa logo-svg"><svg viewBox="18 13 466 108" width="150" height="35" aria-hidden="true"><use href="#logo"/></svg></span>
+      <button class="boton cerrar" type="button">Cerrar</button>
+    </div>
+    <ol class="indice">
+      <li style="--i:0"><button type="button" data-ir="inicio"><span class="n">01</span>Inicio</button></li>
+      <li style="--i:1"><button type="button" data-ir="servicios"><span class="n">02</span>Lo que movemos</button></li>
+      <li style="--i:2"><button type="button" data-ir="como"><span class="n">03</span>Cómo lo hacemos</button></li>
+      <li style="--i:3"><button type="button" data-ir="opiniones"><span class="n">04</span>Opiniones</button></li>
+      <li style="--i:4"><button type="button" data-ir="contacto"><span class="n">05</span>Presupuesto</button></li>
+    </ol>
+    <div class="lado">
+      <strong>El presupuesto no se cobra</strong>
+      <div class="botones">
+        <a class="boton rojo" href="https://wa.me/34622159399?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20trasladar%20un%20piano"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+        <a class="boton tel" href="tel:+34911309970" data-num="91 130 99 70"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>91 130 99 70</a>
+      </div>
+      <p>Lunes a viernes, 9:00 a 20:30 · Sábados, 9:00 a 14:30</p>
+      <p>Leganés · Barcelona · toda España</p>
+    </div>
+  </div>
+</div>
+
+<div class="ficha" role="dialog" aria-modal="true" aria-label="Teléfono">
+  <div class="caja-f">
+    <button class="cerrar-f" type="button">Cerrar</button>
+    <p>Llámenos al</p>
+    <p class="num-f">91 130 99 70</p>
+    <p>Lunes a viernes, 9:00 a 20:30 · Sábados, 9:00 a 14:30</p>
+    <div class="botones"><button class="boton rojo copiar" type="button">Copiar el número</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document,h=d.documentElement,w=window;
+  var reducido=w.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var movil=/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+  var fino=w.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var secciones=[].slice.call(d.querySelectorAll('main > section'));
+  var teclas=[].slice.call(d.querySelectorAll('.tecla'));
+
+  /* ---- desplazamiento propio (sin enlaces #) ---- */
+  var anim=null;
+  function para(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+  ['wheel','touchstart','keydown'].forEach(function(e){w.addEventListener(e,para,{passive:true});});
+  function irA(id){
+    var el=d.getElementById(id);if(!el)return;
+    var y0=w.scrollY,y1=el.getBoundingClientRect().top+y0,dist=y1-y0;
+    if(reducido||Math.abs(dist)<2){w.scrollTo(0,y1);return;}
+    var dur=Math.min(1500,Math.max(800,Math.abs(dist)*.45)),t0=null;para();
+    function paso(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;w.scrollTo(0,y0+dist*e);if(p<1)anim=requestAnimationFrame(paso);else anim=null;}
+    anim=requestAnimationFrame(paso);
+  }
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ir]');if(!b)return;
+    e.preventDefault();cierraMenu();irA(b.getAttribute('data-ir'));
+  });
+
+  /* ---- menú ---- */
+  var bMenu=d.querySelector('.b-menu'),menu=d.getElementById('menu');
+  function abreMenu(){h.classList.add('abierto');bMenu.setAttribute('aria-expanded','true');setTimeout(function(){var f=menu.querySelector('.indice button');if(f)f.focus({preventScroll:true});},350);}
+  function cierraMenu(){if(!h.classList.contains('abierto'))return;h.classList.remove('abierto');bMenu.setAttribute('aria-expanded','false');}
+  bMenu.addEventListener('click',function(){h.classList.contains('abierto')?cierraMenu():abreMenu();});
+  menu.querySelector('.cerrar').addEventListener('click',function(){cierraMenu();bMenu.focus();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){cierraMenu();cierraFicha();}});
+
+  /* ---- teléfonos: en el ordenador, ficha con el número ---- */
+  var ficha=d.querySelector('.ficha'),numF=ficha.querySelector('.num-f');
+  function cierraFicha(){ficha.classList.remove('ver');}
+  if(!movil){
+    [].forEach.call(d.querySelectorAll('a.tel'),function(a){
+      a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('tabindex','0');
+      function abre(){numF.textContent=a.getAttribute('data-num');cierraMenu();ficha.classList.add('ver');ficha.querySelector('.copiar').focus();}
+      a.addEventListener('click',abre);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre();}});
+    });
+  }
+  ficha.querySelector('.cerrar-f').addEventListener('click',cierraFicha);
+  ficha.addEventListener('click',function(e){if(e.target===ficha)cierraFicha();});
+  ficha.querySelector('.copiar').addEventListener('click',function(){
+    var b=this,n=numF.textContent.replace(/\s/g,'');
+    function hecho(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el número';},1600);}
+    if(navigator.clipboard&&w.isSecureContext){navigator.clipboard.writeText(n).then(hecho,hecho);}
+    else{var t=d.createElement('textarea');t.value=n;d.body.appendChild(t);t.select();try{d.execCommand('copy');}catch(_){}d.body.removeChild(t);hecho();}
+  });
+
+  /* ---- apariciones: solo se esconde lo que está por debajo de la pantalla ---- */
+  var alto=w.innerHeight;
+  var revs=[].slice.call(d.querySelectorAll('.rev')),fotos=[].slice.call(d.querySelectorAll('.foto')).filter(function(f){return !f.closest('.portada')&&f.querySelector('.marco');});
+  if(!reducido&&'IntersectionObserver' in w){
+    var ancho=w.innerWidth;
+    revs.forEach(function(el){if(el.getBoundingClientRect().top>alto*.92)el.classList.add('pre');});
+    fotos.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>alto*.92&&r.left<ancho-20)el.classList.add('pre');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
+      if(el.classList.contains('rev')){el.classList.remove('pre');return;}
+      var img=el.querySelector('.marco img');
+      function abre(){el.classList.remove('pre');el.classList.add('abre');}
+      if(img&&!img.complete){img.loading='eager';img.addEventListener('load',function(){(img.decode?img.decode():Promise.resolve()).then(abre,abre);},{once:true});img.addEventListener('error',abre,{once:true});}
+      else if(img&&img.decode){img.decode().then(abre,abre);}else abre();
+    });},{rootMargin:'0px 0px -10% 0px',threshold:.12});
+    revs.concat(fotos).forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
+  }
+
+  /* ---- chinchetas sobre el recorte real del mapa ---- */
+  var mapa=d.querySelector('.mapa'),mImg=mapa.querySelector('img');
+  function pins(){
+    var W=mapa.clientWidth,H=mapa.clientHeight,iw=1600,ih=1200,s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s,ox=(W-dw)*.42,oy=(H-dh)*.62;
+    [].forEach.call(mapa.querySelectorAll('.pin'),function(p){
+      var x=ox+parseFloat(p.getAttribute('data-x'))/100*dw,y=oy+parseFloat(p.getAttribute('data-y'))/100*dh;
+      p.style.left=x+'px';p.style.top=y+'px';p.style.visibility=(x<12||y<12||x>W-12||y>H-12)?'hidden':'';
+    });
+  }
+  pins();w.addEventListener('resize',pins);
+
+  /* ---- tecla activa y paralaje suave (primero medir, luego escribir) ---- */
+  var par=fino&&!reducido?[].slice.call(d.querySelectorAll('img[data-par]')):[];
+  var pend=false;
+  function marco(){
+    pend=false;var vh=w.innerHeight,act=0,medidas=[];
+    secciones.forEach(function(s,i){if(s.getBoundingClientRect().top<=vh*.45)act=i;});
+    par.forEach(function(img){var r=img.parentNode.getBoundingClientRect();medidas.push(r.bottom>0&&r.top<vh?((r.top+r.height/2)-vh/2)/vh:null);});
+    teclas.forEach(function(t,i){if(i===act)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');});
+    par.forEach(function(img,i){if(medidas[i]!==null)img.style.transform='translate3d(0,'+(medidas[i]*-4.5).toFixed(2)+'%,0)';});
+  }
+  function pide(){if(!pend){pend=true;requestAnimationFrame(marco);}}
+  w.addEventListener('scroll',pide,{passive:true});w.addEventListener('resize',pide);marco();
+
+  /* ---- entrada: glissando del teclado y la tapa que se levanta ---- */
+  if(h.classList.contains('entra')){
+    var hero=d.querySelector('.portada .marco img'),ya=false;
+    function arranca(){if(ya)return;ya=true;h.classList.add('arranca');}
+    if(hero.complete)arranca();else{hero.addEventListener('load',arranca,{once:true});hero.addEventListener('error',arranca,{once:true});}
+    setTimeout(arranca,700);
+    var fin=d.querySelector('.portada .pie-foto'),recoge=function(){h.classList.remove('entra','arranca');};
+    fin.addEventListener('animationend',recoge,{once:true});
+    setTimeout(recoge,5200);
+    w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();}},{passive:true});
+  }
+  w.__animOk=true;
+})();
+</script>
+</body>
+</html>
