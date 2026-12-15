@@ -12,7 +12,7 @@ var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
 d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classList.remove('js','entra','arranca');}});})(document);
 </script>
-<!--s--><link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><!--/s-->
+<!--s--><link rel="preload" as="image" href="assets/img/persiana.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/persiana-m.webp" media="(max-width: 760px)"><link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><!--/s-->
 <style>
 @font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"HC Rotulo";src:url(assets/fonts/rc-logo.woff2) format("woff2");font-weight:500;font-display:block}
@@ -58,8 +58,12 @@ h2.frase{font-size:clamp(24px,2.5vw,36px);max-width:22em;margin:10px auto 0}
 
 /* ---- portada a sangre con el titular abajo a la izquierda y un botón oscuro (Porsche) ---- */
 .portada{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 max(28px,6vw) 118px;background:var(--negro)}
-.p-foto{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#1a1a1a var(--ph) center/cover no-repeat;--ini:inset(25% 30% 25% 30% round 18px)}
+.p-foto{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#1a1a1a var(--ph) center/cover no-repeat}
 .p-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;will-change:transform}
+.p-foto::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.persiana{display:none;position:absolute;inset:0;z-index:3;pointer-events:none;background:#B5141B var(--ph) center/cover no-repeat;box-shadow:0 18px 44px rgba(0,0,0,.75);will-change:transform}
+.persiana img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.persiana::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(#2c2c2c,#0b0b0b);box-shadow:0 -1px 0 rgba(255,255,255,.18)}
 .portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 20%),linear-gradient(18deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.55) 34%,rgba(0,0,0,.08) 62%,rgba(0,0,0,0) 80%)}
 .p-tit{font-size:clamp(40px,4.6vw,68px);font-weight:500;line-height:1.04;letter-spacing:-.025em}
 .p-tit .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
@@ -243,26 +247,29 @@ html.abierto .m-lista:hover .mi{transition-delay:0s}
 .rev{transition:opacity .95s var(--ease) var(--d,0s),translate .95s var(--ease) var(--d,0s)}
 .rev.pre{opacity:0;translate:0 56px}
 
-/* ---- entrada: la foto sale de una tarjeta redondeada y crece hasta llenar la pantalla; el titular sube por renglones ---- */
-html.entra .p-foto{clip-path:var(--ini)}
-html.entra .p-foto img{scale:1.3}
+/* ---- entrada: sube la persiana del escudo, como al abrir el taller, y deja ver el mural; el titular sube por renglones ---- */
+html.entra .persiana{display:block}
+html.entra .p-foto img{scale:1.12}
+html.entra .p-foto::after{opacity:.55}
 html.entra .portada::after{opacity:0}
 html.entra .p-tit .ln>span{translate:0 110%}
 html.entra .p-sub,html.entra .b-oscuro,html.entra .p-lugar{opacity:0;translate:0 16px}
 html.entra .cab{opacity:0}
 html.entra .cita{opacity:0;translate:0 40px}
-html.arranca .p-foto{animation:crece 1.55s cubic-bezier(.76,0,.24,1) .25s both}
-html.arranca .p-foto img{animation:afoca 2.3s cubic-bezier(.33,0,.2,1) .25s both}
-html.arranca .portada::after{animation:aparece 1s ease 1.15s both}
-html.arranca .p-tit .ln>span{animation:renglon 1s var(--ease) 1.35s both}
-html.arranca .p-tit .ln+.ln>span{animation-delay:1.47s}
-html.arranca .p-sub{animation:sube .9s var(--ease) 1.7s both}
-html.arranca .b-oscuro{animation:sube .9s var(--ease) 1.82s both}
-html.arranca .p-lugar{animation:sube .9s var(--ease) 1.94s both}
-html.arranca .cab{animation:aparece .8s ease 1.65s both}
-html.arranca .cita{animation:sube-p .85s var(--ease) 2.05s both}
-@keyframes crece{from{clip-path:var(--ini)}to{clip-path:inset(0 0 0 0 round 0)}}
-@keyframes afoca{from{scale:1.3}to{scale:1}}
+html.arranca .persiana{animation:persiana 1.5s cubic-bezier(.6,0,.25,1) .75s both}
+html.arranca .p-foto img{animation:llega 2.2s cubic-bezier(.2,.7,.2,1) .75s both}
+html.arranca .p-foto::after{animation:aclara 1.8s ease .75s both}
+html.arranca .portada::after{animation:aparece 1s ease 1.55s both}
+html.arranca .p-tit .ln>span{animation:renglon 1s var(--ease) 1.95s both}
+html.arranca .p-tit .ln+.ln>span{animation-delay:2.07s}
+html.arranca .p-sub{animation:sube .9s var(--ease) 2.3s both}
+html.arranca .b-oscuro{animation:sube .9s var(--ease) 2.42s both}
+html.arranca .p-lugar{animation:sube .9s var(--ease) 2.54s both}
+html.arranca .cab{animation:aparece .8s ease 2.25s both}
+html.arranca .cita{animation:sube-p .85s var(--ease) 2.65s both}
+@keyframes persiana{from{translate:0 0}to{translate:0 -104%}}
+@keyframes llega{from{scale:1.12}to{scale:1}}
+@keyframes aclara{from{opacity:.55}to{opacity:0}}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 @keyframes renglon{from{translate:0 110%}to{translate:0 0}}
 @keyframes sube{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
@@ -279,7 +286,6 @@ html.arranca .cita{animation:sube-p .85s var(--ease) 2.05s both}
   .c-tel{width:38px;height:38px;justify-content:center;border:1px solid rgba(255,255,255,.5);border-radius:6px}
   .c-tel span{display:none}
   .portada{padding:0 22px 98px}
-  .p-foto{--ini:inset(28% 16% 28% 16% round 16px)}
   .portada::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%),linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.6) 36%,rgba(0,0,0,0) 64%)}
   .p-tit{font-size:38px}
   .p-sub{font-size:15px;margin-top:14px}
@@ -358,6 +364,12 @@ html.arranca .cita{animation:sube-p .85s var(--ease) 2.05s both}
     <picture>
       <source media="(max-width: 760px)" srcset="assets/img/portada-m.webp">
       <img src="assets/img/portada.webp" alt="El mural del taller: unas llaves que rompen la pared y un coche de época, en rojo y negro" width="1600" height="900" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="persiana" aria-hidden="true" style="--ph:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASocABIAPtFWo0uoJKMhsAgBABoJbACdMzQ5aCi1z2JhNRpO7Kov3oilwl7HALvIAP52kF7XU11ri6crRO1qVZf7FOQY1lvUlsYLbI7giiWO5yduSuoMWjVL/hVNUNRbp7O5xfOZ0SmStUK1J/KAn1l0s81AlaC6qKwWLfNADOkCPOMAAAA=)">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/persiana-m.webp">
+      <img src="assets/img/persiana.webp" alt="" width="1395" height="872" fetchpriority="high">
     </picture>
   </div>
   <h1 class="p-tit" id="t-inicio"><span class="ln"><span>Tu coche,</span></span><span class="ln"><span>en las mejores manos</span></span></h1>
@@ -760,17 +772,17 @@ html.arranca .cita{animation:sube-p .85s var(--ease) 2.05s both}
   w.addEventListener('resize',function(){clearTimeout(tRes);tRes=setTimeout(function(){alto=w.innerHeight;pins();carruseles.forEach(function(c){c.recoloca();});},120);});
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){carruseles.forEach(function(c){c.recoloca();});});
 
-  /* ---- entrada: la foto sale de una tarjeta y crece hasta la pantalla entera; el titular sube por renglones ---- */
+  /* ---- entrada: sube la persiana del escudo y deja ver el mural; el titular sube por renglones ---- */
   if(h.classList.contains('entra')){
-    var hero=d.querySelector('.portada img'),cita=d.querySelector('.cita'),ya=false,hecho=false,listo=0;
+    var fotos=[d.querySelector('.persiana img'),d.querySelector('.p-foto img')],cita=d.querySelector('.cita'),ya=false,hecho=false,listo=0;
     function arranca(){if(ya)return;ya=true;h.classList.add('arranca');}
-    function uno(){if(++listo>=2)arranca();}
-    if(hero.complete)uno();else{hero.addEventListener('load',uno,{once:true});hero.addEventListener('error',uno,{once:true});}
+    function uno(){if(++listo>=3)arranca();}
+    fotos.forEach(function(im){if(im.complete)uno();else{im.addEventListener('load',uno,{once:true});im.addEventListener('error',uno,{once:true});}});
     if(d.fonts&&d.fonts.ready)d.fonts.ready.then(uno);else uno();
-    setTimeout(arranca,700);
+    setTimeout(arranca,900);
     var recoge=function(){if(hecho)return;hecho=true;arranca();h.classList.remove('entra','arranca');};
     cita.addEventListener('animationend',function(e){if(e.target===cita)recoge();});
-    setTimeout(recoge,5200);
+    setTimeout(recoge,5800);
     w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();w.removeEventListener('scroll',q);}},{passive:true});
   }
   w.__animOk=true;
