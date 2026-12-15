@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talleres Hermanos Contreras · Taller mecánico en Usera</title>
+<meta name="description" content="Taller mecánico familiar en Usera desde 1986, de la red Bosch Car Service. Mantenimiento, electricidad, frenos, neumáticos, motor y pre-ITV. Cita en el 91 475 10 88.">
+<meta name="theme-color" content="#010101">
+<script>
+(function(d){var h=d.documentElement;h.classList.add('js');
+var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
+d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classList.remove('js','entra','arranca');}});})(document);
+</script>
+<!--s--><link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><!--/s-->
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"HC Rotulo";src:url(assets/fonts/rc-logo.woff2) format("woff2");font-weight:500;font-display:block}
+:root{
+  --negro:#010101;--rojo:#C8161D;--carbon:#121111;
+  --linea:rgba(255,255,255,.16);--tenue:rgba(255,255,255,.66);
+  --col:420px;--gap:30px;--r:15px;
+  --f:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.75,.25,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--negro);color:#fff;-webkit-text-size-adjust:100%}
+body{font-family:var(--f);font-weight:400;font-size:16px;line-height:1.5;background:var(--negro);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.ancha{font-stretch:125%;font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+
+/* ---- cabecera transparente: «Menú» a la izquierda y la marca en el centro (Porsche) ---- */
+.cab{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 28px;transition:background-color .45s,box-shadow .45s,height .45s}
+html.bajado .cab{height:64px;background:rgba(8,8,8,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08)}
+.marca{display:block;padding:6px 0;justify-self:center}
+.marca svg,.lg{display:block;height:24px;width:auto;overflow:visible}
+.b-menu{justify-self:start;display:flex;align-items:center;gap:10px;height:40px;padding:0 15px 0 13px;border:1px solid rgba(255,255,255,.5);border-radius:6px;font-size:14px;transition:background-color .3s,border-color .3s}
+.b-menu:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.c-tel{justify-self:end;display:flex;align-items:center;gap:9px;height:40px;font-size:14px;text-decoration:none;cursor:pointer;opacity:.92;transition:opacity .25s}
+.c-tel:hover{opacity:1}
+.c-tel svg{width:17px;height:17px}
+.b-menu i{position:relative;display:block;width:16px;height:11px;border-top:1.5px solid;border-bottom:1.5px solid}
+.b-menu i::after{content:"";position:absolute;left:0;right:0;top:3.25px;border-top:1.5px solid}
+
+/* ---- titulares: anchos en mayúsculas (Ferrari) que suben letra a letra (Brembo) ---- */
+.frase{font-stretch:125%;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:1.08;text-wrap:balance}
+.pal{display:inline-block;white-space:nowrap}
+.le{display:inline-block;transition:opacity .8s var(--ease),translate .8s var(--ease);transition-delay:calc(var(--i) * 22ms)}
+.frase.pre .le{opacity:0;translate:0 40px}
+.cabeza{padding:0 24px;text-align:center}
+.s-eti{font-size:14px;font-weight:600}
+h2.frase{font-size:clamp(24px,2.5vw,36px);max-width:22em;margin:10px auto 0}
+
+/* ---- portada a sangre con el titular abajo a la izquierda y un botón oscuro (Porsche) ---- */
+.portada{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 max(28px,6vw) 118px;background:var(--negro)}
+.p-foto{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#1a1a1a var(--ph) center/cover no-repeat;--ini:inset(25% 30% 25% 30% round 18px)}
+.p-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;will-change:transform}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 20%),linear-gradient(18deg,rgba(0,0,0,.86) 0,rgba(0,0,0,.55) 34%,rgba(0,0,0,.08) 62%,rgba(0,0,0,0) 80%)}
+.p-tit{font-size:clamp(40px,4.6vw,68px);font-weight:500;line-height:1.04;letter-spacing:-.025em}
+.p-tit .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.p-tit .ln>span{display:block}
+.p-sub{margin-top:18px;font-size:16.5px;color:rgba(255,255,255,.84);max-width:30em}
+.b-oscuro{display:inline-flex;align-items:center;height:48px;margin-top:30px;padding:0 22px;border-radius:6px;background:rgba(38,38,38,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:14.5px;text-decoration:none;cursor:pointer;transition:background-color .3s}
+.b-oscuro:hover{background:rgba(72,72,72,.76)}
+.p-lugar{position:absolute;right:max(28px,6vw);bottom:118px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.72);text-align:right}
+
+/* ---- tarjetas del muro (Brembo: foto con velo, etiqueta arriba, titular abajo) ---- */
+.tarjeta{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;border-radius:var(--r);clip-path:inset(0 round 15px);padding:24px 28px 28px;color:#fff;text-align:left;text-decoration:none;isolation:isolate;background:#141313 var(--ph,none) center/cover no-repeat}
+.tarjeta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:-2;transition:scale .5s var(--ease)}
+.tarjeta.foto::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:rgba(0,0,0,.44);transition:background-color .45s}
+.tarjeta.llana{background:radial-gradient(120% 85% at 100% 115%,rgba(200,22,29,.36),rgba(200,22,29,0) 62%),var(--carbon);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.t-eti{font-size:12px;font-weight:700;font-stretch:115%;text-transform:uppercase;letter-spacing:.04em;line-height:1.2;transition:transform .5s var(--ease),opacity .5s}
+.t-pie{display:flex;flex-direction:column;align-items:flex-start;gap:12px;transition:transform .5s var(--ease)}
+.t-tit{font-size:23px;line-height:1.2;font-stretch:110%;font-weight:500;letter-spacing:-.01em;max-width:17em}
+.t-txt{font-size:14.5px;line-height:1.5;color:var(--tenue);max-width:25em;transition:opacity .5s}
+@media (hover:hover) and (pointer:fine){
+  .tarjeta.foto{padding-bottom:54px}
+  .tarjeta.foto .t-eti{transform:translateY(-200%);opacity:0}
+  .tarjeta.foto .t-pie{transform:translateY(calc(50% - 10px))}
+  .tarjeta.foto .t-txt{opacity:0}
+  .tarjeta.foto:hover .t-eti{transform:none;opacity:1}
+  .tarjeta.foto:hover .t-pie{transform:none}
+  .tarjeta.foto:hover .t-txt{opacity:1}
+  .tarjeta.foto:hover>img{scale:1.12}
+  .tarjeta.foto:hover::after{background-color:rgba(0,0,0,.6)}
+}
+
+/* ---- servicios: nueve tarjetas iguales con el degradado (Brembo) ---- */
+.servicios{padding:130px 0 110px}
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,var(--col)));justify-content:center;gap:var(--gap);padding:0 30px;margin-top:56px}
+.rejilla .tarjeta{min-height:250px;transition:opacity .95s var(--ease) var(--d,0s),translate .95s var(--ease) var(--d,0s),box-shadow .4s}
+.rejilla .tarjeta::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;background:radial-gradient(120% 95% at 100% 115%,rgba(200,22,29,.5),rgba(200,22,29,0) 66%);transition:opacity .45s}
+.rejilla .tarjeta:hover::before{opacity:1}
+.rejilla .tarjeta:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.redondo{display:grid;place-items:center;width:120px;height:120px;margin:70px auto 0;border:1px solid rgba(255,255,255,.5);border-radius:50%;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .35s,border-color .35s}
+.redondo:hover{background:var(--rojo);border-color:var(--rojo)}
+
+/* ---- mosaico de baldosas sin hueco (Ferrari) ---- */
+.mosaico{display:grid;grid-template-columns:1fr 1fr}
+.baldosa{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;aspect-ratio:3/2;max-height:56vh;width:100%;padding:0 24px 9%;overflow:hidden;isolation:isolate;text-align:center;text-decoration:none;color:#fff;cursor:pointer;background:#1a1a1a var(--ph) center/cover no-repeat}
+.baldosa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale 1.2s var(--ease)}
+.baldosa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.08) 20%,rgba(0,0,0,.5) 60%,rgba(0,0,0,.84) 100%);transition:background-color .5s}
+.baldosa:hover img{scale:1.05}
+.b-eti{font-size:13px;font-weight:600;margin-bottom:6px}
+.b-tit{font-size:clamp(22px,2.3vw,34px);line-height:1.05}
+.b-acc{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:10.5px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.14em}
+.b-acc i{display:grid;place-items:center;width:22px;height:22px;border:1px solid rgba(255,255,255,.85);border-radius:50%;font-style:normal;transition:background-color .3s,color .3s}
+.b-acc i svg{width:9px;height:9px}
+.baldosa:hover .b-acc i{background:#fff;color:#111}
+
+/* ---- historia: carrusel partido texto e imagen sobre blanco (Ferrari) ---- */
+.historia{padding:120px 0 110px;background:#fff;color:#181818}
+.historia .s-eti{color:#6b6b6b}
+.notas{position:relative;max-width:1180px;margin:56px auto 0;padding:0 90px}
+.n-vent{display:grid}
+.js .n-vent .nota{grid-area:1/1}
+.nota{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:60px;align-items:center}
+.js .nota{transition:opacity .7s,visibility 0s .7s}
+.js .nota:not(.activa){opacity:0;visibility:hidden}
+.js .nota.activa{transition:opacity .7s}
+.n-txt{max-width:330px;justify-self:end}
+.n-an{font-size:13px;font-weight:600;color:var(--rojo);margin-bottom:12px}
+.nota h3{font-size:22px;line-height:1.12;margin-bottom:16px}
+.nota p.n-p{font-size:13.5px;line-height:1.6;color:#3c3c3c}
+.n-foto{aspect-ratio:1/1;overflow:hidden;background:#ddd var(--ph) center/cover no-repeat}
+.n-foto img{width:100%;height:100%;object-fit:cover;transition:scale 3s ease-out}
+.js .nota:not(.activa) .n-foto img{scale:1.06}
+.js .nota .n-txt>*{transition:opacity .6s,translate .6s var(--ease)}
+.js .nota:not(.activa) .n-txt>*{opacity:0;translate:0 14px}
+.js .nota.activa .n-txt>*:nth-child(2){transition-delay:.08s}
+.js .nota.activa .n-txt>*:nth-child(3){transition-delay:.16s}
+.flecha{position:absolute;top:calc(50% - 46px);width:44px;height:44px;display:grid;place-items:center;color:#181818;transition:color .25s}
+.flecha:hover{color:var(--rojo)}
+.flecha svg{width:16px;height:16px}
+.flecha.ant{left:22px}.flecha.sig{right:22px}
+.n-pie{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:46px}
+.puntos{display:flex;align-items:center;gap:10px}
+.puntos button{width:7px;height:7px;border-radius:50%;background:#181818;transition:background-color .3s,box-shadow .3s}
+.puntos button[aria-current="true"]{background:transparent;box-shadow:0 0 0 1.5px var(--rojo);width:11px;height:11px}
+.raya{width:70px;border-top:1px solid #181818}
+.n-mas{font-size:10.5px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.14em;cursor:pointer}
+.n-mas:hover{color:var(--rojo)}
+
+/* ---- opiniones (tarjetas de Brembo) ---- */
+.opiniones{padding:130px 0 120px}
+.fila{position:relative;overflow:hidden;padding:0 30px}
+.pista-c{display:flex;gap:var(--gap);will-change:transform}
+.fila .tarjeta{flex:0 0 var(--col);height:300px}
+.fila-o{margin-top:56px}
+.op blockquote{font-size:21px;line-height:1.3;font-stretch:108%;letter-spacing:-.01em}
+.op .estrellas{color:var(--rojo);letter-spacing:.12em;margin-right:8px}
+.mandos{display:flex;justify-content:center;gap:12px;margin-top:34px}
+.mandos button{width:46px;height:46px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;font-size:13px;transition:background-color .3s,border-color .3s}
+.mandos button:hover{background:var(--rojo);border-color:var(--rojo)}
+.mandos svg{width:15px;height:15px}
+
+/* ---- cómo llegar (tarjeta de mapa con botón redondo, Brembo) ---- */
+.llegar{padding:130px 0 120px}
+.anch{max-width:1380px;margin:56px auto 0;padding:0 30px}
+.mapa{position:relative;border-radius:var(--r);clip-path:inset(0 round 15px);overflow:hidden;background:#0a0a0a}
+.m-vista{position:relative;height:min(600px,72vh);overflow:hidden}
+.m-vista>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.mapa::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(1,1,1,.86) 0,rgba(1,1,1,.55) 28%,rgba(1,1,1,0) 52%)}
+.m-txt{position:absolute;left:34px;bottom:34px;z-index:3;max-width:26em;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.mapa .redondo{position:absolute;right:30px;bottom:30px;margin:0;z-index:3;background:rgba(1,1,1,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mapa .redondo:hover{background:var(--rojo)}
+.osm{position:absolute;right:12px;top:10px;z-index:3;font-size:10px;color:rgba(255,255,255,.5)}
+.pin{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;transform:translate(-13px,-50%);pointer-events:none}
+.pin i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;background:#fff;color:#111}
+.pin.casa i{background:var(--rojo);box-shadow:0 0 0 7px rgba(200,22,29,.28)}
+.pin>span{font-size:12px;white-space:nowrap;background:rgba(1,1,1,.74);padding:4px 9px;border-radius:6px}
+.pin.casa>span{background:var(--rojo);font-weight:700}
+.pin.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 13px),-50%)}
+
+/* ---- banda de cita con botón rojo macizo (el boletín de Ferrari) ---- */
+.banda{background:#303030;padding:64px 24px 70px;text-align:center}
+.banda h2{font-size:16px;font-weight:600;margin-bottom:8px}
+.banda p{font-size:13px;color:rgba(255,255,255,.8)}
+.b-rojo{display:inline-flex;align-items:center;justify-content:center;min-width:240px;height:46px;margin-top:26px;padding:0 26px;background:var(--rojo);font-size:11px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;cursor:pointer;transition:background-color .3s}
+.b-rojo:hover{background:#A51118}
+
+/* ---- pie (Brembo) ---- */
+.pie{max-width:1380px;margin:0 auto;padding:90px 30px 130px}
+.p-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.lg-p{display:block;height:40px;width:auto;margin-bottom:28px;overflow:visible}
+.p-nom{font-size:15px;margin-bottom:16px}
+.p-dir{font-size:13px;line-height:1.75;color:var(--tenue);margin-bottom:14px}
+.p-con{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;text-decoration:none;padding-bottom:3px;background:linear-gradient(#fff,#fff) left bottom/100% 1px no-repeat;cursor:pointer;transition:background-size .4s}
+.p-con:hover{background-size:0 1px;background-position:right bottom}
+.p-col h3{font-size:12px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.p-col li{font-size:13.5px;line-height:1.95;color:var(--tenue)}
+.p-col li b{font-weight:400;color:#fff}
+.p-col button{color:var(--tenue);transition:color .25s}
+.p-col button:hover{color:#fff}
+.p-baja{display:flex;justify-content:space-between;gap:20px;margin-top:70px;padding-top:22px;border-top:1px solid var(--linea);font-size:12px;color:rgba(255,255,255,.45)}
+
+/* ---- la píldora de cita, abajo en el centro (Brembo) ---- */
+.cita{position:fixed;left:50%;bottom:18px;bottom:max(18px,env(safe-area-inset-bottom));z-index:35;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:14px;width:300px;max-width:calc(100vw - 24px);height:46px;padding:3px 3px 3px 16px;border-radius:10px;background:rgba(10,10,10,.9);color:#fff;text-decoration:none;font-size:13.5px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s,visibility 0s}
+.cita b{font-weight:700}
+.cita small{font-size:13px;color:var(--tenue);margin-left:6px}
+.cuad{flex:none;width:40px;height:40px;border-radius:7px;background:var(--rojo);display:grid;place-items:center;transition:background-color .3s}
+.cita:hover .cuad{background:#E0222A}
+.cuad svg{width:18px;height:18px}
+.anillo{position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.luz{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,140,140,.9) 28%,rgba(200,22,29,0) 70%);opacity:0}
+html.abierto .cita{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+
+/* ---- menú: la hoja blanca (Brembo) ---- */
+.menu{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:24px 40px 34px;background:#fff;color:#1d1d1d;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+html.abierto .menu{opacity:1;visibility:visible;transition:opacity .4s}
+html.abierto{overflow:hidden}
+.m-cab{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.m-cab .lg{height:26px;color:var(--rojo)}
+.cerrar{height:42px;padding:0 18px;border:1px solid #cfcfcf;border-radius:21px;font-size:13px;color:#1d1d1d;transition:border-color .25s}
+.cerrar:hover{border-color:#1d1d1d}
+.m-lista{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:30px 0}
+.mi{display:flex;align-items:center;gap:20px;font-size:clamp(26px,2.8vw,40px);line-height:1.45;color:#2a2a2a;opacity:0;translate:0 26px;transition:opacity .55s var(--ease),translate .55s var(--ease),color .25s}
+html.abierto .mi{opacity:1;translate:0 0;transition-delay:calc(var(--i) * 70ms + 80ms)}
+html.abierto .m-lista:hover .mi{transition-delay:0s}
+.m-lista:hover .mi:not(:hover){opacity:.32}
+.mi svg{width:.4em;height:.4em;transition:transform .3s}
+.mi:hover svg{transform:translateX(6px)}
+.mi[aria-current="true"]{color:var(--rojo)}
+.m-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:15px}
+.m-pie a{font-weight:700;text-decoration:none;padding-bottom:3px;background:linear-gradient(#1d1d1d,#1d1d1d) left bottom/100% 1px no-repeat;cursor:pointer}
+.m-pie span{color:#6b6b6b;font-size:13px;text-align:right}
+
+/* ---- ficha del teléfono (ordenador) ---- */
+.ficha{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.66);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.ficha.ver{opacity:1;visibility:visible;transition:opacity .3s}
+.caja-f{position:relative;width:min(430px,100%);padding:46px 34px 34px;border-radius:var(--r);background:var(--carbon);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-align:center}
+.caja-f p{font-size:14px;color:var(--tenue)}
+.num-f{font-size:36px!important;color:#fff!important;font-stretch:120%;font-weight:600;margin:8px 0 14px}
+.cerrar-f{position:absolute;right:14px;top:14px;height:32px;padding:0 13px;border:1px solid rgba(255,255,255,.4);border-radius:16px;font-size:12px}
+.copiar{margin-top:24px;height:46px;padding:0 24px;background:var(--rojo);font-size:11px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.14em}
+
+/* ---- apariciones ---- */
+.rev{transition:opacity .95s var(--ease) var(--d,0s),translate .95s var(--ease) var(--d,0s)}
+.rev.pre{opacity:0;translate:0 56px}
+
+/* ---- entrada: la foto sale de una tarjeta redondeada y crece hasta llenar la pantalla; el titular sube por renglones ---- */
+html.entra .p-foto{clip-path:var(--ini)}
+html.entra .p-foto img{scale:1.3}
+html.entra .portada::after{opacity:0}
+html.entra .p-tit .ln>span{translate:0 110%}
+html.entra .p-sub,html.entra .b-oscuro,html.entra .p-lugar{opacity:0;translate:0 16px}
+html.entra .cab{opacity:0}
+html.entra .cita{opacity:0;translate:0 40px}
+html.arranca .p-foto{animation:crece 1.55s cubic-bezier(.76,0,.24,1) .25s both}
+html.arranca .p-foto img{animation:afoca 2.3s cubic-bezier(.33,0,.2,1) .25s both}
+html.arranca .portada::after{animation:aparece 1s ease 1.15s both}
+html.arranca .p-tit .ln>span{animation:renglon 1s var(--ease) 1.35s both}
+html.arranca .p-tit .ln+.ln>span{animation-delay:1.47s}
+html.arranca .p-sub{animation:sube .9s var(--ease) 1.7s both}
+html.arranca .b-oscuro{animation:sube .9s var(--ease) 1.82s both}
+html.arranca .p-lugar{animation:sube .9s var(--ease) 1.94s both}
+html.arranca .cab{animation:aparece .8s ease 1.65s both}
+html.arranca .cita{animation:sube-p .85s var(--ease) 2.05s both}
+@keyframes crece{from{clip-path:var(--ini)}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes afoca{from{scale:1.3}to{scale:1}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+@keyframes renglon{from{translate:0 110%}to{translate:0 0}}
+@keyframes sube{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes sube-p{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+@keyframes recorre{0%{transform:translate(0,0);opacity:0}6%{opacity:1}43.35%{transform:translate(300px,0)}50%{transform:translate(300px,46px)}93.35%{transform:translate(0,46px);opacity:1}100%{transform:translate(0,0);opacity:0}}
+
+/* ---- móvil ---- */
+@media (max-width:760px){
+  :root{--gap:12px;--col:80vw}
+  .cab{height:64px;padding:0 14px}
+  html.bajado .cab{height:58px}
+  .marca svg{height:19px}
+  .b-menu{height:38px;padding:0 12px 0 11px;font-size:13px;gap:8px}
+  .c-tel{width:38px;height:38px;justify-content:center;border:1px solid rgba(255,255,255,.5);border-radius:6px}
+  .c-tel span{display:none}
+  .portada{padding:0 22px 98px}
+  .p-foto{--ini:inset(28% 16% 28% 16% round 16px)}
+  .portada::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%),linear-gradient(0deg,rgba(0,0,0,.88) 0,rgba(0,0,0,.6) 36%,rgba(0,0,0,0) 64%)}
+  .p-tit{font-size:38px}
+  .p-sub{font-size:15px;margin-top:14px}
+  .b-oscuro{margin-top:24px}
+  .p-lugar{display:none}
+  .tarjeta{padding:20px 20px 22px}
+  .t-tit{font-size:18px}
+  .s-eti{font-size:13px}
+  h2.frase{font-size:23px}
+  .servicios,.opiniones,.llegar{padding:96px 0 84px}
+  .rejilla{grid-template-columns:1fr 1fr;gap:10px;padding:0 14px;margin-top:38px}
+  .rejilla .tarjeta{min-height:178px;padding:15px 14px 16px;border-radius:12px;clip-path:inset(0 round 12px)}
+  .rejilla .tarjeta:last-child{grid-column:1/-1;min-height:140px}
+  .rejilla .t-eti{font-size:10px}
+  .rejilla .t-pie{gap:8px}
+  .rejilla .t-tit{font-size:15.5px;line-height:1.22}
+  .rejilla .t-txt{font-size:12px;line-height:1.45}
+  .redondo{width:104px;height:104px;font-size:14px;margin-top:46px}
+  .mosaico{grid-template-columns:1fr}
+  .baldosa{aspect-ratio:4/3;max-height:none;padding-bottom:30px}
+  .historia{padding:90px 0 80px}
+  .notas{margin-top:36px;padding:0 16px}
+  .nota{grid-template-columns:1fr;gap:26px}
+  .n-foto{order:-1}
+  .n-txt{max-width:none;justify-self:stretch;padding:0 4px;min-height:190px}
+  .nota h3{font-size:19px}
+  .notas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:14px}
+  .n-vent{flex:1 1 100%;margin-bottom:18px}
+  .flecha{position:static;width:42px;height:42px;border:1px solid #cfcfcf;border-radius:50%}
+  .flecha.ant{order:1}.n-pie{order:2;margin-top:0;gap:12px}.flecha.sig{order:3}
+  .raya,.n-mas{display:none}
+  .fila{padding:0 10vw}
+  .fila-o{margin-top:38px}
+  .fila-o .tarjeta{height:280px}
+  .op blockquote{font-size:17px}
+  .anch{margin-top:38px;padding:0 14px}
+  .m-vista{height:400px}
+  .mapa::after{display:none}
+  .m-txt{position:static;max-width:none;padding:24px 20px 26px;background:var(--carbon)}
+  .m-txt .t-tit{font-size:20px}
+  .mapa .redondo{right:auto;left:14px;bottom:14px;width:92px;height:92px;font-size:13px}
+  .pin>span{font-size:11px;padding:3px 7px}
+  .banda{padding:54px 20px 60px}
+  .pie{padding:70px 20px 120px}
+  .p-grid{grid-template-columns:1fr 1fr;gap:38px 20px}
+  .p-marca,.p-col:last-child{grid-column:1/-1}
+  .p-baja{flex-direction:column;gap:6px;margin-top:46px}
+  .menu{padding:18px 20px 26px}
+  .m-cab .lg{height:22px}
+  .mi{font-size:25px;gap:14px}
+  .m-pie{flex-direction:column;align-items:flex-start}
+  .m-pie span{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  .le,.rev,.mi,.nota,.nota *{transition:none!important}
+  .tarjeta>img,.baldosa img{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lg" viewBox="0 0 256 39"><text x="0" y="38" textLength="256" lengthAdjust="spacingAndGlyphs" font-family="'HC Rotulo','Roboto Condensed','Arial Narrow',sans-serif" font-weight="500" font-size="52" fill="currentColor">H. Contreras</text></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 3h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 7.3 7.3l1.4-2.2L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-fl" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5.5 2.5 11 8l-5.5 5.5"/></symbol>
+</svg>
+
+<header class="cab">
+  <button class="b-menu" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menú</button>
+  <button class="marca" type="button" data-ir="inicio" aria-label="Talleres Hermanos Contreras, volver al inicio"><svg viewBox="0 0 256 39" aria-hidden="true"><use href="#lg"/></svg></button>
+  <a class="c-tel tel" href="tel:+34914751088" data-num="91 475 10 88" aria-label="Llamar al 91 475 10 88"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>91 475 10 88</span></a>
+</header>
+
+<main>
+<section class="portada" id="inicio" aria-labelledby="t-inicio">
+  <div class="p-foto" style="--ph:url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASocABAAAsBMJQBWABPw854/Ex1QcADf8fh4S1/dX4w535A82n/1n4UZIXDTySwPSPw9F3WBWhppUiXMnLriHvsY48ypVZfTOVBdcukTEnp1JD71X6fOZMUQAAA=)">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/portada-m.webp">
+      <img src="assets/img/portada.webp" alt="El mural del taller: unas llaves que rompen la pared y un coche de época, en rojo y negro" width="1600" height="900" fetchpriority="high">
+    </picture>
+  </div>
+  <h1 class="p-tit" id="t-inicio"><span class="ln"><span>Tu coche,</span></span><span class="ln"><span>en las mejores manos</span></span></h1>
+  <p class="p-sub">Taller familiar de la red Bosch Car Service, en Usera</p>
+  <a class="b-oscuro tel" href="tel:+34914751088" data-num="91 475 10 88">Pedir cita</a>
+  <p class="p-lugar">Calle de la Pilarica, 76<br>Usera, Madrid</p>
+</section>
+
+<section class="servicios" id="servicios" aria-labelledby="t-serv">
+  <div class="cabeza">
+    <p class="s-eti">Servicios más demandados</p>
+    <h2 class="frase" id="t-serv">Cualquier marca, diésel o gasolina</h2>
+  </div>
+  <div class="rejilla">
+    <article class="tarjeta llana rev" style="--d:0s">
+      <span class="t-eti">Mecánica</span>
+      <span class="t-pie"><span class="t-tit">Mantenimiento</span><span class="t-txt">Recambios de alta calidad y de primeras marcas, al mejor precio</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:.08s">
+      <span class="t-eti">Mecánica</span>
+      <span class="t-pie"><span class="t-tit">Motor</span><span class="t-txt">Revisiones minuciosas para tener el motor, diésel o gasolina, en óptimas condiciones</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:.16s">
+      <span class="t-eti">Mecánica</span>
+      <span class="t-pie"><span class="t-tit">Cambios de aceite</span><span class="t-txt">Rapidez y precio no están reñidos. Los mejores lubricantes para alargar la vida del motor</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:0s">
+      <span class="t-eti">Electricidad</span>
+      <span class="t-pie"><span class="t-tit">Electricidad y encendido</span><span class="t-txt">Equipos de test que detectan cualquier tipo de fallo eléctrico</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:.08s">
+      <span class="t-eti">Electricidad</span>
+      <span class="t-pie"><span class="t-tit">Sistemas de alumbrado</span><span class="t-txt">Cualquier problema de luces: faros LED, halógenos y xenón</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:.16s">
+      <span class="t-eti">Confort</span>
+      <span class="t-pie"><span class="t-tit">Climatización</span><span class="t-txt">Aire acondicionado, climatización y sistemas de refrigeración</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:0s">
+      <span class="t-eti">Seguridad</span>
+      <span class="t-pie"><span class="t-tit">Amortiguadores y frenos</span><span class="t-txt">Larga experiencia en la revisión y sustitución de sistemas ABS, ESP y amortiguadores</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:.08s">
+      <span class="t-eti">Ruedas</span>
+      <span class="t-pie"><span class="t-tit">Neumáticos y llantas</span><span class="t-txt">Una amplia gama, y te aconsejamos cuáles son los mejores para tu coche</span></span>
+    </article>
+    <article class="tarjeta llana rev" style="--d:.16s">
+      <span class="t-eti">Ruedas</span>
+      <span class="t-pie"><span class="t-tit">Paralelos y equilibrados</span><span class="t-txt">Un buen equilibrado es básico para tu seguridad y la de tu familia</span></span>
+    </article>
+  </div>
+  <a class="redondo tel rev" href="tel:+34914751088" data-num="91 475 10 88">Pide<br>cita</a>
+</section>
+
+<section class="mosaico" id="mas" aria-label="Lo que más nos piden">
+  <a class="baldosa tel" href="tel:+34914751088" data-num="91 475 10 88" style="--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASocABMAPtFcqU2oJSQiKAqpABoJYwC7ADSSbQyH7/dWBXnzFgQlUaaIVsOAAP7uCtdeji/1yDXTDAONntGs+k+6WbBHSMF4VlCJGDCsXdRL2/y8lObkXYfcRibPEIU4aoiixOs5CbIqm5o/+YyZnxdngAA=)">
+    <img src="assets/img/box.webp" alt="Un coche en el box del taller, junto al elevador" width="960" height="640" loading="lazy">
+    <span class="b-eti">Antes de la ITV</span><span class="b-tit ancha">Pre-ITV</span><span class="b-acc">Pedir cita<i><svg aria-hidden="true"><use href="#i-fl"/></svg></i></span>
+  </a>
+  <a class="baldosa tel" href="tel:+34914751088" data-num="91 475 10 88" style="--ph:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQBACdASocABMAPtFYpEuoJSOhsAgBABoJZAC7ACErbopRTjWWhI51W8SFtOOXMAD+J6a7+r3jtDx1wHyCXFzZuX9WTSFnIYvu4+laUcFTOKAetU9jXNwMDYHQlpJ+4Ek9nG2MKaAM18of+c7r/JT9fkpd6h3qI76oHHvZP4Tfl8HAaAA=)">
+    <img src="assets/img/forda.webp" alt="Persiana del taller con un Ford A negro pintado" width="960" height="640" loading="lazy">
+    <span class="b-eti">Antes de comprar</span><span class="b-tit ancha">Revisión pre-compra</span><span class="b-acc">Pedir cita<i><svg aria-hidden="true"><use href="#i-fl"/></svg></i></span>
+  </a>
+  <a class="baldosa tel" href="tel:+34914751088" data-num="91 475 10 88" style="--ph:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAwBQCdASocABMAPsFKn0unpCKht/qoAPAYCWwAnTKBVugFJ91f9VO8iJnJltW7lfhpAAD+b27pIh3JdQ0Y4zwlw+076H7GKxAWHrmLp0eu6mGzGWqL4ulzYtmzM+eBwL6dMH1LzqDMKkHfRZ1kUkQ9VR8WWkV/byCA2y3gkfuqan/zrOvjpJayPVaKNCrPKPoAAA==)">
+    <img src="assets/img/escudo.webp" alt="Escudo de Talleres Hermanos Contreras pintado a espray en la persiana roja" width="960" height="640" loading="lazy">
+    <span class="b-eti">Renting, aseguradoras y clubes</span><span class="b-tit ancha">Flotas de empresa</span><span class="b-acc">Llamar<i><svg aria-hidden="true"><use href="#i-fl"/></svg></i></span>
+  </a>
+  <button class="baldosa" type="button" data-ir="llegar" style="--ph:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBQCdASocABMAPsVSo0unpKOhsAwA8BiJQBUehHuAWx2bILZzOdc3bxHeMo5wZDgYAP7aoDX9gszfCYqJGF7Fpe/318WFQvnJYXGfzYJrGTgw5KpMm7m0SCoQUz194IX8N+MrYT5STEfV6VOG1CahonZetj9A0eEA66PdPDieY+qti7ExkAAA)">
+    <img src="assets/img/fachada.webp" alt="Fachada del taller con el rótulo H. Contreras Car Service" width="960" height="640" loading="lazy">
+    <span class="b-eti">Calle de la Pilarica, 76</span><span class="b-tit ancha">Cómo llegar</span><span class="b-acc">Ver el mapa<i><svg aria-hidden="true"><use href="#i-fl"/></svg></i></span>
+  </button>
+</section>
+
+<section class="historia" id="historia" aria-labelledby="t-hist">
+  <div class="cabeza">
+    <p class="s-eti">Nuestra historia</p>
+    <h2 class="frase" id="t-hist">Dos generaciones de Contreras</h2>
+  </div>
+  <div class="notas" aria-roledescription="carrusel">
+    <button class="flecha ant" type="button" aria-label="Anterior"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-fl"/></svg></button>
+    <div class="n-vent">
+      <article class="nota activa">
+        <div class="n-txt"><p class="n-an">1986</p><h3 class="ancha">José y Eugenio abren el taller</h3><p class="n-p">Los primeros hermanos Contreras fundan el taller familiar que hoy sigue llevando su nombre.</p></div>
+        <div class="n-foto" style="--ph:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBQCdASocABwAPslUokunpSMhsBgMAPAZCWMArhwy4BU1Ub09CbKPOpw3tuM5TKiCvLWxq+JAANnD7xsLOKA2F851kDuP7kqnpDGAv4vnl7DNvmb0Tk1FtDvKriGdr8L+aNgtuTNBMtq5hY1IeQH+QE8svpVTXHLPqUZtfV962pWQbEEiWwAA)"><img src="assets/img/h1986.webp" alt="Rótulo pintado dentro del taller: Talleres Hermanos Contreras, desde 1986" width="760" height="760" loading="lazy"></div>
+      </article>
+      <article class="nota">
+        <div class="n-txt"><p class="n-an">1993</p><h3 class="ancha">Entran en la red Bosch</h3><p class="n-p">Con esfuerzo y trabajo pasan a formar parte de la red de servicios Bosch. En 1996 se incorpora Óscar Contreras, hijo de José.</p></div>
+        <div class="n-foto" style="--ph:url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBQCdASocABwAPsFSokunpSOht/qoAPAYCUATpmmIaFLF7n2AAqCwZHxTIlxMTgJ8fPNAAP7iJXUga9v1z0LjYv5YDleG37YnnJm8ZJrGbHEdmjei8fBBTpKoEm6l89aO7omjHZDy/CCFz+w5jmL+tHD7GeGucQtMN8r1QxVzquPaFhnjjgPz0/uIE0H9kwwhMsmXra/IRc5nNb23x2Kf6ZAAAA==)"><img src="assets/img/h1993.webp" alt="La fachada del taller cuando era azul, con los rótulos de Bosch Car Service" width="760" height="760" loading="lazy"></div>
+      </article>
+      <article class="nota">
+        <div class="n-txt"><p class="n-an">2002</p><h3 class="ancha">De los primeros Bosch Car Service</h3><p class="n-p">Nace la red Bosch Car Service y el taller se une enseguida: de los primeros de España en confiar en el proyecto.</p></div>
+        <div class="n-foto" style="--ph:url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBQCdASocABwAPtFcqE4oJSQiKAqpABoJYgCC5RrH6evLaj0oURfMm4+zzmubWx9CKzOAAP7UDNJjakLdf9Qbk03l/ZZuYlTedGoiU/vzV/9VIa29OCX/rXCem5JvYa/w3eLsvImDHSNkD0mDCDmMhjoRXvFRigcLh0gs3f7fJU1GESlQfLKX16PgWu2kpSyeR8AA)"><img src="assets/img/h2002.webp" alt="La entrada del taller con la fachada azul de Bosch Car Service" width="760" height="760" loading="lazy"></div>
+      </article>
+      <article class="nota">
+        <div class="n-txt"><p class="n-an">2014</p><h3 class="ancha">La segunda generación</h3><p class="n-p">Óscar Contreras, técnico de sistemas Bosch, toma el relevo como gerente y propietario del taller.</p></div>
+        <div class="n-foto" style="--ph:url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACwBQCdASocABwAPrlInEunJCKht+gA4BcJZgCw8bbB87gm0D5M7FnMLseb6atLmNGL91XVzLAA/paATHybBwSdu4buWCo8TfTTgmUbsX31613X1SFIUptxoc9JW5yEgbfQwi+oDEV4w+Fv2fTM7+qyQdKpTUs6L8xw99Y4xV1sg2CyaqzDK/gAA4XrpfkN75082FHWaP8/posP9L4GqoOj9ek8AA==)"><img src="assets/img/h2014.webp" alt="La fachada de hoy, blanca, roja y negra, con el escudo en la persiana" width="760" height="760" loading="lazy"></div>
+      </article>
+    </div>
+    <button class="flecha sig" type="button" aria-label="Siguiente"><svg aria-hidden="true"><use href="#i-fl"/></svg></button>
+    <div class="n-pie">
+      <div class="puntos"><button type="button" aria-label="1986" aria-current="true"></button><button type="button" aria-label="1993"></button><button type="button" aria-label="2002"></button><button type="button" aria-label="2014"></button></div>
+      <span class="raya" aria-hidden="true"></span>
+      <button class="n-mas" type="button" data-ir="opiniones">Qué dicen de nosotros</button>
+    </div>
+  </div>
+</section>
+
+<section class="opiniones" id="opiniones" aria-labelledby="t-op">
+  <div class="cabeza">
+    <p class="s-eti">Opiniones en Google</p>
+    <h2 class="frase" id="t-op">4,7 de 5 con 234 opiniones</h2>
+  </div>
+  <div class="fila fila-o rev">
+    <div class="pista-c">
+      <figure class="tarjeta llana op"><figcaption class="t-eti"><span class="estrellas" aria-label="5 estrellas">★★★★★</span>María C.</figcaption><blockquote>«Todo muy bien explicado, te enseñan las piezas que te quitan para que lo puedas comprobar»</blockquote></figure>
+      <figure class="tarjeta llana op"><figcaption class="t-eti"><span class="estrellas" aria-label="5 estrellas">★★★★★</span>Laura S.</figcaption><blockquote>«Presupuesto y factura perfectamente detallado y un trato estupendo por parte de Oscar y su compañero Fran»</blockquote></figure>
+      <figure class="tarjeta llana op"><figcaption class="t-eti"><span class="estrellas" aria-label="5 estrellas">★★★★★</span>David L.</figcaption><blockquote>«Te asesoran muy bien e indagan lo que necesita tu coche para que no hagas gastos innecesarios»</blockquote></figure>
+      <figure class="tarjeta llana op"><figcaption class="t-eti"><span class="estrellas" aria-label="5 estrellas">★★★★★</span>Felipe S.</figcaption><blockquote>«Si buscas una revisión pre-compra de un vehículo, son un valor seguro a un precio ajustado»</blockquote></figure>
+      <figure class="tarjeta llana op"><figcaption class="t-eti"><span class="estrellas" aria-label="5 estrellas">★★★★★</span>Oscar C.</figcaption><blockquote>«Comunicación constante por WhatsApp con fotos de los avances en mi coche»</blockquote></figure>
+      <figure class="tarjeta llana op"><figcaption class="t-eti"><span class="estrellas" aria-label="5 estrellas">★★★★★</span>Samuel G.</figcaption><blockquote>«Me han solucionado los problemas que tenía en mi coche y me han aconsejado otras muchas cosas»</blockquote></figure>
+    </div>
+  </div>
+  <div class="mandos">
+    <button class="ant" type="button" aria-label="Opinión anterior"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-fl"/></svg></button>
+    <button class="pausa" type="button" aria-label="Pausar las opiniones">❙❙</button>
+    <button class="sig" type="button" aria-label="Opinión siguiente"><svg aria-hidden="true"><use href="#i-fl"/></svg></button>
+  </div>
+</section>
+
+<section class="llegar" id="llegar" aria-labelledby="t-lle">
+  <div class="cabeza">
+    <p class="s-eti">Cómo llegar</p>
+    <h2 class="frase" id="t-lle">Fácil de llegar desde la M-30 y la A-42</h2>
+  </div>
+  <div class="anch">
+    <div class="mapa rev">
+      <div class="m-vista">
+        <img src="assets/img/mapa.webp" alt="" width="1400" height="900" loading="lazy">
+        <span class="pin casa" data-x="49.98" data-y="49.95" style="left:50%;top:50%"><i></i><span>Hermanos Contreras</span></span>
+        <span class="pin est" data-x="66.68" data-y="41.52" style="left:66.7%;top:41.5%"><i>M</i><span>Almendrales · L3</span></span>
+        <span class="pin est" data-x="38.2" data-y="20.54" style="left:38.2%;top:20.5%"><i>M</i><span>Usera · L6</span></span>
+        <span class="pin est" data-x="64.54" data-y="75.82" style="left:64.5%;top:75.8%"><i>C</i><span>Doce de Octubre · C-5</span></span>
+        <a class="redondo" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.3827167%2C-3.7030628" target="_blank" rel="noopener">Cómo<br>llegar ↗</a>
+        <span class="osm">© OpenStreetMap</span>
+      </div>
+      <div class="m-txt">
+        <span class="t-eti">Calle de la Pilarica, 76</span>
+        <p class="t-tit">Usera, 28026 Madrid</p>
+        <p class="t-txt">Metro Almendrales (L3), metro Usera (L6) y Cercanías Doce de Octubre, a menos de 10 minutos andando. Autobuses 6 y 78 en la parada Dolores Barranco.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda" aria-labelledby="t-banda">
+  <h2 id="t-banda">Pide cita</h2>
+  <p>Llámanos y te damos cita, muchas veces para el día siguiente.</p>
+  <a class="b-rojo tel" href="tel:+34914751088" data-num="91 475 10 88">Llamar al 91 475 10 88</a>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="p-grid">
+    <div class="p-marca">
+      <svg class="lg-p" viewBox="0 0 256 39" role="img" aria-label="H. Contreras"><use href="#lg"/></svg>
+      <p class="p-nom">Talleres Hermanos Contreras</p>
+      <p class="p-dir">Calle de la Pilarica, 76<br>28026 Madrid · Usera</p>
+      <p class="p-dir">Taller de la red Bosch Car Service</p>
+      <a class="p-con tel" href="tel:+34914751088" data-num="91 475 10 88">Llámanos</a>
+    </div>
+    <div class="p-col">
+      <h3>Servicios</h3>
+      <ul>
+        <li><button type="button" data-ir="servicios">Mantenimiento</button></li>
+        <li><button type="button" data-ir="servicios">Motor</button></li>
+        <li><button type="button" data-ir="servicios">Electricidad y encendido</button></li>
+        <li><button type="button" data-ir="servicios">Amortiguadores y frenos</button></li>
+        <li><button type="button" data-ir="mas">Pre-ITV y pre-compra</button></li>
+        <li><button type="button" data-ir="mas">Flotas de empresa</button></li>
+      </ul>
+    </div>
+    <div class="p-col">
+      <h3>Horario</h3>
+      <ul>
+        <li><b>Lunes a jueves</b></li>
+        <li>9:00–14:00 y 16:00–20:00</li>
+        <li><b>Viernes</b></li>
+        <li>8:00–12:00</li>
+        <li><b>Sábado y domingo</b></li>
+        <li>Cerrado</li>
+      </ul>
+    </div>
+    <div class="p-col">
+      <h3>Cómo llegar</h3>
+      <ul>
+        <li>Metro Almendrales · L3</li>
+        <li>Metro Usera · L6</li>
+        <li>Cercanías Doce de Octubre · C-5</li>
+        <li>Bus 6 y 78 · Dolores Barranco</li>
+        <li><button type="button" data-ir="llegar">Ver el mapa</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="p-baja"><span>© Talleres Hermanos Contreras · Usera, Madrid</span><span>Mapa © OpenStreetMap</span></div>
+</footer>
+
+<a class="cita tel" href="tel:+34914751088" data-num="91 475 10 88" aria-label="Pide cita: 91 475 10 88">
+  <span><b>Pide cita</b><small>91 475 10 88</small></span>
+  <span class="cuad" aria-hidden="true"><svg><use href="#i-tel"/></svg></span>
+  <span class="anillo" aria-hidden="true"><i class="luz"></i></span>
+</a>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="m-cab">
+    <svg class="lg" viewBox="0 0 256 39" role="img" aria-label="H. Contreras"><use href="#lg"/></svg>
+    <button class="cerrar" type="button">Cerrar</button>
+  </div>
+  <nav class="m-lista" aria-label="Secciones">
+    <button class="mi ancha" type="button" data-ir="inicio" style="--i:0">Inicio</button>
+    <button class="mi ancha" type="button" data-ir="servicios" style="--i:1">Servicios<svg aria-hidden="true"><use href="#i-fl"/></svg></button>
+    <button class="mi ancha" type="button" data-ir="historia" style="--i:2">Historia<svg aria-hidden="true"><use href="#i-fl"/></svg></button>
+    <button class="mi ancha" type="button" data-ir="opiniones" style="--i:3">Opiniones<svg aria-hidden="true"><use href="#i-fl"/></svg></button>
+    <button class="mi ancha" type="button" data-ir="llegar" style="--i:4">Cómo llegar<svg aria-hidden="true"><use href="#i-fl"/></svg></button>
+  </nav>
+  <div class="m-pie">
+    <a class="tel" href="tel:+34914751088" data-num="91 475 10 88">91 475 10 88</a>
+    <span>Calle de la Pilarica, 76 · Usera<br>Lunes a jueves 9:00–14:00 y 16:00–20:00 · Viernes 8:00–12:00</span>
+  </div>
+</div>
+
+<div class="ficha" role="dialog" aria-modal="true" aria-label="Teléfono">
+  <div class="caja-f">
+    <button class="cerrar-f" type="button">Cerrar</button>
+    <p>Llámanos al</p>
+    <p class="num-f">91 475 10 88</p>
+    <p>Lunes a jueves, 9:00–14:00 y 16:00–20:00<br>Viernes, 8:00–12:00</p>
+    <button class="copiar" type="button">Copiar el número</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document,h=d.documentElement,w=window;
+  var reducido=w.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var movil=/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+  var fino=w.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var secciones=[].slice.call(d.querySelectorAll('main > section[id]'));
+  var mis=[].slice.call(d.querySelectorAll('.mi'));
+  function cl(v,a,b){return v<a?a:v>b?b:v;}
+
+  /* ---- titulares: letra a letra ---- */
+  [].forEach.call(d.querySelectorAll('.frase'),function(f){
+    var txt=f.textContent.replace(/\s+/g,' ').trim(),i=0,sr=d.createElement('span');
+    f.textContent='';sr.className='sr';sr.textContent=txt;f.appendChild(sr);
+    txt.split(' ').forEach(function(p,k){
+      if(k)f.appendChild(d.createTextNode(' '));
+      var s=d.createElement('span');s.className='pal';s.setAttribute('aria-hidden','true');
+      for(var c=0;c<p.length;c++){var l=d.createElement('span');l.className='le';l.style.setProperty('--i',i++);l.textContent=p.charAt(c);s.appendChild(l);}
+      f.appendChild(s);
+    });
+    f.classList.add('partida');
+  });
+
+  /* ---- desplazamiento propio (sin enlaces #) ---- */
+  var anim=null;
+  function para(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+  ['wheel','touchstart','keydown'].forEach(function(e){w.addEventListener(e,para,{passive:true});});
+  function irA(id){
+    var el=d.getElementById(id);if(!el)return;
+    var y0=w.scrollY,y1=el.getBoundingClientRect().top+y0,dist=y1-y0;
+    if(reducido||Math.abs(dist)<2){w.scrollTo(0,y1);return;}
+    var dur=Math.min(1500,Math.max(800,Math.abs(dist)*.45)),t0=null;para();
+    function paso(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;w.scrollTo(0,y0+dist*e);if(p<1)anim=requestAnimationFrame(paso);else anim=null;}
+    anim=requestAnimationFrame(paso);
+  }
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ir]');if(!b)return;
+    e.preventDefault();cierraMenu();irA(b.getAttribute('data-ir'));
+  });
+
+  /* ---- menú: la hoja blanca ---- */
+  var bMenu=d.querySelector('.b-menu'),menu=d.getElementById('menu');
+  function abreMenu(){h.classList.add('abierto');bMenu.setAttribute('aria-expanded','true');marchaTodo();setTimeout(function(){var f=menu.querySelector('.mi');if(f)f.focus({preventScroll:true});},380);}
+  function cierraMenu(){if(!h.classList.contains('abierto'))return;h.classList.remove('abierto');bMenu.setAttribute('aria-expanded','false');marchaTodo();}
+  bMenu.addEventListener('click',function(){h.classList.contains('abierto')?cierraMenu():abreMenu();});
+  menu.querySelector('.cerrar').addEventListener('click',function(){cierraMenu();bMenu.focus();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){cierraMenu();cierraFicha();}});
+
+  /* ---- teléfonos: en el ordenador, ficha con el número ---- */
+  var ficha=d.querySelector('.ficha'),numF=ficha.querySelector('.num-f');
+  function cierraFicha(){ficha.classList.remove('ver');}
+  if(!movil){
+    [].forEach.call(d.querySelectorAll('a.tel'),function(a){
+      a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('tabindex','0');
+      function abre(e){if(e)e.preventDefault();numF.textContent=a.getAttribute('data-num');cierraMenu();ficha.classList.add('ver');ficha.querySelector('.copiar').focus();}
+      a.addEventListener('click',abre);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')abre(e);});
+    });
+  }
+  ficha.querySelector('.cerrar-f').addEventListener('click',cierraFicha);
+  ficha.addEventListener('click',function(e){if(e.target===ficha)cierraFicha();});
+  ficha.querySelector('.copiar').addEventListener('click',function(){
+    var b=this,n=numF.textContent.replace(/\s/g,'');
+    function hecho(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el número';},1600);}
+    if(navigator.clipboard&&w.isSecureContext){navigator.clipboard.writeText(n).then(hecho,hecho);}
+    else{var t=d.createElement('textarea');t.value=n;d.body.appendChild(t);t.select();try{d.execCommand('copy');}catch(_){}d.body.removeChild(t);hecho();}
+  });
+
+  /* ---- carruseles que pasan solos ---- */
+  var carruseles=[];
+  function marchaTodo(){carruseles.forEach(function(c){c.marcha();});}
+  d.addEventListener('visibilitychange',marchaTodo);
+  function vigila(el,c){
+    if(fino){el.addEventListener('mouseenter',function(){c.encima=true;c.marcha();});el.addEventListener('mouseleave',function(){c.encima=false;c.marcha();});}
+    if('IntersectionObserver' in w){new IntersectionObserver(function(es){c.visible=es[0].isIntersecting;c.marcha();},{threshold:.3}).observe(el);}else{c.visible=true;}
+  }
+
+  /* opiniones: fila de tarjetas */
+  (function(){
+    var fila=d.querySelector('.fila-o'),pista=fila.querySelector('.pista-c'),its=[].slice.call(pista.children),n=its.length,k=0,timer=null;
+    its.forEach(function(it){var c=it.cloneNode(true);c.setAttribute('aria-hidden','true');pista.appendChild(c);});
+    function paso(){return pista.children[1].offsetLeft-pista.children[0].offsetLeft;}
+    function pon(j,an){pista.style.transition=an?'transform .85s cubic-bezier(.6,.05,.2,1)':'none';pista.style.transform='translate3d('+(-paso()*j).toFixed(1)+'px,0,0)';}
+    pista.addEventListener('transitionend',function(e){if(e.target!==pista||e.propertyName!=='transform')return;if(k>=n){k-=n;pon(k,false);}});
+    function sig(){if(k>=n){k-=n;pon(k,false);pista.offsetWidth;}k++;pon(k,true);}
+    function ant(){if(k<=0){k+=n;pon(k,false);pista.offsetWidth;}k--;pon(k,true);}
+    var c={parado:reducido,visible:false,encima:false,
+      marcha:function(){clearInterval(timer);timer=null;if(!c.parado&&c.visible&&!c.encima&&!h.classList.contains('abierto')&&!d.hidden)timer=setInterval(sig,2700);},
+      recoloca:function(){pon(k,false);}};
+    vigila(fila,c);carruseles.push(c);
+    var bP=d.querySelector('.mandos .pausa');
+    d.querySelector('.mandos .sig').addEventListener('click',function(){sig();c.marcha();});
+    d.querySelector('.mandos .ant').addEventListener('click',function(){ant();c.marcha();});
+    function rotula(){bP.textContent=c.parado?'▶':'❙❙';bP.setAttribute('aria-label',c.parado?'Seguir con las opiniones':'Pausar las opiniones');}
+    bP.addEventListener('click',function(){c.parado=!c.parado;rotula();c.marcha();});rotula();
+  })();
+
+  /* historia: carrusel partido (texto e imagen) */
+  (function(){
+    var caja=d.querySelector('.notas'),notas=[].slice.call(caja.querySelectorAll('.nota')),puntos=[].slice.call(caja.querySelectorAll('.puntos button')),a=0,timer=null;
+    function ver(i){
+      a=(i+notas.length)%notas.length;
+      notas.forEach(function(n,k){n.classList.toggle('activa',k===a);n.setAttribute('aria-hidden',k===a?'false':'true');if(k===a){var im=n.querySelector('img');if(im)im.loading='eager';}});
+      puntos.forEach(function(p,k){p.setAttribute('aria-current',k===a?'true':'false');});
+      var sgt=notas[(a+1)%notas.length].querySelector('img');if(sgt)sgt.loading='eager';
+    }
+    var c={parado:reducido,visible:false,encima:false,
+      marcha:function(){clearInterval(timer);timer=null;if(!c.parado&&c.visible&&!c.encima&&!h.classList.contains('abierto')&&!d.hidden)timer=setInterval(function(){ver(a+1);},2700);},
+      recoloca:function(){}};
+    vigila(caja,c);carruseles.push(c);
+    caja.querySelector('.flecha.sig').addEventListener('click',function(){ver(a+1);c.marcha();});
+    caja.querySelector('.flecha.ant').addEventListener('click',function(){ver(a-1);c.marcha();});
+    puntos.forEach(function(p,k){p.addEventListener('click',function(){ver(k);c.marcha();});});
+    ver(0);
+  })();
+
+  /* ---- apariciones: solo se esconde lo que está por debajo de la pantalla ---- */
+  var alto=w.innerHeight;
+  var revs=[].slice.call(d.querySelectorAll('.rev,.baldosa'));
+  var frases=[].slice.call(d.querySelectorAll('main section:not(.portada) .frase'));
+  [].forEach.call(d.querySelectorAll('.baldosa'),function(b,k){b.classList.add('rev');b.style.setProperty('--d',(k%2)*.12+'s');});
+  if(!reducido&&'IntersectionObserver' in w){
+    revs.concat(frases).forEach(function(el){if(el.getBoundingClientRect().top>alto*.92)el.classList.add('pre');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;io.unobserve(en.target);en.target.classList.remove('pre');
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    revs.concat(frases).forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
+  }
+
+  var pend=false;
+
+  /* ---- sección activa en el menú ---- */
+  var act=-1;
+  function marco(){
+    var vh=w.innerHeight,i=0;
+    secciones.forEach(function(s,k){if(s.getBoundingClientRect().top<=vh*.45)i=k;});
+    if(i===act)return;act=i;
+    var id=secciones[i].id;if(id==='mas')id='servicios';
+    mis.forEach(function(m){if(m.getAttribute('data-ir')===id)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current');});
+  }
+  function pide(){if(!pend){pend=true;requestAnimationFrame(function(){pend=false;h.classList.toggle('bajado',w.scrollY>30);marco();});}}
+  w.addEventListener('scroll',pide,{passive:true});
+  h.classList.toggle('bajado',w.scrollY>30);marco();
+
+  /* ---- mapa: recorte propio y chinchetas ---- */
+  var vista=d.querySelector('.m-vista'),mImg=vista.querySelector('img');
+  function pins(){
+    var W=vista.clientWidth,H=vista.clientHeight;if(!W||!H)return;
+    var iw=1400,ih=900,s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s;
+    var ox=cl(W*.5-.4998*dw,W-dw,0),oy=cl(H*.5-.4995*dh,H-dh,0);
+    mImg.style.width=dw.toFixed(1)+'px';mImg.style.height=dh.toFixed(1)+'px';mImg.style.left=ox.toFixed(1)+'px';mImg.style.top=oy.toFixed(1)+'px';mImg.style.objectFit='fill';
+    [].forEach.call(vista.querySelectorAll('.pin'),function(p){
+      var x=ox+parseFloat(p.getAttribute('data-x'))/100*dw,y=oy+parseFloat(p.getAttribute('data-y'))/100*dh;
+      x=cl(x,14,W-14);y=cl(y,26,H-26);
+      p.classList.toggle('izq',x>W-(W>760?200:150));
+      p.style.left=x.toFixed(1)+'px';p.style.top=y.toFixed(1)+'px';
+    });
+  }
+  pins();
+  var tRes=null;
+  w.addEventListener('resize',function(){clearTimeout(tRes);tRes=setTimeout(function(){alto=w.innerHeight;pins();carruseles.forEach(function(c){c.recoloca();});},120);});
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){carruseles.forEach(function(c){c.recoloca();});});
+
+  /* ---- entrada: la foto sale de una tarjeta y crece hasta la pantalla entera; el titular sube por renglones ---- */
+  if(h.classList.contains('entra')){
+    var hero=d.querySelector('.portada img'),cita=d.querySelector('.cita'),ya=false,hecho=false,listo=0;
+    function arranca(){if(ya)return;ya=true;h.classList.add('arranca');}
+    function uno(){if(++listo>=2)arranca();}
+    if(hero.complete)uno();else{hero.addEventListener('load',uno,{once:true});hero.addEventListener('error',uno,{once:true});}
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(uno);else uno();
+    setTimeout(arranca,700);
+    var recoge=function(){if(hecho)return;hecho=true;arranca();h.classList.remove('entra','arranca');};
+    cita.addEventListener('animationend',function(e){if(e.target===cita)recoge();});
+    setTimeout(recoge,5200);
+    w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();w.removeEventListener('scroll',q);}},{passive:true});
+  }
+  w.__animOk=true;
+})();
+</script>
+</body>
+</html>
