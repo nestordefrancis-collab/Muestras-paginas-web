@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madehome Arquitectura · Casas modernas en Madrid</title>
+<meta name="description" content="Estudio de arquitectura en Carabanchel: casas modernas modulares o de obra tradicional, llave en mano y con presupuesto cerrado. Infografías 3D y mobiliario. Teléfono 637 22 67 33.">
+<meta name="theme-color" content="#1D1F2A">
+<script>
+(function(d){var h=d.documentElement;h.classList.add('js');
+var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
+d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classList.remove('js','entra','arranca');}});})(document);
+</script>
+<!--s--><link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/urbanist.woff2" crossorigin><!--/s-->
+<style>
+@font-face{font-family:"Urbanist";src:url(assets/fonts/urbanist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --tinta:#1D1F2A;--texto:#262626;--titulo:#333;--gris:#757575;--gris2:#949494;
+  --piedra:#9A8C76;--piedra-o:#76694F;--hueso:#F4F3F1;--linea:rgba(0,0,0,.15);
+  --f:"Urbanist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.75,.25,1);--pad:40px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#fff;color:var(--texto);-webkit-text-size-adjust:100%}
+body{font-family:var(--f);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;background:#fff}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--piedra);outline-offset:3px}
+svg.i{width:1em;height:1em;flex:none}
+
+/* ---- botones (Huf Haus: macizo en mayúsculas pequeñas; de línea fino) ---- */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--piedra-o);color:#fff;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:16px 26px;border-radius:3px;text-decoration:none;transition:background .3s}
+.boton:hover{background:#5F5440}
+.boton .i{font-size:16px;transition:transform .35s var(--ease)}
+.boton:hover .i{transform:translateX(4px)}
+.b-linea{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #CFCFCF;background:#fff;color:var(--texto);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;padding:13px 24px;border-radius:2px;text-decoration:none;transition:border-color .3s,background .3s}
+.b-linea:hover{border-color:var(--titulo)}
+
+/* ---- cabecera (Huf Haus): transparente sobre la portada, blanca al bajar ---- */
+.cab{position:fixed;top:0;left:0;right:0;z-index:40;height:92px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 32px;color:#fff;transition:background .4s,color .4s,height .4s,box-shadow .4s}
+.cab::before{content:"";position:absolute;left:0;right:0;top:0;height:150%;background:linear-gradient(rgba(16,17,26,.5),rgba(16,17,26,0));pointer-events:none;transition:opacity .4s}
+html.bajado .cab{background:#fff;color:var(--titulo);height:72px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+html.bajado .cab::before{opacity:0}
+.marca{position:relative;z-index:1;display:block;width:196px;color:inherit}
+html.bajado .marca{color:var(--tinta)}
+.marca svg{display:block;width:100%;height:auto}
+.nav{position:relative;z-index:1;display:flex;align-items:center;gap:30px}
+.nv{font-size:17px;font-weight:400;padding:6px 0;position:relative}
+.nv::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nv:hover::after,.nv[aria-current]::after{transform:scaleX(1)}
+.tel-c{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;text-decoration:none;padding-left:28px;border-left:1px solid rgba(255,255,255,.35);cursor:pointer}
+html.bajado .tel-c{border-left-color:rgba(0,0,0,.15)}
+.b-menu{display:none;position:relative;z-index:1;align-items:center;gap:10px;border:1px solid currentColor;border-radius:3px;padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.b-menu i{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+
+/* ---- menú (Snøhetta): hoja blanca con enlaces grandes y finos ---- */
+.menu{position:fixed;inset:0;z-index:60;background:#fff;color:#000;padding:96px 24px 28px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .35s,transform .45s var(--ease),visibility 0s .45s;overflow-y:auto}
+html.abierto .menu{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .45s var(--ease)}
+.menu .m-marca{position:absolute;top:24px;left:24px;width:150px;color:var(--tinta)}
+.menu .cerrar{position:absolute;top:18px;right:20px;border:1px solid #000;border-radius:3px;padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.menu .m-et{font-size:15px;color:var(--gris2);font-weight:300;margin-bottom:6px}
+.mi{display:block;width:100%;font-size:34px;line-height:1.25;font-weight:300;padding:10px 0;border-bottom:1px solid var(--linea);text-align:left}
+.mi[aria-current]{color:var(--piedra-o)}
+.m-pie{margin-top:auto;padding-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---- 1 · portada (Huf Haus): foto a sangre, titular en dos pesos y botón macizo ---- */
+.portada{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--tinta);color:#fff}
+.fp{position:absolute;inset:0;background-size:cover;background-position:50% 50%;background-repeat:no-repeat;background-image:url(assets/img/portada.webp),url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBQCdASocABEAPslSn0unpKKhsAwA8BkJYgC26TYC4/youX5b+zI2KC/msLpXOaEaZxbwAOHCQ405fodub8U3zJcXs4R3dXJMHtBNOet0PN8FeU468J3H8Zb1xBMbsJtTNnlX9Y6K3lky+4fXaHFaTe2SAEICgyr4oAAA)}
+.p-velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,17,26,.76) 0%,rgba(16,17,26,.52) 36%,rgba(16,17,26,.14) 68%,rgba(16,17,26,0) 100%),linear-gradient(0deg,rgba(16,17,26,.55) 0%,rgba(16,17,26,0) 46%)}
+.p-txt{position:absolute;z-index:2;left:32px;bottom:clamp(44px,10vh,104px);width:min(640px,calc(100% - 64px))}
+.p-ante{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#DDD3C2;margin-bottom:16px}
+.p-tit{font-size:clamp(44px,4.45vw,66px);line-height:1.06;letter-spacing:-.015em;font-weight:700;text-transform:uppercase;margin-bottom:26px}
+.p-tit span{display:block}
+.p-tit .ligera{font-weight:300;color:rgba(255,255,255,.76)}
+.p-lema{font-size:16px;font-weight:600;margin-bottom:2px}
+.p-desc{font-size:16px;font-weight:300;line-height:1.55;max-width:560px;margin-bottom:30px}
+
+/* ---- 2 · estudio (Snøhetta): frase grande y tira de fotos escalonada ---- */
+.estudio{position:relative;min-height:100vh;min-height:100svh;padding:140px 0 64px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:#fff}
+.frase{font-size:clamp(28px,3.9vw,58px);line-height:1.06;font-weight:300;letter-spacing:-.014em;color:#000;padding:0 var(--pad)}
+.ord{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:inherit}
+.tira{--a:min(36vw,56vh);display:flex;justify-content:center;align-items:flex-start;margin-top:clamp(26px,4.4vh,40px)}
+.ti{flex:none;position:relative;aspect-ratio:3/2;background:var(--hueso) var(--ph) center/cover no-repeat}
+.ti img{width:100%;height:100%;object-fit:cover}
+.ti.g{width:var(--a)}
+.ti.m{width:calc(var(--a)*.6667)}
+.ti.p{width:calc(var(--a)*.444)}
+.hechos{display:flex;flex-wrap:wrap;gap:12px 38px;padding:0 var(--pad);margin-top:clamp(26px,4.6vh,48px);font-size:17px;color:var(--titulo)}
+.hechos li{display:flex;align-items:center;gap:10px}
+.hechos .i{color:var(--piedra-o);font-size:18px}
+
+/* ---- 3 · servicios (Huf Haus): titular centrado y cuatro columnas con foto ---- */
+.servicios{min-height:100vh;min-height:100svh;padding:124px var(--pad) 72px;display:flex;flex-direction:column;justify-content:center;background:var(--hueso)}
+.s-tit{text-align:center;font-size:clamp(26px,2.7vw,39px);font-weight:400;color:var(--titulo);line-height:1.2}
+.s-int{text-align:center;max-width:800px;margin:16px auto 0;font-size:15px;line-height:1.7}
+.tarjetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:1180px;width:100%;margin:clamp(28px,5vh,52px) auto 0}
+.tarjeta{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 14px 34px -22px rgba(0,0,0,.3);transition:box-shadow .5s var(--ease)}
+.tarjeta:hover{box-shadow:0 22px 44px -22px rgba(0,0,0,.38)}
+.tarjeta .ft{aspect-ratio:16/10;border-radius:8px 8px 0 0;overflow:hidden;background:var(--hueso) var(--ph) center/cover no-repeat}
+.tarjeta .ft img{width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:transform 1.2s var(--ease)}
+.tarjeta:hover .ft img{transform:scale(1.05)}
+.tarjeta h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--piedra-o);margin:22px 22px 8px}
+.tarjeta p{font-size:15px;line-height:1.65;margin:0 22px 26px}
+
+/* ---- 4 · proyectos (Huf Haus): texto a la izquierda y carrusel de obras ---- */
+.proyectos{min-height:100vh;min-height:100svh;padding:120px 0 64px;display:flex;align-items:center;overflow:hidden;background:#fff}
+.pr-in{width:100%;display:grid;grid-template-columns:minmax(0,336px) minmax(0,1fr);gap:48px;padding-left:32px;align-items:start}
+.pr-txt h2{font-size:27px;font-weight:700;line-height:1.1;color:var(--titulo);margin-bottom:14px}
+.pr-txt p{font-size:18px;line-height:1.6;margin-bottom:26px}
+.carril{min-width:0;overflow:hidden}
+.pista{display:flex;gap:20px;will-change:transform}
+.obra{--ow:clamp(280px,37vw,580px);flex:0 0 var(--ow);position:relative;aspect-ratio:3/2;border-radius:4px;overflow:hidden;color:#fff;background:var(--hueso) var(--ph) center/cover no-repeat}
+.obra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;transition:transform 1.1s var(--ease)}
+.obra::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(10,10,16,.48),rgba(10,10,16,0) 42%)}
+.obra:hover img{transform:scale(1.04)}
+.obra .on{position:absolute;z-index:1;left:18px;top:15px;right:18px;font-size:21px;line-height:1.2;text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.obra .on small{display:block;font-size:13px;margin-top:3px;opacity:.92}
+.obra .ver{position:absolute;z-index:1;right:14px;bottom:14px;background:#FCFCFC;color:var(--texto);font-size:11px;letter-spacing:.11em;text-transform:uppercase;padding:9px 22px;border-radius:3px;transition:background .3s}
+.obra:hover .ver{background:#fff}
+.pr-mandos{display:flex;align-items:center;gap:18px;margin-top:24px;padding-right:32px}
+.barra{flex:0 0 240px;height:2px;background:#E4E4E4;position:relative;overflow:hidden}
+.barra i{position:absolute;left:0;top:0;height:100%;width:10%;background:var(--piedra-o);transition:transform .85s cubic-bezier(.6,.05,.2,1)}
+.flechas{margin-left:auto;display:flex;gap:10px}
+.flecha{width:42px;height:42px;border-radius:50%;border:1px solid #CFCFCF;display:grid;place-items:center;font-size:18px;color:var(--titulo);background:#fff;transition:border-color .3s,background .3s}
+.flecha:hover{border-color:var(--titulo)}
+.flecha.ant .i{transform:scaleX(-1)}
+.flecha.pausa{font-size:12px;letter-spacing:-.1em}
+
+/* ---- 5 · presupuesto express (Snøhetta): etiqueta a la izquierda y lista en letra grande ---- */
+.presupuesto{min-height:100vh;min-height:100svh;padding:120px var(--pad) 70px;display:grid;grid-template-columns:minmax(0,calc(35.2% - 40px)) minmax(0,1fr);gap:0 40px;align-content:center;background:#fff;border-top:1px solid var(--linea)}
+.pz-izq h2{font-size:22px;font-weight:300;line-height:1.45;color:#000}
+.pz-izq p{font-size:18px;font-weight:300;line-height:1.45;color:var(--gris);max-width:330px;margin-top:8px}
+.pz-izq .nota{font-size:14px;margin-top:22px}
+.lineas{min-width:0}
+.ln{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:4px .42em;font-size:clamp(25px,3.33vw,48px);line-height:1.3;font-weight:300;color:#000;padding:8px 0}
+.ln::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--linea);transform-origin:left;transition:transform 1.1s var(--ease) var(--d,0s)}
+.ln .g{color:var(--gris2)}
+.ln output{font-variant-numeric:tabular-nums}
+.ln.total output{font-weight:400}
+.ctl{display:inline-flex;align-items:center;gap:.3em}
+.mm{width:.9em;height:.9em;border-radius:50%;border:1px solid #BDBDBD;display:grid;place-items:center;font-size:inherit;line-height:1;color:var(--titulo);transition:border-color .3s}
+.mm:hover{border-color:#000}
+.mm span{font-size:.6em;line-height:1;margin-top:-.06em}
+.rango{flex:1 0 100%;-webkit-appearance:none;appearance:none;height:22px;background:transparent;margin:2px 0 -2px;cursor:pointer}
+.rango::-webkit-slider-runnable-track{height:1px;background:#C8C8C8}
+.rango::-moz-range-track{height:1px;background:#C8C8C8}
+.rango::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#000;margin-top:-7.5px;border:3px solid #fff;box-shadow:0 0 0 1px #000}
+.rango::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#000;border:3px solid #fff;box-shadow:0 0 0 1px #000}
+.op{color:var(--gris2);transition:color .3s}
+.op:hover{color:#555}
+.op[aria-pressed="true"]{color:#000;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.pz-pie{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* ---- 6 · contacto (Huf Haus «Feel at Home»): mapa, texto, ficha de contacto y botones de línea ---- */
+.contacto{background:var(--hueso)}
+.c-in{min-height:100vh;min-height:100svh;max-width:1320px;margin:0 auto;padding:120px var(--pad) 70px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:56px;align-items:center}
+.m-vista{position:relative;height:min(64vh,620px);overflow:hidden;background:#ECEBE8;display:block}
+.m-vista img{position:absolute;max-width:none;transition:opacity 1s var(--ease),scale 1.6s var(--ease)}
+.m-cred{position:absolute;right:8px;bottom:6px;font-size:11px;color:#555;background:rgba(255,255,255,.8);padding:1px 6px}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:opacity .6s var(--ease) .5s,translate .8s cubic-bezier(.3,1.5,.5,1) .5s}
+.pin .et{background:var(--tinta);color:#fff;font-size:13px;font-weight:600;line-height:1.25;padding:7px 11px;border-radius:3px;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.pin .et small{display:block;font-weight:400;opacity:.8;font-size:12px}
+.pin::after{content:"";width:2px;height:16px;background:var(--tinta)}
+.pin.metro .et{background:#fff;color:var(--titulo);border:1px solid #BDBDBD}
+.pin.metro::after{background:#9E9E9E;height:10px}
+.c-txt h2{font-size:27px;font-weight:700;line-height:1.15;color:var(--titulo);margin-bottom:14px}
+.c-txt p{font-size:16px;line-height:1.65;margin-bottom:12px;max-width:520px}
+.c-txt b{font-weight:700}
+.c-txt .ruta{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.c-ficha{background:#fff;border-radius:6px;box-shadow:0 16px 40px -26px rgba(0,0,0,.4);padding:22px 26px;margin:22px 0;max-width:460px;font-size:15px;line-height:1.55}
+.c-ficha .c-et{font-size:12px;color:var(--gris);margin-bottom:6px}
+.c-ficha .c-nom{font-weight:700;font-size:17px;color:var(--titulo);display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.c-ficha a{text-decoration:none;font-weight:600}
+.c-ficha a:hover{text-decoration:underline}
+.c-ficha .c-hor{margin-top:10px;color:var(--gris)}
+.c-bots{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---- pie (Snøhetta): logo a la izquierda y columnas de enlaces pequeños ---- */
+.pie{padding:64px var(--pad) 34px;display:grid;grid-template-columns:minmax(0,calc(35.2% - 40px)) minmax(0,1fr);gap:40px;background:#fff;border-top:1px solid var(--linea);font-size:15px}
+.pie .pm{width:160px;color:var(--tinta)}
+.pie-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pie h3{font-size:13px;font-weight:400;color:var(--gris2);margin-bottom:10px}
+.pie li{line-height:1.85}
+.pie a,.pie button{text-decoration:none;color:#000}
+.pie a:hover,.pie button:hover{text-decoration:underline}
+.pie-baja{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--gris);font-size:13px;padding-top:26px;margin-top:10px;border-top:1px solid #EEE}
+
+/* ---- ficha de contacto y visor de obras ---- */
+.ficha,.visor{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(18,19,28,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.ficha.ver,.visor.ver{opacity:1;visibility:visible;transition:opacity .3s}
+.caja-f{position:relative;background:#fff;border-radius:6px;width:min(480px,100%);padding:34px 32px 28px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5);transform:translateY(14px);transition:transform .45s var(--ease)}
+.ficha.ver .caja-f,.visor.ver .caja-v{transform:none}
+.caja-f .f-ante{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--piedra-o);margin-bottom:8px}
+.caja-f h2{font-size:26px;font-weight:700;line-height:1.15;color:var(--titulo);margin-bottom:10px;padding-right:60px}
+.caja-f .f-txt{font-size:15px;line-height:1.6;margin-bottom:16px}
+.num-f{font-size:36px;font-weight:300;letter-spacing:.01em;color:#000;margin-bottom:16px}
+.f-bots{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.f-dat{font-size:14px;line-height:1.6;color:var(--gris);border-top:1px solid #EEE;padding-top:14px}
+.f-dat b{color:var(--texto);font-weight:600}
+.cerrar-f,.cerrar-v{position:absolute;top:16px;right:16px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid #CFCFCF;border-radius:2px;padding:7px 12px;background:#fff}
+.caja-v{position:relative;background:#fff;border-radius:6px;width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden;transform:translateY(14px);transition:transform .45s var(--ease);box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.v-foto{aspect-ratio:3/2;background:var(--hueso);border-radius:6px 0 0 6px;overflow:hidden}
+.v-foto img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.v-txt{padding:30px 28px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.v-lugar{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--piedra-o);margin-top:24px}
+.v-txt h2{font-size:30px;font-weight:300;line-height:1.1;color:#000}
+.v-tipo{font-size:15px;color:var(--gris);margin-bottom:auto}
+.v-nav{display:flex;gap:10px;margin-top:18px}
+
+/* ---- movimiento: aparece lo que estaba por debajo de la pantalla ---- */
+.rev{transition:opacity .9s var(--ease) var(--d,0s),translate .9s var(--ease) var(--d,0s)}
+.js .rev.pre{opacity:0;translate:0 18px}
+.abre{transition:opacity 1s var(--ease) var(--d,0s),scale 1.3s var(--ease) var(--d,0s)}
+.js .abre.pre{opacity:0;scale:.9}
+.js .ln.pre::after{transform:scaleX(0)}
+.ln > *{transition:opacity .8s var(--ease) calc(var(--d,0s) + .15s)}
+.js .ln.pre > *{opacity:0}
+.js .m-vista.pre img{opacity:0;scale:1.06}
+.js .m-vista.pre .pin{opacity:0;translate:0 -18px}
+.desliza{transition:opacity .9s var(--ease) var(--d,0s),translate 1.1s var(--ease) var(--d,0s)}
+.js .desliza.pre{opacity:0;translate:70px 0}
+
+/* ---- entrada (como el arranque de Mojang Studios): el logo sale desordenado en bloques, cada bloque gira y se
+   desliza hasta encajar, letra a letra; al cerrar, el logo late, aparece «Arquitectura» y la pantalla se funde ---- */
+.ent{display:none}
+html.entra .ent{display:flex;position:fixed;inset:0;z-index:200;background:var(--tinta);color:#fff;--c1:#C7C7CA;--o1:1;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,30px)}
+.ent-logo{position:relative;width:min(84vw,700px);aspect-ratio:1266/127;container-type:inline-size}
+.ent-logo>svg{position:absolute;overflow:hidden}
+.pz{translate:var(--x1) var(--y1);rotate:var(--r1)}
+.ent-entero{left:0;top:0;width:100%;height:100%;opacity:0}
+.ent-sub{font-size:clamp(11px,1.1vw,14px);font-weight:600;letter-spacing:.64em;margin-right:-.64em;text-transform:uppercase;color:rgba(255,255,255,.72);opacity:0}
+@keyframes pieza{
+  0%{translate:var(--x1) var(--y1);rotate:var(--r1);animation-timing-function:cubic-bezier(.8,0,.2,1)}
+  34%,58%{translate:var(--x2) var(--y2);rotate:var(--r2);animation-timing-function:cubic-bezier(.7,0,.25,1.3)}
+  100%{translate:0 0;rotate:0deg}
+}
+@keyframes vale{to{opacity:1}}
+@keyframes nada{to{opacity:0}}
+@keyframes late{0%{scale:1}30%{scale:1.045}100%{scale:1}}
+@keyframes subt{from{opacity:0;translate:0 10px}to{opacity:1;translate:none}}
+@keyframes vete{to{opacity:0;visibility:hidden}}
+@keyframes asienta{from{scale:1.07}to{scale:1}}
+@keyframes sube{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes funde{from{opacity:0}to{opacity:1}}
+@keyframes baja{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+html.entra .p-a,html.entra .cab{opacity:0}
+html.entra.arranca .pz{animation:pieza 1.05s calc(.3s + var(--t)) both,nada .01s linear 1.9s forwards}
+html.entra.arranca .ent-entero{animation:vale .01s linear 1.9s forwards}
+html.entra.arranca .ent-logo{animation:late .5s cubic-bezier(.3,.7,.4,1) 1.9s,nada .4s ease 2.85s forwards}
+html.entra.arranca .ent-sub{animation:subt .7s var(--ease) 2.05s both,nada .4s ease 2.85s forwards}
+html.entra.arranca .ent{animation:vete .6s ease 3s forwards}
+html.entra.arranca .p-fondo{animation:asienta 1.7s var(--ease) 2.9s both}
+html.entra.arranca .p-a{animation:sube .9s var(--ease) var(--d) both}
+html.entra.arranca .cab{animation:baja .9s var(--ease) 3.6s both}
+
+/* ---- pantallas medianas ---- */
+@media (max-width:1100px){
+  .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+  .tarjeta .ft{aspect-ratio:2/1}
+  .tarjeta p{margin-bottom:20px}
+}
+@media (max-width:1020px){
+  .nav{display:none}
+  .b-menu{display:flex}
+  .pr-in{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:var(--pad)}
+  .pr-txt{padding-right:var(--pad);max-width:620px}
+  .presupuesto,.pie{grid-template-columns:minmax(0,1fr)}
+  .pz-izq{margin-bottom:22px}
+  .c-in{grid-template-columns:minmax(0,1fr);gap:30px}
+  .m-vista{height:44vh}
+}
+
+/* ---- teléfono ---- */
+@media (max-width:760px){
+  :root{--pad:20px}
+  .fp{background-image:url(assets/img/portada-m.webp),url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBACdASoQABwAPtFUpEuoJKOhsAgBABoJZAABJP+26ns3YXzdjjvB+yWQAAD++rmFT+viJtCngd4hGblk0aKM/bxxZ6ZUtUUWaELZZPgkvpH4+QsKt+jO59BvkVyxv94c9nIInWfyf3yCTbDSlRa+eOqHaAyNyoAAAA==)}
+  .cab{height:68px;padding:0 18px}
+  html.bajado .cab{height:60px}
+  .marca{width:150px}
+  .b-menu{padding:8px 13px}
+  .p-txt{left:20px;width:calc(100% - 40px);bottom:max(28px,env(safe-area-inset-bottom))}
+  .p-velo{background:linear-gradient(0deg,rgba(16,17,26,.86) 0%,rgba(16,17,26,.6) 42%,rgba(16,17,26,.08) 72%,rgba(16,17,26,.2) 100%)}
+  .p-ante{font-size:11px;margin-bottom:12px}
+  .p-tit{font-size:40px;margin-bottom:16px}
+  .p-desc{font-size:15px;margin-bottom:22px}
+  .p-txt .boton{display:flex;width:100%}
+  .estudio{padding:96px 0 40px}
+  .frase{font-size:clamp(25px,7vw,30px);line-height:1.12}
+  .tira{--a:52vw;margin-top:22px}
+  .hechos{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:14px;line-height:1.35;margin-top:24px}
+  .hechos li{align-items:flex-start}
+  .hechos .i{margin-top:1px}
+  .servicios{padding:92px 0 44px}
+  .s-tit{font-size:25px;padding:0 var(--pad)}
+  .s-int{font-size:14px;padding:0 var(--pad);margin-top:12px}
+  .tarjetas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 18px;margin-top:22px;scrollbar-width:none;max-width:none}
+  .tarjetas::-webkit-scrollbar{display:none}
+  .tarjeta{flex:0 0 80%;scroll-snap-align:center}
+  .tarjeta .ft{aspect-ratio:16/10}
+  .tarjeta h3{font-size:19px;margin:16px 18px 6px}
+  .tarjeta p{font-size:14px;margin:0 18px 18px}
+  .proyectos{padding:92px 0 44px}
+  .pr-txt h2{font-size:24px}
+  .pr-txt p{font-size:15px;margin-bottom:18px}
+  .obra{--ow:78vw}
+  .pr-mandos{padding-right:var(--pad)}
+  .barra{flex:1 1 auto}
+  .presupuesto{padding:92px var(--pad) 44px}
+  .pz-izq h2{font-size:20px}
+  .pz-izq p{font-size:15px}
+  .pz-izq .nota{margin-top:10px;font-size:13px}
+  .ln{font-size:24px;padding:7px 0}
+  .ln .g.d{flex-basis:100%;font-size:17px}
+  .mm{width:1.5em;height:1.5em}
+  .c-in{padding:88px var(--pad) 40px;gap:22px;min-height:0}
+  .m-vista{height:29vh}
+  .c-mas,.c-dir{display:none}
+  .c-bots .b-linea{padding:12px 18px}
+  .c-txt h2{font-size:24px}
+  .c-txt p{font-size:15px}
+  .c-ficha{padding:18px 20px;margin:16px 0}
+  .pie{padding:44px var(--pad) 28px}
+  .pie-cols{grid-template-columns:1fr 1fr}
+  .pie-cols > div:last-child{grid-column:1/-1}
+  .caja-v{grid-template-columns:minmax(0,1fr);max-height:calc(100vh - 40px);overflow-y:auto}
+  .v-foto{border-radius:6px 6px 0 0}
+  .v-lugar{margin-top:0}
+  .v-txt h2{font-size:26px}
+  .caja-f{padding:28px 22px 22px}
+  .num-f{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 1266 127"><path style="fill:var(--c1,currentColor);fill-opacity:var(--o1,.75)" fill-rule="evenodd" d="M885.4 0.0 900.3 0.0 901.2 0.5 909.8 2.1 915.8 4.1 920.2 6.1 925.8 9.1 931.5 13.1 937.4 18.2 941.7 23.0 945.6 28.2 948.6 33.2 951.6 39.8 953.6 45.2 954.7 49.8 955.7 55.8 955.9 62.0 955.7 69.5 954.7 76.0 953.6 80.5 951.7 86.0 949.5 90.8 945.6 97.5 942.7 101.5 937.5 107.4 934.0 110.6 930.2 113.6 924.0 117.6 918.0 120.7 913.0 122.6 905.5 124.7 899.5 125.5 886.5 125.6 880.2 124.7 876.0 123.7 870.0 121.6 865.5 119.6 860.0 116.6 854.2 112.7 848.3 107.5 844.1 102.8 840.2 97.5 837.1 92.5 834.1 86.0 832.2 80.5 831.0 75.9 830.0 69.5 830.0 56.2 831.0 49.8 832.2 45.2 834.1 39.8 836.1 35.2 840.2 28.2 843.1 24.2 847.2 19.4 850.5 16.2 855.5 12.1 861.8 8.1 867.8 5.1 872.8 3.1 880.0 1.2 884.6 0.5ZM710.3 2.0 711.2 2.0 711.6 2.8 711.5 50.0 711.7 51.2 712.2 51.8 792.0 51.8 792.8 52.2 792.9 121.8 792.5 122.5 774.2 122.5 773.3 122.0 773.3 72.8 773.0 71.9 772.0 71.6 712.0 71.8 711.5 73.0 711.5 122.1 710.8 122.5 692.8 122.6 692.0 122.2 691.9 23.5 693.2 21.5 709.3 2.8ZM326.4 2.2 376.5 2.2 385.8 3.0 391.5 4.1 400.8 7.1 408.5 11.1 415.5 16.2 422.5 23.3 425.5 27.5 428.5 32.8 430.6 37.5 432.7 43.8 433.7 48.2 434.8 55.8 434.9 63.0 434.7 70.8 433.7 77.8 432.6 82.5 430.6 88.5 428.6 93.0 425.6 98.2 422.6 102.5 418.8 106.7 414.5 110.6 408.8 114.6 401.0 118.6 395.0 120.7 385.8 122.7 376.0 123.6 327.0 123.6 326.2 123.4 326.0 122.0 326.0 3.8ZM477.3 2.2 565.0 2.2 566.2 2.8 566.4 21.8 566.2 22.4 565.8 22.7 501.0 22.8 500.2 23.0 499.9 23.8 499.9 52.0 500.2 52.9 558.0 53.0 558.6 53.2 558.9 54.2 558.9 73.0 558.2 74.0 500.2 74.3 499.9 75.8 499.9 101.0 500.2 102.5 501.0 102.8 565.8 102.9 566.4 103.8 566.4 122.0 566.0 123.3 564.8 123.6 477.8 123.6 477.0 123.2 476.7 122.0 476.7 3.8 476.9 2.8ZM1176.9 2.2 1265.8 2.2 1265.8 22.8 1200.8 22.8 1199.8 23.0 1199.4 23.8 1199.4 52.0 1200.0 52.9 1257.0 53.0 1258.1 53.5 1258.3 55.0 1258.3 73.0 1257.5 74.0 1199.9 74.2 1199.5 75.8 1199.6 102.2 1200.8 102.8 1265.8 102.8 1265.8 123.6 1178.0 123.6 1176.4 123.2 1176.1 122.0 1176.1 3.8 1176.2 2.7ZM222.4 2.5 224.2 2.6 225.6 4.5 285.7 121.5 286.2 123.0 286.0 123.4 263.0 123.6 261.5 123.3 252.6 105.8 251.8 104.7 251.0 104.4 195.2 104.5 194.0 105.2 185.7 122.5 185.0 123.3 184.0 123.6 161.0 123.6 160.3 123.2 161.1 121.0 220.2 6.0ZM1002.2 2.5 1003.5 2.8 1006.5 6.2 1062.2 71.5 1063.0 71.9 1063.8 71.5 1121.2 4.2 1123.0 2.6 1124.0 2.7 1124.3 4.0 1124.3 122.0 1124.0 123.2 1122.8 123.6 1102.2 123.6 1101.2 123.0 1101.1 64.0 1100.8 63.1 1100.0 63.3 1066.6 103.5 1063.6 107.0 1063.0 107.3 1062.2 106.9 1060.2 104.5 1025.5 62.9 1025.0 63.2 1024.9 63.8 1024.8 123.0 1024.0 123.6 1002.8 123.6 1002.0 123.3 1001.7 122.0 1001.7 4.0ZM-0.0 3.0 1.2 3.0 2.5 4.0 60.0 71.4 61.2 72.2 62.0 71.8 120.4 3.5 121.2 3.0 122.0 3.2 122.1 121.8 121.8 122.8 100.8 123.0 99.7 122.5 99.6 63.8 99.2 62.9 98.0 63.2 61.5 107.0 60.5 106.7 0.9 37.8 0.0 37.3ZM889.7 21.8 898.8 22.0 906.2 24.0 912.5 27.1 918.9 32.0 924.6 38.2 928.7 45.0 930.7 50.0 931.7 53.2 932.8 60.2 932.6 67.5 931.7 72.5 930.7 76.0 928.7 80.8 926.8 84.4 921.8 91.1 915.5 96.8 909.0 100.7 904.0 102.7 900.8 103.6 894.5 104.3 886.0 103.8 879.0 101.7 873.2 98.8 866.4 93.5 861.1 87.5 857.1 80.8 855.1 76.0 854.0 72.5 853.0 65.0 853.2 58.2 854.0 53.8 855.0 50.0 857.0 45.2 859.0 41.4 863.0 35.9 869.0 30.1 875.2 26.0 882.2 23.0 886.5 22.0ZM350.4 23.0 377.2 23.1 384.5 24.0 389.0 25.0 394.0 27.0 398.8 30.0 402.3 33.2 405.6 37.5 408.8 43.6 410.8 51.0 411.7 58.0 411.8 64.0 411.6 68.8 410.8 75.2 408.8 82.4 405.8 88.3 401.7 93.5 396.5 97.7 390.2 100.8 386.5 101.8 380.5 102.7 350.8 103.0 349.3 102.5 349.2 24.5 349.5 23.4ZM223.2 48.2 223.8 48.5 239.8 82.5 240.1 83.8 239.0 84.3 206.5 84.2 206.2 83.2 222.1 50.0Z"/><path fill="currentColor" fill-rule="evenodd" d="M888.8 0.0 896.9 0.0 898.0 0.8 905.0 1.5 912.7 3.5 917.8 5.4 923.8 8.5 932.5 14.5 937.2 18.8 941.5 23.5 945.2 28.6 948.2 33.6 951.2 40.0 953.3 46.0 954.4 50.5 955.4 57.5 955.4 68.8 954.4 75.5 953.3 80.0 951.3 85.8 948.2 92.2 945.2 97.2 941.3 102.5 937.0 107.2 931.3 112.2 925.5 116.3 920.0 119.3 915.5 121.2 909.5 123.2 904.5 124.4 896.8 125.3 886.8 125.1 880.8 124.3 873.2 122.3 863.8 118.2 858.7 115.2 853.2 111.3 848.5 107.0 843.5 101.4 840.5 97.2 837.5 92.2 834.5 85.8 832.5 80.0 831.4 75.5 830.4 68.5 830.4 56.8 831.4 50.2 832.5 46.0 834.4 40.2 836.5 35.5 840.5 28.6 844.2 23.5 848.5 18.8 853.2 14.5 858.7 10.5 863.8 7.5 870.3 4.5 876.3 2.5 880.8 1.4 887.8 0.8ZM326.9 2.8 376.2 2.8 385.0 3.4 390.8 4.4 400.5 7.5 408.2 11.5 415.2 16.5 421.2 22.5 424.3 26.5 427.3 31.2 430.2 37.8 432.3 44.0 433.4 49.0 434.4 56.2 434.4 69.5 433.4 77.0 432.3 81.8 430.2 88.1 428.3 92.5 426.2 96.4 422.2 102.2 418.5 106.3 414.2 110.2 408.5 114.3 400.6 118.2 394.8 120.3 385.5 122.3 376.2 122.9 326.5 122.8 326.4 3.8 326.5 3.0ZM477.7 2.8 564.8 2.8 565.6 3.0 565.8 21.8 565.5 22.3 500.8 22.4 499.8 22.7 499.4 23.8 499.4 52.0 499.9 53.2 501.0 53.6 558.1 53.5 558.4 54.2 558.5 73.0 558.2 73.5 557.8 73.6 500.0 73.7 499.5 75.2 499.7 102.8 501.0 103.2 565.5 103.3 565.8 103.8 565.8 122.0 565.5 122.8 477.8 123.0 477.4 122.8 477.2 3.8ZM222.7 3.0 224.2 3.2 225.3 5.0 285.3 121.8 285.5 122.5 285.2 122.9 261.7 122.8 252.9 105.2 251.8 104.0 251.0 103.8 195.2 103.9 193.7 104.8 185.3 122.2 184.8 122.8 183.8 123.0 161.1 122.8 162.5 119.3 217.5 12.2 221.5 4.5ZM1176.9 3.0 1265.8 2.8 1265.8 22.4 1200.5 22.4 1199.2 22.8 1198.8 23.8 1198.8 52.0 1199.5 53.3 1200.8 53.6 1257.0 53.5 1257.6 53.8 1257.7 55.0 1257.8 73.0 1257.4 73.5 1200.5 73.5 1199.2 74.0 1198.8 75.8 1198.8 101.5 1199.2 102.8 1200.8 103.2 1265.8 103.2 1265.8 122.9 1176.9 122.8 1176.6 122.0 1176.6 3.8ZM1002.4 3.2 1003.2 3.2 1005.2 5.4 1061.8 71.8 1063.2 72.4 1064.0 72.0 1122.5 3.5 1123.5 3.2 1123.5 122.8 1103.0 122.9 1102.0 122.9 1101.6 122.5 1101.6 63.5 1101.2 62.6 1100.2 62.5 1099.8 62.9 1066.2 103.2 1063.0 106.7 1061.4 105.2 1026.0 62.6 1025.2 62.3 1024.6 62.8 1024.4 63.8 1024.3 122.8 1024.0 123.0 1002.5 122.9 1002.2 122.0ZM890.4 21.2 893.0 21.1 899.8 21.6 904.2 22.7 909.0 24.6 912.8 26.7 919.2 31.6 925.0 38.0 929.0 44.5 932.0 52.5 933.2 59.0 933.1 68.0 932.1 73.2 931.1 76.5 928.9 81.5 927.1 84.8 922.9 90.5 919.6 94.0 916.0 97.0 909.5 101.0 904.5 103.1 901.2 104.0 894.5 104.9 891.2 104.9 884.8 104.1 878.5 102.1 871.2 98.1 866.2 94.0 860.7 87.8 856.9 81.5 854.7 76.5 853.7 73.2 852.6 66.8 852.6 58.0 853.6 52.8 854.6 49.5 858.7 41.0 862.8 35.5 866.4 31.8 870.0 28.7 876.8 24.6 881.8 22.6 885.2 21.7ZM349.2 22.8 350.8 22.5 377.5 22.6 385.5 23.6 389.8 24.7 394.5 26.7 399.2 29.8 402.8 33.0 406.0 37.2 408.1 41.0 410.1 45.8 411.1 49.5 412.0 55.0 412.2 69.0 411.1 76.5 409.1 82.8 406.0 88.8 403.9 91.8 400.8 95.0 395.2 99.1 391.0 101.0 387.8 102.0 381.5 103.2 350.8 103.4 349.2 103.2 348.8 102.8 348.6 24.2 348.8 23.2ZM222.9 47.8 223.5 47.6 224.1 48.0 236.0 73.2 240.5 83.0 240.8 84.2 240.4 84.8 206.8 85.0 205.8 84.4 205.7 83.0 220.8 51.5Z"/></symbol>
+  <symbol id="i-fl" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12.8l5 5L20.5 6.3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="ent" aria-hidden="true">
+  <div class="ent-logo">
+<!--ent-->
+    <svg class="pz" viewBox="-0.8 -0.8 62.6 128.6" style="left:-0.0632%;top:-0.6299%;width:4.9447%;height:101.2598%;--r1:180deg;--x1:0cqw;--y1:0cqw;--r2:90deg;--x2:1.422cqw;--y2:0cqw;--t:0.000s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="60.2 -0.8 63.6 128.6" style="left:4.7551%;top:-0.6299%;width:5.0237%;height:101.2598%;--r1:-90deg;--x1:-0.632cqw;--y1:0cqw;--r2:0deg;--x2:-4.897cqw;--y2:0cqw;--t:0.035s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="157.2 -0.8 67.1 128.6" style="left:12.4171%;top:-0.6299%;width:5.3002%;height:101.2598%;--r1:90deg;--x1:2.528cqw;--y1:-0.79cqw;--r2:180deg;--x2:0cqw;--y2:0cqw;--t:0.070s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="222.7 -0.8 66.1 128.6" style="left:17.5908%;top:-0.6299%;width:5.2212%;height:101.2598%;--r1:0deg;--x1:-4.976cqw;--y1:0cqw;--r2:-90deg;--x2:-0.79cqw;--y2:1.58cqw;--t:0.105s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="323.2 -0.8 27.6 128.6" style="left:25.5292%;top:-0.6299%;width:2.1801%;height:101.2598%;--r1:90deg;--x1:3.949cqw;--y1:0cqw;--r2:0deg;--x2:6.714cqw;--y2:0cqw;--t:0.140s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="349.2 -0.8 88.6 128.6" style="left:27.5829%;top:-0.6299%;width:6.9984%;height:101.2598%;--r1:180deg;--x1:0cqw;--y1:0cqw;--r2:180deg;--x2:-1.896cqw;--y2:0cqw;--t:0.175s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="474.2 -0.8 26.6 128.6" style="left:37.4566%;top:-0.6299%;width:2.1011%;height:101.2598%;--r1:90deg;--x1:2.607cqw;--y1:-3.16cqw;--r2:0deg;--x2:5.213cqw;--y2:0cqw;--t:0.210s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="499.2 -0.8 69.6 128.6" style="left:39.4313%;top:-0.6299%;width:5.4976%;height:101.2598%;--r1:0deg;--x1:-1.896cqw;--y1:1.58cqw;--r2:180deg;--x2:-1.896cqw;--y2:0cqw;--t:0.245s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="689.2 -0.8 27.6 128.6" style="left:54.4392%;top:-0.6299%;width:2.1801%;height:101.2598%;--r1:180deg;--x1:6.082cqw;--y1:0cqw;--r2:180deg;--x2:6.082cqw;--y2:0cqw;--t:0.280s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="715.2 -0.8 80.6 128.6" style="left:56.4929%;top:-0.6299%;width:6.3665%;height:101.2598%;--r1:90deg;--x1:-1.896cqw;--y1:-2.37cqw;--r2:180deg;--x2:-1.896cqw;--y2:0cqw;--t:0.315s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="827.2 -0.8 131.6 65.1" style="left:65.3397%;top:-0.6299%;width:10.3949%;height:51.2598%;--r1:90deg;--x1:-2.528cqw;--y1:2.528cqw;--r2:0deg;--x2:0cqw;--y2:-1.264cqw;--t:0.350s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="827.2 62.7 131.6 65.1" style="left:65.3397%;top:49.3701%;width:10.3949%;height:51.2598%;--r1:90deg;--x1:2.528cqw;--y1:-2.528cqw;--r2:0deg;--x2:0cqw;--y2:1.264cqw;--t:0.385s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="999.2 -0.8 64.6 128.6" style="left:78.9258%;top:-0.6299%;width:5.1027%;height:101.2598%;--r1:-90deg;--x1:0cqw;--y1:0cqw;--r2:180deg;--x2:4.897cqw;--y2:0cqw;--t:0.420s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="1062.2 -0.8 64.6 128.6" style="left:83.9021%;top:-0.6299%;width:5.1027%;height:101.2598%;--r1:90deg;--x1:0cqw;--y1:0cqw;--r2:0deg;--x2:-4.897cqw;--y2:0cqw;--t:0.455s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="1173.2 -0.8 26.6 128.6" style="left:92.6698%;top:-0.6299%;width:2.1011%;height:101.2598%;--r1:0deg;--x1:5.213cqw;--y1:0cqw;--r2:90deg;--x2:2.607cqw;--y2:3.949cqw;--t:0.490s"><use href="#logo" width="1266" height="127"/></svg>
+    <svg class="pz" viewBox="1198.2 -0.8 68.6 128.6" style="left:94.6445%;top:-0.6299%;width:5.4186%;height:101.2598%;--r1:180deg;--x1:-1.896cqw;--y1:0cqw;--r2:0deg;--x2:0cqw;--y2:-1.264cqw;--t:0.525s"><use href="#logo" width="1266" height="127"/></svg>
+<!--/ent-->
+    <svg class="ent-entero" viewBox="0 0 1266 127"><use href="#logo"/></svg>
+  </div>
+  <p class="ent-sub">Arquitectura</p>
+</div>
+
+<header class="cab">
+  <button class="marca" type="button" data-ir="inicio" aria-label="Madehome Arquitectura, volver al inicio"><svg viewBox="0 0 1266 127" aria-hidden="true"><use href="#logo"/></svg></button>
+  <nav class="nav" aria-label="Secciones">
+    <button class="nv" type="button" data-ir="estudio">Estudio</button>
+    <button class="nv" type="button" data-ir="servicios">Servicios</button>
+    <button class="nv" type="button" data-ir="proyectos">Proyectos</button>
+    <button class="nv" type="button" data-ir="presupuesto">Presupuesto</button>
+    <button class="nv" type="button" data-ir="contacto">Contacto</button>
+    <a class="tel-c tel" href="tel:+34637226733" data-num="637 22 67 33"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>637 22 67 33</a>
+  </nav>
+  <button class="b-menu" type="button" aria-controls="menu" aria-expanded="false"><i aria-hidden="true"></i>Menú</button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <svg class="m-marca" viewBox="0 0 1266 127" aria-hidden="true"><use href="#logo"/></svg>
+  <button class="cerrar" type="button">Cerrar</button>
+  <p class="m-et">Menú</p>
+  <button class="mi" type="button" data-ir="inicio">Inicio</button>
+  <button class="mi" type="button" data-ir="estudio">Estudio</button>
+  <button class="mi" type="button" data-ir="servicios">Servicios</button>
+  <button class="mi" type="button" data-ir="proyectos">Proyectos</button>
+  <button class="mi" type="button" data-ir="presupuesto">Presupuesto express</button>
+  <button class="mi" type="button" data-ir="contacto">Contacto</button>
+  <div class="m-pie">
+    <a class="boton tel" href="tel:+34637226733" data-num="637 22 67 33"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>637 22 67 33</a>
+    <a class="b-linea" href="https://wa.me/34637226733" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+
+<main>
+  <section class="portada" id="inicio" aria-label="Portada">
+    <div class="fp p-fondo" role="img" aria-label="Viviendas adosadas modernas de Madehome en Alcázar de San Juan, con jardín y piscina"></div>
+    <div class="p-velo"></div>
+    <div class="p-txt">
+      <p class="p-ante p-a" style="--d:3.25s">Estudio de arquitectura · Madrid</p>
+      <h1 class="p-tit"><span class="p-a" style="--d:3.35s">Made Home</span><span class="ligera p-a" style="--d:3.45s">Arquitectura</span></h1>
+      <p class="p-lema p-a" style="--d:3.57s">Casas modernas, con presupuesto cerrado</p>
+      <p class="p-desc p-a" style="--d:3.63s">Proyectamos viviendas de una o dos plantas, modulares o de obra tradicional, con diseño personalizado y llave en mano. En toda la Comunidad de Madrid y en el resto de la península.</p>
+      <button class="boton p-a p-boton" type="button" data-ficha="catalogo" style="--d:3.75s">Pedir catálogo<svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+    </div>
+  </section>
+
+  <section class="estudio" id="estudio" aria-labelledby="t-estudio">
+    <h2 class="frase rev" id="t-estudio">Madehome diseña casas modernas con carácter propio, modulares o de obra, y las entrega llave en mano.</h2>
+    <div class="tira" aria-label="Obras del estudio">
+      <figure class="ti p abre" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBQCdASocABMAPtFUo0uoJKMhsAgBABoJQBajarhpuqa8V6mFKL3ZgCag55qmVhaAAP7u8swi4u5fhD8mg1j+HtGvnS16JtP5p7+Fl3n9SJ+Fav9JinhpAOdnhXPNbU5okuy3qfVl/O2+bhDK6YHGslEIvlVYEyby1kecAAA=);--d:.36s"><img src="assets/img/t-leon.webp" alt="Casa prefabricada terminada en León, con piscina" loading="lazy" decoding="async" width="460" height="307"></figure>
+      <figure class="ti m abre" style="--ph:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQBACdASocABMAPtFcqE4oJSQiKAqpABoJQBYdggvr8OYWlndhbnVz7ssPubZcAAD+OqBaZXBJOcCxQpC4aTjURjklAQxdi363LH69j+mD0vlqunUshNgWJKMSLoPdv5tlYdS/FlXsWjJec7C0SzmgaaSZVnmb7T+Rgai+YAAAAA==);--d:.18s"><img src="assets/img/t-salon.webp" alt="Salón con chimenea de la casa modular de Alcázar de San Juan" loading="lazy" decoding="async" width="640" height="427"></figure>
+      <figure class="ti g abre" style="--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASocABMAPtFYo0uoJSMhsAgBABoJZQCw7B6uT+O6DHJWF5l6Chhz3djP/m2AAP68cgHxxdSSr2kxvYE/oSrQ58p5F46Nyh7+WcL/li7nwULj0jrH/LHCn/0ey0HOm4GDkZXoA3LRCR3xfG616E+tKja4AAA=);--d:0s"><img src="assets/img/t-grua.webp" alt="Una grúa coloca un módulo de la casa de Alcázar de San Juan" loading="lazy" decoding="async" width="960" height="640"></figure>
+      <figure class="ti m abre" style="--ph:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASocABMAPtFcqU4oJSQiKAqpABoJYwDE2DRs/vm5NmN8wvXaGMkR4pwWVpTwAP7ukTbgCrsqut8LBdFzwdtEvN240RqsDlOyJH4Hdx+eQop4oWIbmL1GQd4+Hs15eSScGqpw9RZE3p5GcSnV/GMe8VJGTpkgAA==);--d:.18s"><img src="assets/img/t-escalones.webp" alt="Escalones blancos hacia la vivienda moderna de Villanueva de la Cañada" loading="lazy" decoding="async" width="640" height="427"></figure>
+      <figure class="ti p abre" style="--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASocABMAPtFQpkuoJCOhsBgMAQAaCWMAs4APQT4CdiCJMvtHwaVg/R1H2aPAAP653zLuU7tIBeNq/yBBsPqM79xqi1ByCi0WL7iNg42hn3q7OiCy0KKEfUDKAkbTHbyZZ5sDkj1Pw5Ed7vmR3tTasdGWAAA=);--d:.36s"><img src="assets/img/t-interior.webp" alt="Salón de la casa prefabricada de León" loading="lazy" decoding="async" width="460" height="307"></figure>
+    </div>
+    <ul class="hechos">
+      <li class="rev" style="--d:.1s"><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Proyectos llave en mano</li>
+      <li class="rev" style="--d:.2s"><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Presupuesto cerrado desde el principio</li>
+      <li class="rev" style="--d:.3s"><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Casas modulares con calificación energética A</li>
+      <li class="rev" style="--d:.4s"><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>4,8 en Google con 170 opiniones</li>
+    </ul>
+  </section>
+
+  <section class="servicios" id="servicios" aria-labelledby="t-servicios">
+    <h2 class="s-tit rev" id="t-servicios">Made Home. Tu casa, de principio a fin</h2>
+    <p class="s-int rev" style="--d:.1s">El estudio, dirigido por José Enrique Leo López, se encarga de todo: anteproyecto, proyecto de ejecución, dirección de obra y la casa terminada, con su mobiliario y sus infografías.</p>
+    <div class="tarjetas">
+      <article class="tarjeta rev" style="--d:.15s">
+        <div class="ft" style="--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASocABIAPsFMn0unpCKht/qoAPAYCUAXZm0YO3ajDkku3p6fLScAAP7QuQ0R7vzuy7c8NApXzwBgt+ZwtEYhb4kYXAjCD9EKzP7f63+4Q7mwCNnMYB2jeYzaQsie4su7qy3j9/hQJ+G/Db6vHcNHA/cjbgA=)"><img src="assets/img/s-modular.webp" alt="Grúa colocando un módulo de vivienda" loading="lazy" decoding="async" width="600" height="375"></div>
+        <h3>Viviendas modulares</h3>
+        <p>Se fabrican en taller con todos los acabados, cocina, baños e iluminación incluidos, y se montan en unos 3 meses. Calificación energética A, también passivhaus.</p>
+      </article>
+      <article class="tarjeta rev" style="--d:.27s">
+        <div class="ft" style="--ph:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBQCdASocABIAPsVSoEunpKMht/VYAPAYiWMAp0chgQlff4f1VaL8nAk5cHrNLCAAgADs20DrTIpEwg5l8ZljNS+bxdCTQ3PDteTjD9CNvRfmq5+7lPOGOSO18xvjZUThsYS2IadQ6kHFvHgAAA==)"><img src="assets/img/s-obra.webp" alt="Fachada de una vivienda de obra tradicional con voladizo" loading="lazy" decoding="async" width="600" height="375"></div>
+        <h3>Obra tradicional</h3>
+        <p>Diseño moderno con buenos aislamientos, presupuesto cerrado desde el principio y unos 8 meses de obra. El diseño se puede ajustar mientras se construye.</p>
+      </article>
+      <article class="tarjeta rev" style="--d:.39s">
+        <div class="ft" style="--ph:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASocABIAPtFYpEyoJSOiMBgIAQAaCWcAw3AR/36srK7otldwwopND7VtKfvrX4AA/u19fdN49WS59Rxw9QHfh3eQFq6/Pr8wjsL08Uttoz7DB1U1SsZoA0NeVBinVFolUspwIBM3uRy66KaagK4AAA==)"><img src="assets/img/s-render.webp" alt="Infografía del salón de una casa adosada en Ciudad Real" loading="lazy" decoding="async" width="600" height="375"></div>
+        <h3>Infografías 3D</h3>
+        <p>Renders realistas, vídeos 3D, recorridos virtuales y vistas 360° para ver tu casa con sus acabados reales antes de empezar la obra.</p>
+      </article>
+      <article class="tarjeta rev" style="--d:.51s">
+        <div class="ft" style="--ph:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBQCdASocABIAPtFYo0woJSMiMAgBABoJZQDDnwABmcURLEft+XZU3GCODhwqJD8DIADNRQLikBlEll01L7Dqkno/iJcgky0daGxLhAaHFy1E86AT9O3U84FiqjVBStFmWHnDHQ7MxsLaAAA=)"><img src="assets/img/s-mueble.webp" alt="Sillón Butterfly diseñado por Madehome" loading="lazy" decoding="async" width="600" height="375"></div>
+        <h3>Mobiliario</h3>
+        <p>Muebles de interior y de exterior en madera y resinas, desarrollados en 3D y con maquetas impresas hasta llegar a la pieza final.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
+    <div class="pr-in">
+      <div class="pr-txt rev">
+        <h2 id="t-proyectos">Proyectos por toda España</h2>
+        <p>Casas de una o dos plantas, aisladas, pareadas o adosadas, en Madrid, Castilla-La Mancha, Castilla y León y Andalucía.</p>
+        <button class="boton" type="button" data-ficha="catalogo">Pedir catálogo<svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+      </div>
+      <div class="pr-der">
+        <div class="carril desliza" style="--d:.15s">
+          <div class="pista">
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBQCdASocABMAPtFWokuoJKMhsAgBABoJQBdmbIBQ+9HNU2+Ilxj7yCSHjpcui1IAAP7kIBoV1tJbPSochM9x+zGWpWp4dVrcIzo8p2ooeHplylwDzNe4RNjDYHlP+JXGwOkpPHjmdfzetdObsjuN5Z32Az32HBn11Hh24AA=)" data-tipo="Vivienda unifamiliar"><img src="assets/img/o-majadahonda.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Unifamiliar<small>Majadahonda, Madrid</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBQCdASocABMAPtFcpEwoJaOiMAgBABoJQBOmYwBI2y59/FGgeAhc6+9I+ojwPnxudAgA/oPNBXKhXg1Jen3Yv1BLqulY4+F2dEzZXooqrFdDYOXW2rxASezgXZj7dqrr4fZtqm06Q4Oz00LMMgZibKq11DZCwlY0/gIKvuV7wqPpHQSYVfIAAAA=)" data-tipo="Vivienda modular"><img src="assets/img/o-alcazar.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Casa modular<small>Alcázar de San Juan, Ciudad Real</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASocABMAPtFYpEuoJSOhsAgBABoJQBdgBDwLJDFuOAU5JZx0EF2cNgwdNgAA/uk7FdnhujCsCbcJ5gfLyO7T8ESsnq1ywdyblk9Hy7CrMM5dFEKXU5PeRWgeG/LleQHW4v3ivdY20BF4zgAA)" data-tipo="Vivienda modular, ya terminada"><img src="assets/img/o-leon.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Casa prefabricada<small>León</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBQCdASocABMAPs1QokunpKMht/VYAPAZiUAWI+hYy+rDjpwpXfB2RczSCHExUfk/CnhQAAD94lptYcMRXvr0Bgid+lb4nB+xZ8X4lk6HeQ/3paWEgl7NT00vtxqyrVMUOSl7qY0JWrtWsMmkVTz68n2pmXHyV38Ig77Uh1y36V25KQsyqq2TJTRJyhzvsP7h4gAA)" data-tipo="Vivienda modular"><img src="assets/img/o-rozas.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Casa modular<small>Las Rozas, Madrid</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBQCdASocABMAPtFapEuoJaOhsAgBABoJYgCpJ5NCmCfrav+IhD6jL5Q88uKPwButq6AA/tzMwcGtTanXl0w7icgG+c3YHNGh3LZTpTaf2fnaP7ojeEKbJeB9UOKDqV+Mo3Fa9DJ5Dr3LFbZ/dTrWIgb0B7Cmt2mLT6e8mmmAAA==)" data-tipo="Vivienda unifamiliar"><img src="assets/img/o-villanueva.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Vivienda moderna<small>Villanueva de la Cañada, Madrid</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBQCdASocABMAPslQoUunpKMht/VYAPAZCWoAnTlAhAAApKWoZ5UZFoOZyKswtT9kTp5wAP6evx8wC3c4zcwyT8wkzJ05l5TqJpaXuuHKU/hX2txWPUe+x4YaH8cARB0gJybFjaG38cdONqLFUA3u0lTkajos+P9KYs7Avy0b99cFe+4vlefepUNeTCH4k52AAA==)" data-tipo="Casa pareada"><img src="assets/img/o-camporeal.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Casa pareada<small>Campo Real, Madrid</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBQCdASocABMAPsVUo0unpSOhsAwA8BiJQBOgA8HO0BUTtjyeOeVUhjnD+4t75aHAAPiF+ZTNHunXiFVenZ3Q3Sa3EsbI2xvUmXgXIF+8CbdbO3JF9HbfWsVbZt4t4Z+AkazE7UmXXDERWCKU5GO60JOl7FgA)" data-tipo="Casa adosada"><img src="assets/img/o-toro.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Casa adosada<small>Toro, Zamora</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAwBQCdASocABMAPtFapE0oJSOiKA1RABoJYgCdMzlBn0rucNrfFPocJWz0VpuPtpVAAAD+7EKIaKX6CahRL7BFOVYbdGP+jANpOoVsxHtolcX09qdkwjc3mNZumvKdJR/7r9SN4ncBROzotDeG3IUZxcrjPmECpiIEiLhy/9+nY6lwYUm97+MAAAA=)" data-tipo="Vivienda unifamiliar entre medianeras"><img src="assets/img/o-villa.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Villa urbana<small>Madrid</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBQCdASocABMAPtFMo0uoI6Mht/VYAQAaCUAYG4hA2LhXTNK82b53lZIUDdSwLzKlfHQdUAD+afdzVVlaLeHhkv+QZSm290vwnFE4Pn24ZnO2P448x2FzIvyg5s/STlMqIC9gPq8q/fHx3dXQCZn4TeM/vpbXPiB6HDNH0lZh9AAA)" data-tipo="Vivienda unifamiliar"><img src="assets/img/o-diseno.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Casa de diseño<small>Madrid</small></span><span class="ver">Ver</span></button>
+            <button class="obra" type="button" style="--ph:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASocABMAPtFYpEuoJSOhsAgBABoJZQCdAB6C6VSHjo7CwtCvoAD+rSBJ3mi+5Z8r20EYtBpLHnla8h8jZtPsWEu722T3Vj9k6VcWPqIA1HUqW2cP2C6ve+vNEzQmwQkeevAAAA==)" data-tipo="Casa de campo"><img src="assets/img/o-sevilla.webp" alt="" loading="lazy" decoding="async" width="640" height="427"><span class="on">Casa de campo<small>Sevilla</small></span><span class="ver">Ver</span></button>
+          </div>
+        </div>
+        <div class="pr-mandos rev" style="--d:.3s">
+          <div class="barra" aria-hidden="true"><i></i></div>
+          <div class="flechas">
+            <button class="flecha pausa" type="button" aria-label="Pausar los proyectos">❙❙</button>
+            <button class="flecha ant" type="button" aria-label="Proyecto anterior"><svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+            <button class="flecha sig" type="button" aria-label="Proyecto siguiente"><svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="presupuesto" id="presupuesto" aria-labelledby="t-presu">
+    <div class="pz-izq rev">
+      <h2 id="t-presu">Presupuesto express</h2>
+      <p>Una primera cifra para tu casa con los metros y la calidad de acabados.</p>
+      <p class="nota">Estimación orientativa, sin IVA. No incluye exteriores: piscina, jardinería, vallado ni garaje.</p>
+    </div>
+    <ul class="lineas">
+      <li class="ln" style="--d:.05s"><span>Superficie</span><span class="ctl"><button class="mm menos" type="button" aria-label="Diez metros menos"><span>−</span></button><output class="g o-m2" for="m2">150 m²</output><button class="mm mas" type="button" aria-label="Diez metros más"><span>+</span></button></span><input class="rango" id="m2" type="range" min="50" max="400" step="5" value="150" aria-label="Metros cuadrados"></li>
+      <li class="ln" style="--d:.15s"><span>Calidad</span><button class="op" type="button" data-q="1350" aria-pressed="true">media</button><span class="g" aria-hidden="true">/</span><button class="op" type="button" data-q="1550" aria-pressed="false">alta</button></li>
+      <li class="ln total" style="--d:.25s"><span>Total estimado</span><output class="v" data-k="1">202.500 €</output></li>
+      <li class="ln" style="--d:.35s"><span>Anteproyecto</span><output class="g v" data-k=".01">2.025 €</output></li>
+      <li class="ln" style="--d:.45s"><span>Proyecto y dirección de obra</span><output class="g v" data-k=".06">12.150 €</output></li>
+      <li class="ln" style="--d:.55s"><span>Ejecución material</span><output class="g v" data-k=".93">188.325 €</output></li>
+      <li class="pz-pie rev" style="--d:.6s">
+        <button class="boton" type="button" data-ficha="presupuesto">Pedir presupuesto detallado<svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+        <a class="b-linea wa-calc" href="https://wa.me/34637226733" target="_blank" rel="noopener">Enviarlo por WhatsApp</a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+    <div class="c-in">
+      <a class="m-vista" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+de+Antonio+de+Leyva+13,+28019+Madrid" target="_blank" rel="noopener" aria-label="Ver la ruta al estudio en Google Maps">
+        <img src="assets/img/mapa.webp" alt="Mapa de Carabanchel con el estudio en la calle Antonio de Leyva, 13 y el metro Marqués de Vadillo" loading="lazy" decoding="async" width="1400" height="1200">
+        <span class="pin" data-x="56.02" data-y="56.02"><span class="et">Madehome<small>Antonio de Leyva, 13 · 2.<span class="ord">º</span> C</small></span></span>
+        <span class="pin metro" data-x="46.93" data-y="38.13"><span class="et">Metro Marqués de Vadillo · L5</span></span>
+        <span class="m-cred">© OpenStreetMap</span>
+      </a>
+      <div class="c-txt rev" style="--d:.15s">
+        <h2 id="t-contacto">Visítanos en Carabanchel</h2>
+        <p>El estudio está en la <b>calle de Antonio de Leyva, 13, 2.<span class="ord">º</span> C</b>, a 3 minutos a pie del <b>metro Marqués de Vadillo (L5)</b>. Autobuses 23, 34, 35, 116, 118 y 119. <a class="ruta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+de+Antonio+de+Leyva+13,+28019+Madrid" target="_blank" rel="noopener">Ver la ruta</a></p>
+        <p class="c-mas">Llámanos antes de venir y te reservamos un rato para hablar de tu casa, con planos, catálogo y presupuesto.</p>
+        <div class="c-ficha">
+          <p class="c-et">Tu contacto</p>
+          <p class="c-nom">Madehome Arquitectura</p>
+          <p class="c-dir">C. de Antonio de Leyva, 13, 2.<span class="ord">º</span> C · 28019 Madrid</p><p>
+          <a class="tel" href="tel:+34637226733" data-num="637 22 67 33">637 22 67 33</a> · <a class="correo" href="mailto:info@madehome.es">info@madehome.es</a></p>
+          <p class="c-hor">Lunes a jueves, 10:00–14:00 y 16:00–19:00<br>Viernes, 10:00–14:00</p>
+        </div>
+        <div class="c-bots">
+          <a class="b-linea tel" href="tel:+34637226733" data-num="637 22 67 33">Llamar</a>
+          <a class="b-linea" href="https://wa.me/34637226733" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="b-linea" type="button" data-ficha="catalogo">Pedir catálogo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div><svg class="pm" viewBox="0 0 1266 127" role="img" aria-label="Madehome"><use href="#logo"/></svg></div>
+  <div class="pie-cols">
+    <div><h3>Estudio</h3><ul>
+      <li><button type="button" data-ir="estudio">El estudio</button></li>
+      <li><button type="button" data-ir="servicios">Servicios</button></li>
+      <li><button type="button" data-ir="proyectos">Proyectos</button></li>
+      <li><button type="button" data-ir="presupuesto">Presupuesto express</button></li>
+    </ul></div>
+    <div><h3>Contacto</h3><ul>
+      <li><a class="tel" href="tel:+34637226733" data-num="637 22 67 33">637 22 67 33</a></li>
+      <li><a class="correo" href="mailto:info@madehome.es">info@madehome.es</a></li>
+      <li><button type="button" data-ir="contacto">Antonio de Leyva, 13</button></li>
+    </ul></div>
+    <div><h3>Síguenos</h3><ul>
+      <li><a href="https://www.instagram.com/madehome.arquitectura/" target="_blank" rel="noopener">↗ Instagram</a></li>
+      <li><a href="https://www.facebook.com/Madehome.Arq/" target="_blank" rel="noopener">↗ Facebook</a></li>
+      <li><a href="https://www.youtube.com/channel/UCXtWeNdYugH9WDPa5iQ-D2w" target="_blank" rel="noopener">↗ YouTube</a></li>
+    </ul></div>
+  </div>
+  <div class="pie-baja"><span>© Madehome Arquitectura · Carabanchel, Madrid</span><button type="button" data-ir="inicio">Volver arriba ↑</button></div>
+</footer>
+
+<div class="ficha" role="dialog" aria-modal="true" aria-labelledby="f-tit">
+  <div class="caja-f">
+    <button class="cerrar-f" type="button">Cerrar</button>
+    <p class="f-ante">Madehome Arquitectura</p>
+    <h2 id="f-tit">Llámanos</h2>
+    <p class="f-txt">Te atendemos por teléfono o por WhatsApp.</p>
+    <p class="num-f">637 22 67 33</p>
+    <div class="f-bots">
+      <a class="boton f-llamar" href="tel:+34637226733">Llamar</a>
+      <button class="b-linea copiar" type="button">Copiar el número</button>
+      <a class="b-linea" href="https://wa.me/34637226733" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="f-dat"><b>info@madehome.es</b><br>Lunes a jueves, 10:00–14:00 y 16:00–19:00 · Viernes, 10:00–14:00</p>
+  </div>
+</div>
+
+<div class="visor" role="dialog" aria-modal="true" aria-labelledby="v-tit">
+  <div class="caja-v">
+    <div class="v-foto"><img alt=""></div>
+    <div class="v-txt">
+      <button class="cerrar-v" type="button">Cerrar</button>
+      <p class="v-lugar"></p>
+      <h2 id="v-tit"></h2>
+      <p class="v-tipo"></p>
+      <button class="boton" type="button" data-ficha="catalogo">Pedir catálogo<svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+      <div class="v-nav">
+        <button class="flecha ant" type="button" aria-label="Proyecto anterior"><svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+        <button class="flecha sig" type="button" aria-label="Proyecto siguiente"><svg class="i" aria-hidden="true"><use href="#i-fl"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document,h=d.documentElement,w=window;
+  var reducido=w.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var movil=/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+  var fino=w.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var secciones=[].slice.call(d.querySelectorAll('main > section[id]'));
+  var marcables=[].slice.call(d.querySelectorAll('.nv,.mi'));
+  function cl(v,a,b){return v<a?a:v>b?b:v;}
+  function $$(s,r){return [].slice.call((r||d).querySelectorAll(s));}
+
+  /* ---- desplazamiento propio (sin enlaces #) ---- */
+  var anim=null;
+  function para(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+  ['wheel','touchstart','keydown'].forEach(function(e){w.addEventListener(e,para,{passive:true});});
+  function irA(id){
+    var el=d.getElementById(id);if(!el)return;
+    var y0=w.scrollY,y1=el.getBoundingClientRect().top+y0,dist=y1-y0;
+    if(reducido||Math.abs(dist)<2){w.scrollTo(0,y1);return;}
+    var dur=Math.min(1500,Math.max(800,Math.abs(dist)*.45)),t0=null;para();
+    function paso(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;w.scrollTo(0,y0+dist*e);if(p<1)anim=requestAnimationFrame(paso);else anim=null;}
+    anim=requestAnimationFrame(paso);
+    /* si la página no se está pintando (visor tapado), no hay fotogramas: se salta directamente */
+    setTimeout(function(){if(t0===null){para();w.scrollTo(0,y1);w.dispatchEvent(new Event('scroll'));}},150);
+  }
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ir]');if(!b)return;
+    e.preventDefault();cierraMenu();cierraVisor();irA(b.getAttribute('data-ir'));
+  });
+
+  /* ---- menú: hoja blanca ---- */
+  var bMenu=d.querySelector('.b-menu'),menu=d.getElementById('menu');
+  function abreMenu(){h.classList.add('abierto');bMenu.setAttribute('aria-expanded','true');marchaTodo();setTimeout(function(){var f=menu.querySelector('.mi');if(f)f.focus({preventScroll:true});},380);}
+  function cierraMenu(){if(!h.classList.contains('abierto'))return;h.classList.remove('abierto');bMenu.setAttribute('aria-expanded','false');marchaTodo();}
+  bMenu.addEventListener('click',function(){h.classList.contains('abierto')?cierraMenu():abreMenu();});
+  menu.querySelector('.cerrar').addEventListener('click',function(){cierraMenu();bMenu.focus();});
+
+  /* ---- ficha de contacto: teléfono, catálogo o presupuesto ---- */
+  var ficha=d.querySelector('.ficha'),fTit=ficha.querySelector('h2'),fTxt=ficha.querySelector('.f-txt'),volver=null;
+  var textos={
+    tel:['Llámanos','Te atendemos por teléfono o por WhatsApp.'],
+    catalogo:['Catálogo de modelos','Llámanos o escríbenos y te enviamos el dossier con nuestros modelos de casa, planos de una y dos plantas y toda la información del estudio.'],
+    presupuesto:['Presupuesto detallado','Cuéntanos los metros, la parcela y lo que necesitas, y te preparamos un presupuesto a medida en unos días.']
+  };
+  function abreFicha(tipo,origen){
+    var t=textos[tipo]||textos.tel;fTit.textContent=t[0];fTxt.textContent=t[1];
+    volver=origen||null;cierraMenu();ficha.classList.add('ver');marchaTodo();
+    setTimeout(function(){(ficha.querySelector(movil?'.f-llamar':'.copiar')).focus({preventScroll:true});},60);
+  }
+  function cierraFicha(){if(!ficha.classList.contains('ver'))return;ficha.classList.remove('ver');marchaTodo();if(volver)volver.focus({preventScroll:true});}
+  if(!movil){
+    ficha.querySelector('.f-llamar').style.display='none';
+    $$('a.tel,a.correo').forEach(function(a){
+      a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('tabindex','0');
+      function abre(e){if(e)e.preventDefault();abreFicha('tel',a);}
+      a.addEventListener('click',abre);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')abre(e);});
+    });
+  }
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-ficha]');if(!b)return;e.preventDefault();cierraVisor();abreFicha(b.getAttribute('data-ficha'),b);});
+  ficha.querySelector('.cerrar-f').addEventListener('click',cierraFicha);
+  ficha.addEventListener('click',function(e){if(e.target===ficha)cierraFicha();});
+  ficha.querySelector('.copiar').addEventListener('click',function(){
+    var b=this,n='637226733';
+    function hecho(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el número';},1600);}
+    if(navigator.clipboard&&w.isSecureContext){navigator.clipboard.writeText(n).then(hecho,hecho);}
+    else{var t=d.createElement('textarea');t.value=n;d.body.appendChild(t);t.select();try{d.execCommand('copy');}catch(_){}d.body.removeChild(t);hecho();}
+  });
+
+  /* ---- carrusel de obras (Huf Haus): pasa solo, flechas, pausa y barra de posición ---- */
+  var carruseles=[];
+  function marchaTodo(){carruseles.forEach(function(c){c.marcha();});}
+  d.addEventListener('visibilitychange',marchaTodo);
+  var obras=$$('.pista .obra'),irObra;
+  (function(){
+    var carril=d.querySelector('.carril'),pista=carril.querySelector('.pista'),n=obras.length,k=0,timer=null;
+    var barra=d.querySelector('.barra i');barra.style.width=(100/n)+'%';
+    obras.forEach(function(o){var c=o.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('tabindex','-1');c.classList.add('clon');pista.appendChild(c);});
+    function paso(){return pista.children[1].offsetLeft-pista.children[0].offsetLeft;}
+    function pon(j,an){pista.style.transition=an?'transform .85s cubic-bezier(.6,.05,.2,1)':'none';pista.style.transform='translate3d('+(-paso()*j).toFixed(1)+'px,0,0)';barra.style.transform='translateX('+(((j%n)+n)%n*100)+'%)';}
+    pista.addEventListener('transitionend',function(e){if(e.target!==pista||e.propertyName!=='transform')return;if(k>=n){k-=n;pon(k,false);}});
+    function sig(){if(k>=n){k-=n;pon(k,false);pista.offsetWidth;}k++;pon(k,true);}
+    function ant(){if(k<=0){k+=n;pon(k,false);pista.offsetWidth;}k--;pon(k,true);}
+    var c={parado:reducido,visible:false,encima:false,
+      marcha:function(){clearInterval(timer);timer=null;if(!c.parado&&c.visible&&!c.encima&&!h.classList.contains('abierto')&&!ficha.classList.contains('ver')&&!visor.classList.contains('ver')&&!d.hidden)timer=setInterval(sig,2600);},
+      recoloca:function(){pon(k,false);}};
+    if(fino){carril.addEventListener('mouseenter',function(){c.encima=true;c.marcha();});carril.addEventListener('mouseleave',function(){c.encima=false;c.marcha();});}
+    carril.addEventListener('touchstart',function(){c.encima=true;c.marcha();setTimeout(function(){c.encima=false;c.marcha();},5000);},{passive:true});
+    if('IntersectionObserver' in w){new IntersectionObserver(function(es){c.visible=es[0].isIntersecting;c.marcha();},{threshold:.3}).observe(carril);}else{c.visible=true;}
+    carruseles.push(c);
+    var mandos=d.querySelector('.pr-mandos'),bP=mandos.querySelector('.pausa');
+    mandos.querySelector('.sig').addEventListener('click',function(){sig();c.marcha();});
+    mandos.querySelector('.ant').addEventListener('click',function(){ant();c.marcha();});
+    function rotula(){bP.textContent=c.parado?'▶':'❙❙';bP.setAttribute('aria-label',c.parado?'Seguir con los proyectos':'Pausar los proyectos');}
+    bP.addEventListener('click',function(){c.parado=!c.parado;rotula();c.marcha();});rotula();
+    irObra=function(i){k=i;pon(k,false);};
+    var x0=null;
+    carril.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    carril.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){dx<0?sig():ant();}},{passive:true});
+    pista.addEventListener('click',function(e){var o=e.target.closest('.obra');if(!o)return;var i=$$('.obra',pista).indexOf(o)%n;abreVisor(i,o);});
+  })();
+
+  /* ---- visor de una obra ---- */
+  var visor=d.querySelector('.visor'),vImg=visor.querySelector('img'),vi=0,vVuelta=null;
+  function pintaVisor(i){
+    vi=(i+obras.length)%obras.length;var o=obras[vi],on=o.querySelector('.on');
+    vImg.src=o.querySelector('img').currentSrc||o.querySelector('img').src;
+    vImg.alt=on.firstChild.textContent+' en '+on.querySelector('small').textContent;
+    visor.querySelector('.v-lugar').textContent=on.querySelector('small').textContent;
+    visor.querySelector('h2').textContent=on.firstChild.textContent;
+    visor.querySelector('.v-tipo').textContent=o.getAttribute('data-tipo')||'';
+  }
+  function abreVisor(i,origen){pintaVisor(i);vVuelta=origen;visor.classList.add('ver');marchaTodo();setTimeout(function(){visor.querySelector('.cerrar-v').focus({preventScroll:true});},60);}
+  function cierraVisor(){if(!visor.classList.contains('ver'))return;visor.classList.remove('ver');if(irObra)irObra(vi);marchaTodo();if(vVuelta&&!vVuelta.classList.contains('clon'))vVuelta.focus({preventScroll:true});}
+  visor.querySelector('.cerrar-v').addEventListener('click',cierraVisor);
+  visor.addEventListener('click',function(e){if(e.target===visor)cierraVisor();});
+  visor.querySelector('.v-nav .sig').addEventListener('click',function(){pintaVisor(vi+1);});
+  visor.querySelector('.v-nav .ant').addEventListener('click',function(){pintaVisor(vi-1);});
+  d.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){cierraMenu();cierraFicha();cierraVisor();}
+    if(visor.classList.contains('ver')){if(e.key==='ArrowRight')pintaVisor(vi+1);if(e.key==='ArrowLeft')pintaVisor(vi-1);}
+  });
+
+  /* ---- presupuesto express: los mismos precios y reparto que su calculadora ---- */
+  (function(){
+    var m=150,q=1350,rng=d.getElementById('m2'),oM=d.querySelector('.o-m2'),ops=$$('.op'),vs=$$('.lineas output.v'),wa=d.querySelector('.wa-calc');
+    var ahora=vs.map(function(){return 0;});
+    function fmt(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' €';}
+    var corre=null;
+    function pinta(desde0){
+      var t=m*q,fin=vs.map(function(o){return t*parseFloat(o.getAttribute('data-k'));});
+      oM.textContent=m+' m²';rng.value=m;
+      var ini=desde0?fin.map(function(){return 0;}):ahora.slice(),t0=null;
+      if(corre)cancelAnimationFrame(corre);
+      if(reducido){ahora=fin;vs.forEach(function(o,i){o.textContent=fmt(fin[i]);});}
+      else{
+        corre=requestAnimationFrame(function paso(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/(desde0?1100:520)),e=1-Math.pow(1-p,3);
+          vs.forEach(function(o,i){ahora[i]=ini[i]+(fin[i]-ini[i])*e;o.textContent=fmt(ahora[i]);});
+          corre=p<1?requestAnimationFrame(paso):null;});
+      }
+      wa.href='https://wa.me/34637226733?text='+encodeURIComponent('Hola, he probado el presupuesto express de la web: '+m+' m² con calidad '+(q===1350?'media':'alta')+', unos '+fmt(t)+' sin IVA. Me gustaría un presupuesto detallado.');
+    }
+    ahora=vs.map(function(o){return parseFloat(o.getAttribute('data-k'))*m*q;});
+    d.querySelector('.menos').addEventListener('click',function(){m=cl(m-10,50,400);pinta();});
+    d.querySelector('.mas').addEventListener('click',function(){m=cl(m+10,50,400);pinta();});
+    rng.addEventListener('input',function(){m=+rng.value;pinta();});
+    ops.forEach(function(b){b.addEventListener('click',function(){q=+b.getAttribute('data-q');ops.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});pinta();});});
+    pinta();
+    var lista=d.querySelector('.lineas');
+    if(!reducido&&'IntersectionObserver' in w&&lista.getBoundingClientRect().top>w.innerHeight){
+      var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();setTimeout(function(){pinta(true);},350);}},{threshold:.35});io.observe(lista);
+    }
+  })();
+
+  /* ---- apariciones: solo se esconde lo que está por debajo de la pantalla ---- */
+  var alto=w.innerHeight;
+  var revs=$$('.rev,.abre,.ln,.desliza,.m-vista');
+  if(!reducido&&'IntersectionObserver' in w){
+    revs.forEach(function(el){if(el.getBoundingClientRect().top>alto*.92)el.classList.add('pre');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;io.unobserve(en.target);en.target.classList.remove('pre');
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    revs.forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
+  }
+
+  /* ---- la tira de Snøhetta se abre un poco al bajar (solo con ratón) ---- */
+  var estudio=d.getElementById('estudio'),tis=$$('.ti');
+  function abanico(){
+    var r=estudio.getBoundingClientRect(),vh=w.innerHeight;if(r.bottom<0||r.top>vh)return;
+    var p=cl((r.top+r.height/2-vh/2)/vh,-1,1);
+    tis.forEach(function(t,i){t.style.transform='translate3d('+((i-2)*p*-26).toFixed(1)+'px,'+(Math.abs(i-2)*p*14).toFixed(1)+'px,0)';});
+  }
+
+  /* ---- cabecera blanca al bajar y sección activa ---- */
+  var act=-1,pend=false;
+  function marco(){
+    var vh=w.innerHeight,i=0;
+    secciones.forEach(function(s,k){if(s.getBoundingClientRect().top<=vh*.45)i=k;});
+    if(i===act)return;act=i;var id=secciones[i].id;
+    marcables.forEach(function(m){if(m.getAttribute('data-ir')===id)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current');});
+  }
+  function pide(){h.classList.toggle('bajado',w.scrollY>w.innerHeight*.82);marco();if(!pend&&fino&&!reducido){pend=true;requestAnimationFrame(function(){pend=false;abanico();});}}
+  w.addEventListener('scroll',pide,{passive:true});
+  pide();
+
+  /* ---- mapa: recorte propio y chinchetas ---- */
+  var vista=d.querySelector('.m-vista'),mImg=vista.querySelector('img');
+  function pins(){
+    var W=vista.clientWidth,H=vista.clientHeight;if(!W||!H)return;
+    var iw=1400,ih=1200,s=Math.max(W/iw,H/ih,.5),dw=iw*s,dh=ih*s;
+    var ox=cl(W*.5-.5602*dw,W-dw,0),oy=cl(H*.54-.5602*dh,H-dh,0);
+    mImg.style.width=dw.toFixed(1)+'px';mImg.style.height=dh.toFixed(1)+'px';mImg.style.left=ox.toFixed(1)+'px';mImg.style.top=oy.toFixed(1)+'px';
+    $$('.pin',vista).forEach(function(p){
+      var x=ox+parseFloat(p.getAttribute('data-x'))/100*dw,y=oy+parseFloat(p.getAttribute('data-y'))/100*dh;
+      p.style.left=cl(x,90,W-90).toFixed(1)+'px';p.style.top=cl(y,60,H-8).toFixed(1)+'px';
+    });
+  }
+  pins();
+  var tRes=null;
+  w.addEventListener('resize',function(){clearTimeout(tRes);tRes=setTimeout(function(){alto=w.innerHeight;pins();carruseles.forEach(function(c){c.recoloca();});pide();},120);});
+  if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){carruseles.forEach(function(c){c.recoloca();});});
+
+  /* ---- entrada: el logo en bloques que giran y encajan (como el arranque de Mojang Studios); luego la portada ---- */
+  if(h.classList.contains('entra')){
+    var fondo=d.querySelector('.p-fondo'),boton=d.querySelector('.p-boton'),ya=false,hecho=false,listo=0;
+    function arranca(){if(ya)return;ya=true;h.classList.add('arranca');}
+    function uno(){if(++listo>=2)arranca();}
+    var u=(getComputedStyle(fondo).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)||[])[1];
+    if(u){var im=new Image();im.onload=im.onerror=uno;im.src=u;if(im.complete)uno();}else uno();
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(uno);else uno();
+    setTimeout(arranca,700);
+    var recoge=function(){if(hecho)return;hecho=true;arranca();h.classList.remove('entra','arranca');};
+    boton.addEventListener('animationend',function(e){if(e.target===boton)recoge();});
+    setTimeout(recoge,6400);
+    /* si se baja (o el navegador recupera la posición al recargar) con la portada fuera de vista, la entrada no se ve: se quita del todo */
+    w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();if(w.scrollY>w.innerHeight*.6)recoge();w.removeEventListener('scroll',q);}},{passive:true});
+  }
+  w.__animOk=true;
+})();
+</script>
+</body>
+</html>
