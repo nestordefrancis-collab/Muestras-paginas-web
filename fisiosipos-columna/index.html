@@ -12,13 +12,14 @@ var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
 d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classList.remove('js','entra','arranca');}});})(document);
 </script>
-<!--s--><link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin><!--/s-->
+<!--s--><link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin><!--/s-->
 <style>
 /* FisioSipos · «Columna»
    Mezcla de dos webs reales de fisioterapia:
-   - Six Physio (Londres): cabecera crema con píldora de cita, portada a sangre con el titular serif y el óvalo a mano,
-     la ola burdeos con dos tarjetas (servicios y «Treatment Finder»), las cifras sobre amarillo con la foto en arco
-     y el pie burdeos. Tobias -> Fraunces; DM Sans, la suya.
+   - Six Physio (Londres): cabecera crema con píldora de cita, el titular serif con el óvalo a mano y las dos tarjetas
+     (servicios y «Treatment Finder»), las cifras sobre amarillo con la foto en arco y el pie burdeos.
+     Tobias -> Fraunces; DM Sans, la suya.
+   - Portada sin foto (elegida por el usuario, la A de tres): la columna de su rótulo en grande sobre berenjena.
    - Ten Health & Fitness: la rejilla de fotos redondeadas con rótulo de contorno en mayúsculas y la banda de opinión
      en amarillo con la tarjeta blanca de «por qué».
    Colores de su rótulo: berenjena #621058 y amarillo #F0E018, con crema #FFFBED. */
@@ -28,7 +29,7 @@ d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classLis
 :root{
   --beren:#621058;--beren-o:#4B0B43;--beren-s:#7A2A70;--crema:#FFFBED;--crema-o:#F6EEDA;--amarillo:#F0E018;--limon:#F2E85A;
   --tinta:#2A1626;--suave:#6B5866;--raya:#E6DCCB;--blanco:#FFFFFF;
-  --m:clamp(20px,5vw,72px);--cab:76px;--ola:150px;
+  --m:clamp(20px,5vw,72px);--cab:76px;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --curva:cubic-bezier(.2,.7,.2,1);
 }
@@ -90,14 +91,14 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 
 /* ===== 1 · Portada (Six Physio) ===== */
 .portada{height:100vh;height:100svh;min-height:600px;background:var(--beren);overflow:hidden;color:#fff}
-.p-foto{position:absolute;left:0;right:0;top:var(--cab);bottom:0;overflow:hidden;background:var(--beren)}
-.p-mueve{position:absolute;inset:0;will-change:transform}
-.p-mueve picture,.p-mueve img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:26% 38%}
-.p-foto::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(270deg,rgba(58,6,52,.86) 0%,rgba(58,6,52,.66) 34%,rgba(58,6,52,.18) 58%,rgba(58,6,52,0) 72%),linear-gradient(180deg,rgba(58,6,52,0) 55%,rgba(58,6,52,.45) 100%)}
-.vertebras{position:absolute;inset:0;z-index:2;pointer-events:none}
-.vb{position:absolute;left:0;right:0;overflow:hidden}
-.vb img{position:absolute;left:0;width:100%;object-fit:cover;object-position:26% 38%}
-.p-texto{position:absolute;z-index:5;right:var(--m);top:calc(var(--cab) + clamp(36px,8vh,96px));width:min(640px,47vw)}
+/* sin foto: la columna de su rótulo en grande, 19 vértebras en vectores */
+.p-halo{position:absolute;right:calc(var(--m) - 4vw);top:calc(var(--cab) + 4vh);width:min(46vw,680px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(122,42,112,.9),rgba(122,42,112,0));pointer-events:none}
+.p-col{position:absolute;z-index:2;right:clamp(60px,13vw,230px);top:calc(var(--cab) + 26px);bottom:26px;width:22vw;pointer-events:none}
+.p-col svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vt{fill:var(--crema);transform-box:fill-box;transform-origin:50% 50%}
+.p-pie{position:absolute;z-index:3;right:var(--m);bottom:34px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:rgba(255,251,237,.55);writing-mode:vertical-rl;transform:rotate(180deg)}
+.p-texto{position:absolute;z-index:5;left:var(--m);top:calc(var(--cab) + clamp(34px,9vh,110px));width:min(620px,50vw)}
+.p-texto .ojo{display:block;margin-bottom:18px;color:var(--amarillo)}
 .p-texto h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.5vw,84px);line-height:1.0;letter-spacing:-.025em}
 .lin{display:block;overflow:hidden;padding:.06em 0 .1em;margin:-.06em 0 -.1em}
 .ln{display:block}
@@ -107,8 +108,6 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 .p-texto p{font-size:clamp(16.5px,1.3vw,19px);line-height:1.55;max-width:31em;margin-top:clamp(18px,3vh,28px);color:rgba(255,255,255,.92)}
 .estrellas{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.9)}
 .estrellas b{color:var(--amarillo);letter-spacing:.12em;font-size:15px}
-.ola{position:absolute;left:0;right:0;bottom:0;height:var(--ola);z-index:4;pointer-events:none}
-.ola svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--beren)}
 .p-tarjetas{position:absolute;z-index:6;left:var(--m);bottom:28px;display:flex;gap:16px}
 .tj{position:relative;width:clamp(250px,21vw,310px);min-height:156px;border-radius:22px;padding:20px 22px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--beren-o);transition:transform .5s var(--curva),box-shadow .5s}
 .tj:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
@@ -121,7 +120,7 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 .tj .fl svg{width:16px;height:16px}
 
 /* ===== 2 · Equipo (Six «Better together», sobre amarillo) ===== */
-.equipo{background:var(--limon);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,90px);padding:calc(var(--cab) + 28px) var(--m) 44px}
+.equipo{background:var(--limon);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(88px,7vw,120px);padding:calc(var(--cab) + 28px) var(--m) 44px}
 .equipo .ojo{color:var(--beren)}
 .equipo h2{margin-top:16px;color:var(--beren-o)}
 .eq-p{font-size:clamp(16.5px,1.25vw,18.5px);max-width:32em;margin-top:22px}
@@ -268,34 +267,31 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 .resultado .botones{margin-top:22px}
 .otra{margin-top:16px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* ===== entrada: la espalda se alinea =====
-   La foto de portada sale en vértebras (bandas con hueco y esquinas redondas), torcidas en ese;
-   suben de abajo arriba, se enderezan y se cierran en la foto entera. Luego el titular y las tarjetas. */
-.entra .cab,.entra .p-texto .ln,.entra .p-texto p,.entra .estrellas,.entra .tj,.entra .p-foto::after{opacity:0}
-.entra .vertebras ~ picture,.entra .p-mueve>picture{opacity:0}
-.entra .vb{opacity:0;transform:translate3d(var(--dx),0,0);clip-path:inset(5px 2.5% 5px 2.5% round 16px)}
-.entra .p-mueve{transform:scale(1.07)}
-.arranca .vb{animation:alinea 1.25s cubic-bezier(.25,.85,.25,1) both;animation-delay:var(--dl)}
-@keyframes alinea{0%{opacity:0;transform:translate3d(var(--dx),18px,0)}30%{opacity:1}62%{clip-path:inset(5px 2.5% 5px 2.5% round 16px)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 0)}}
-.arranca .p-mueve{animation:asienta 2.2s cubic-bezier(.3,.7,.2,1) .2s both}
-@keyframes asienta{from{transform:scale(1.07)}to{transform:none}}
-.arranca .p-foto::after{animation:sube-o 1s ease 1.35s both}
+/* ===== entrada: las vértebras se apilan =====
+   Sin foto: las 19 vértebras de su rótulo caen una a una de abajo arriba y se asientan con un rebote,
+   como si se montara la espalda; después sube el titular y las tarjetas. */
+.entra .cab,.entra .p-texto .ojo,.entra .p-texto .ln,.entra .p-texto p,.entra .estrellas,.entra .tj,.entra .vt,.entra .p-halo,.entra .p-pie{opacity:0}
+.arranca .vt{animation:apila .8s cubic-bezier(.3,1.4,.45,1) var(--d) both}
+@keyframes apila{0%{opacity:0;transform:translate(var(--dx),-44px) rotate(var(--rr))}40%{opacity:1}100%{opacity:1;transform:none}}
+.arranca .p-halo{animation:sube-o 1.6s ease .1s both}
+.arranca .p-pie{animation:sube-o 1s ease 2.2s both}
+.arranca .p-texto .ojo{animation:sube .8s var(--curva) 1.15s both}
 .arranca .p-texto .ln{animation:linea 1s var(--curva) both}
-.arranca .p-texto .lin:nth-child(1) .ln{animation-delay:1.55s}
-.arranca .p-texto .lin:nth-child(2) .ln{animation-delay:1.67s}
-.entra .p-texto .ln{transform:translateY(105%)}
-@keyframes linea{from{opacity:1;transform:translateY(105%)}to{opacity:1;transform:none}}
-.arranca .p-texto p{animation:sube .9s var(--curva) 1.95s both}
-.arranca .estrellas{animation:sube .9s var(--curva) 2.05s both}
-.arranca .tj.t1{animation:sube-t .9s var(--curva) 2.1s both}
-.arranca .tj.t2{animation:sube-t .9s var(--curva) 2.22s both}
-.arranca .cab{animation:baja .8s var(--curva) 2.3s both}
+.arranca .p-texto .lin:nth-child(1) .ln{animation-delay:1.3s}
+.arranca .p-texto .lin:nth-child(2) .ln{animation-delay:1.42s}
+.entra .p-texto .ln{transform:translateY(120%)}
+@keyframes linea{from{opacity:1;transform:translateY(120%)}to{opacity:1;transform:none}}
+.arranca .p-texto p{animation:sube .9s var(--curva) 1.65s both}
+.arranca .estrellas{animation:sube .9s var(--curva) 1.75s both}
+.arranca .tj.t1{animation:sube-t .9s var(--curva) 1.85s both}
+.arranca .tj.t2{animation:sube-t .9s var(--curva) 1.97s both}
+.arranca .cab{animation:baja .8s var(--curva) 2s both}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sube-t{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @keyframes sube-o{from{opacity:0}to{opacity:1}}
 @keyframes baja{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 .entra .circ path{stroke-dashoffset:1;transition:none}
-.arranca .circ path{animation:traza 1.2s cubic-bezier(.6,.1,.3,1) 1.95s both}
+.arranca .circ path{animation:traza 1.2s cubic-bezier(.6,.1,.3,1) 1.75s both}
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.trazo path{stroke-dashoffset:0}}
 
@@ -308,17 +304,19 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 }
 /* ---------- móvil ---------- */
 @media (max-width:760px){
-  :root{--cab:64px;--ola:200px}
+  :root{--cab:64px}
   body{font-size:16px}
   .placa{padding:6px 9px;border-radius:9px}
   .placa svg{height:28px;width:81px}
   .cab .bt{min-height:40px;padding:0 15px;font-size:14px}
   .cab .bt.lleno .tx{display:none}
   .portada{min-height:560px}
-  .p-mueve img,.vb img{object-position:50% 30%}
-  .p-foto::after{background:linear-gradient(180deg,rgba(58,6,52,0) 22%,rgba(58,6,52,.62) 52%,rgba(58,6,52,.9) 76%)}
-  .p-texto{left:var(--m);right:var(--m);top:auto;bottom:calc(var(--ola) - 6px);width:auto}
-  .p-texto h1{font-size:clamp(40px,11.5vw,52px)}
+  .p-halo{right:-30vw;top:calc(var(--cab) - 4vh);width:110vw}
+  .p-col{right:12vw;top:calc(var(--cab) + 18px);bottom:auto;height:calc(100% - var(--cab) - 18px - 168px - 196px);width:40vw}
+  .p-pie{display:none}
+  .p-texto{left:var(--m);right:var(--m);top:auto;bottom:168px;width:auto}
+  .p-texto .ojo{font-size:11px;margin-bottom:10px}
+  .p-texto h1{font-size:clamp(38px,10.6vw,46px)}
   .p-texto p{display:none}
   .estrellas{margin-top:12px;font-size:13.5px}
   .p-tarjetas{left:var(--m);right:var(--m);bottom:18px;gap:10px}
@@ -389,6 +387,9 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
   .mi{font-size:clamp(32px,9.4vw,42px)}
 }
 @media (max-width:760px) and (max-height:700px){
+  .p-texto .ojo{display:none}
+  .p-texto h1{font-size:36px}
+  .p-col{height:calc(100% - var(--cab) - 18px - 168px - 150px)}
   .eq-p{font-size:14px;line-height:1.5}
   .cifras{margin-top:14px}
   .cifras b{font-size:28px}
@@ -433,20 +434,15 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 <main>
 <!-- 1 · Portada -->
 <section id="inicio" class="portada">
-  <div class="p-foto">
-    <div class="p-mueve">
-      <picture>
-        <source media="(max-width: 760px)" srcset="assets/img/portada-m.webp" width="900" height="1534">
-        <img class="p-img" src="assets/img/portada.webp" width="2600" height="1625" alt="Una esteticista de FisioSipos prepara a una clienta para una sesión de presoterapia" fetchpriority="high" decoding="async">
-      </picture>
-    </div>
-  </div>
+  <div class="p-halo" aria-hidden="true"></div>
+  <div class="p-col" aria-hidden="true"><svg viewBox="413.69 22.07 80.93 253.56" preserveAspectRatio="xMidYMid meet"><g class="vt" style="--d:1.140s;--dx:-10px;--rr:-14.4deg"><path transform="translate(450.99 34.53) rotate(-28.52)" d="M1.98 -5.00h3.53a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-3.53a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.42 -3.40C-3.48 -3.00 -6.50 0.50 -8.50 3.60C-6.90 5.00 -5.30 4.60 -4.50 3.80C-2.80 2.20 -0.42 1.80 -0.42 1.80Z"/></g><g class="vt" style="--d:1.085s;--dx:-2px;--rr:-12.0deg"><path transform="translate(454.16 47.5) rotate(0.57)" d="M1.94 -5.00h3.84a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-3.84a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.45 -3.40C-3.62 -3.00 -6.78 0.50 -8.78 3.60C-7.18 5.00 -5.58 4.60 -4.78 3.80C-2.91 2.20 -0.45 1.80 -0.45 1.80Z"/></g><g class="vt" style="--d:1.030s;--dx:6px;--rr:-9.6deg"><path transform="translate(451.67 60.71) rotate(18.1)" d="M1.90 -5.00h4.28a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-4.28a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.50 -3.40C-3.80 -3.00 -7.17 0.50 -9.17 3.60C-7.57 5.00 -5.97 4.60 -5.17 3.80C-3.07 2.20 -0.50 1.80 -0.50 1.80Z"/></g><g class="vt" style="--d:0.975s;--dx:-8px;--rr:-7.2deg"><path transform="translate(446.59 73.21) rotate(24.69)" d="M1.84 -5.00h4.78a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-4.78a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.55 -3.40C-4.02 -3.00 -7.62 0.50 -9.62 3.60C-8.02 5.00 -6.42 4.60 -5.62 3.80C-3.25 2.20 -0.55 1.80 -0.55 1.80Z"/></g><g class="vt" style="--d:0.920s;--dx:0px;--rr:-4.8deg"><path transform="translate(440.87 85.44) rotate(24.72)" d="M1.78 -5.00h5.32a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-5.32a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.61 -3.40C-4.25 -3.00 -8.10 0.50 -10.10 3.60C-8.50 5.00 -6.90 4.60 -6.10 3.80C-3.44 2.20 -0.61 1.80 -0.61 1.80Z"/></g><g class="vt" style="--d:0.865s;--dx:8px;--rr:-2.4deg"><path transform="translate(435.6 97.87) rotate(20.71)" d="M1.72 -5.00h5.90a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-5.90a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.67 -3.40C-4.50 -3.00 -8.62 0.50 -10.62 3.60C-9.02 5.00 -7.42 4.60 -6.62 3.80C-3.65 2.20 -0.67 1.80 -0.67 1.80Z"/></g><g class="vt" style="--d:0.810s;--dx:-6px;--rr:0.0deg"><path transform="translate(431.68 110.77) rotate(12.92)" d="M1.66 -5.00h6.50a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-6.50a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.74 -3.40C-4.76 -3.00 -9.16 0.50 -11.16 3.60C-9.56 5.00 -7.96 4.60 -7.16 3.80C-3.86 2.20 -0.74 1.80 -0.74 1.80Z"/></g><g class="vt" style="--d:0.755s;--dx:2px;--rr:2.4deg"><path transform="translate(429.88 124.13) rotate(2.09)" d="M1.59 -5.00h7.14a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-7.14a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.81 -3.40C-5.03 -3.00 -9.72 0.50 -11.72 3.60C-10.12 5.00 -8.52 4.60 -7.72 3.80C-4.09 2.20 -0.81 1.80 -0.81 1.80Z"/></g><g class="vt" style="--d:0.700s;--dx:10px;--rr:4.8deg"><path transform="translate(430.59 137.59) rotate(-8.23)" d="M1.52 -5.00h7.79a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-7.79a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.88 -3.40C-5.31 -3.00 -10.31 0.50 -12.31 3.60C-10.71 5.00 -9.11 4.60 -8.31 3.80C-4.32 2.20 -0.88 1.80 -0.88 1.80Z"/></g><g class="vt" style="--d:0.645s;--dx:-4px;--rr:7.2deg"><path transform="translate(433.6 150.74) rotate(-16.96)" d="M1.45 -5.00h8.47a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-8.47a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.95 -3.40C-5.60 -3.00 -10.91 0.50 -12.91 3.60C-11.31 5.00 -9.71 4.60 -8.91 3.80C-4.57 2.20 -0.95 1.80 -0.95 1.80Z"/></g><g class="vt" style="--d:0.590s;--dx:4px;--rr:9.6deg"><path transform="translate(438.3 163.39) rotate(-23.2)" d="M1.37 -5.00h9.17a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-9.17a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.02 -3.40C-5.90 -3.00 -11.54 0.50 -13.54 3.60C-11.94 5.00 -10.34 4.60 -9.54 3.80C-4.81 2.20 -1.02 1.80 -1.02 1.80Z"/></g><g class="vt" style="--d:0.535s;--dx:-10px;--rr:12.0deg"><path transform="translate(444.02 175.62) rotate(-26.56)" d="M1.30 -5.00h9.88a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-9.88a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.10 -3.40C-6.20 -3.00 -12.17 0.50 -14.17 3.60C-12.57 5.00 -10.97 4.60 -10.17 3.80C-5.07 2.20 -1.10 1.80 -1.10 1.80Z"/></g><g class="vt" style="--d:0.480s;--dx:-2px;--rr:14.4deg"><path transform="translate(450.22 187.61) rotate(-27.73)" d="M1.22 -5.00h10.61a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-10.61a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.18 -3.40C-6.52 -3.00 -12.83 0.50 -14.83 3.60C-13.23 5.00 -11.63 4.60 -10.83 3.80C-5.33 2.20 -1.18 1.80 -1.18 1.80Z"/></g><g class="vt" style="--d:0.425s;--dx:6px;--rr:-14.4deg"><path transform="translate(456.43 199.59) rotate(-26.77)" d="M1.14 -5.00h11.36a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-11.36a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.26 -3.40C-6.84 -3.00 -13.49 0.50 -15.49 3.60C-13.89 5.00 -12.29 4.60 -11.49 3.80C-5.60 2.20 -1.26 1.80 -1.26 1.80Z"/></g><g class="vt" style="--d:0.370s;--dx:-8px;--rr:-12.0deg"><path transform="translate(462.22 211.79) rotate(-23.71)" d="M1.06 -5.00h12.12a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-12.12a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.34 -3.40C-7.16 -3.00 -14.17 0.50 -16.17 3.60C-14.57 5.00 -12.97 4.60 -12.17 3.80C-5.87 2.20 -1.34 1.80 -1.34 1.80Z"/></g><g class="vt" style="--d:0.315s;--dx:0px;--rr:-9.6deg"><path transform="translate(467.07 224.38) rotate(-18.08)" d="M0.97 -5.00h12.89a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-12.89a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.42 -3.40C-7.49 -3.00 -14.86 0.50 -16.86 3.60C-15.26 5.00 -13.66 4.60 -12.86 3.80C-6.14 2.20 -1.42 1.80 -1.42 1.80Z"/></g><g class="vt" style="--d:0.260s;--dx:8px;--rr:-7.2deg"><path transform="translate(470.44 237.44) rotate(-10.39)" d="M0.89 -5.00h13.68a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-13.68a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.51 -3.40C-7.83 -3.00 -15.56 0.50 -17.56 3.60C-15.96 5.00 -14.36 4.60 -13.56 3.80C-6.43 2.20 -1.51 1.80 -1.51 1.80Z"/></g><g class="vt" style="--d:0.205s;--dx:-6px;--rr:-4.8deg"><path transform="translate(471.83 250.86) rotate(-1.64)" d="M0.80 -5.00h14.48a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-14.48a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.59 -3.40C-8.17 -3.00 -16.28 0.50 -18.28 3.60C-16.68 5.00 -15.08 4.60 -14.28 3.80C-6.71 2.20 -1.59 1.80 -1.59 1.80Z"/></g><g class="vt" style="--d:0.150s;--dx:2px;--rr:-2.4deg"><path transform="translate(471.14 264.33) rotate(7.06)" d="M0.72 -5.00h15.29a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-15.29a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.68 -3.40C-8.52 -3.00 -17.00 0.50 -19.00 3.60C-17.40 5.00 -15.80 4.60 -15.00 3.80C-7.00 2.20 -1.68 1.80 -1.68 1.80Z"/></g></svg></div>
+  <span class="p-pie" aria-hidden="true">La columna de nuestro rótulo</span>
   <div class="p-texto">
+    <span class="ojo">Fisioterapia y estética · Villaverde Alto</span>
     <h1><span class="lin"><span class="ln">Te cuidamos</span></span><span class="lin"><span class="ln"><span class="circ">de pies a cabeza<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M42 78C20 52 70 18 190 12c118-6 196 16 198 46 2 34-96 54-206 52C82 108 6 92 14 62 22 36 104 20 214 18"/></svg></span></span></span></h1>
     <p>Fisioterapia, osteopatía, pilates, estética, nutrición y psicología en Villaverde Alto. Antes de tratarte, estudiamos tu caso con calma.</p>
     <div class="estrellas"><b aria-hidden="true">★★★★★</b><span>4,9 en Google · 77 opiniones</span></div>
   </div>
-  <div class="ola" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M0 64C180 18 330 8 520 40s330 86 520 70c160-14 270-60 400-82V150H0Z"/></svg></div>
   <div class="p-tarjetas">
     <button class="tj t1" type="button" data-ir="tratamientos"><span class="ojo">Tratamientos</span><strong>Ver todo lo que hacemos<span class="fl"><svg aria-hidden="true"><use href="#flecha"/></svg></span></strong></button>
     <button class="tj t2 abre-guia" type="button"><span class="ojo">¿Qué te pasa? · 1 min</span><strong>Te decimos a quién ver<span class="fl"><svg aria-hidden="true"><use href="#flecha"/></svg></span></strong></button>
@@ -802,30 +798,14 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
   var tRes=null;
   w.addEventListener('resize',function(){clearTimeout(tRes);tRes=setTimeout(pins,120);pide();});
 
-  /* ---- entrada: la espalda se alinea ---- */
+  /* ---- entrada: las vértebras se apilan (solo CSS; aquí se espera a las letras y se recoge) ---- */
   if(h.classList.contains('entra')){
-    var hero=d.querySelector('.p-img'),mueve=d.querySelector('.p-mueve'),ya=false,listo=0,cont=null;
-    function montaVertebras(){
-      var N=mqM.matches?7:8,src=hero.currentSrc||hero.src;
-      cont=d.createElement('div');cont.className='vertebras';
-      for(var i=0;i<N;i++){
-        var vb=d.createElement('div'),im=d.createElement('img');vb.className='vb';
-        vb.style.top=(i*100/N).toFixed(4)+'%';vb.style.height=(100/N+.02).toFixed(4)+'%';
-        var u=i/(N-1),dx=Math.sin(u*Math.PI*2)*(mqM.matches?7:5.6);
-        vb.style.setProperty('--dx',dx.toFixed(2)+'vw');
-        vb.style.setProperty('--dl',((N-1-i)*75+60)+'ms');
-        im.src=src;im.alt='';im.style.top=(-i*100)+'%';im.style.height=(N*100)+'%';
-        vb.appendChild(im);cont.appendChild(vb);
-      }
-      mueve.appendChild(cont);
-    }
-    function arranca(){if(ya)return;ya=true;montaVertebras();requestAnimationFrame(function(){h.classList.add('arranca');});}
-    function uno(){if(++listo>=2)arranca();}
-    if(hero.complete)uno();else{hero.addEventListener('load',uno,{once:true});hero.addEventListener('error',uno,{once:true});}
-    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(uno);else uno();
+    var ya=false;
+    function arranca(){if(ya)return;ya=true;requestAnimationFrame(function(){h.classList.add('arranca');});}
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(arranca);else arranca();
     setTimeout(arranca,700);
     var hecho=false;
-    var recoge=function(){if(hecho)return;hecho=true;h.classList.remove('entra','arranca');if(cont&&cont.parentNode)cont.parentNode.removeChild(cont);};
+    var recoge=function(){if(hecho)return;hecho=true;h.classList.remove('entra','arranca');};
     var cab=d.querySelector('.cab');
     cab.addEventListener('animationend',function(e){if(e.target===cab)recoge();});
     setTimeout(recoge,5200);
