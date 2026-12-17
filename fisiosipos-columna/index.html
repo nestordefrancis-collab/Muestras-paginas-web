@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FisioSipos · Fisioterapia, estética, nutrición y psicología en Villaverde Alto</title>
+<meta name="description" content="Clínica de fisioterapia, osteopatía, pilates, estética, nutrición y psicología en Villaverde Alto (Madrid). Pide cita en el 91 505 02 88.">
+<meta name="theme-color" content="#621058">
+<script>
+(function(d){var h=d.documentElement;h.classList.add('js');
+var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
+d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classList.remove('js','entra','arranca');}});})(document);
+</script>
+<!--s--><link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)"><link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin><!--/s-->
+<style>
+/* FisioSipos · «Columna»
+   Mezcla de dos webs reales de fisioterapia:
+   - Six Physio (Londres): cabecera crema con píldora de cita, portada a sangre con el titular serif y el óvalo a mano,
+     la ola burdeos con dos tarjetas (servicios y «Treatment Finder»), las cifras sobre amarillo con la foto en arco
+     y el pie burdeos. Tobias -> Fraunces; DM Sans, la suya.
+   - Ten Health & Fitness: la rejilla de fotos redondeadas con rótulo de contorno en mayúsculas y la banda de opinión
+     en amarillo con la tarjeta blanca de «por qué».
+   Colores de su rótulo: berenjena #621058 y amarillo #F0E018, con crema #FFFBED. */
+@font-face{font-family:"Fraunces";src:url(assets/fonts/fraunces.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(assets/fonts/fraunces-it.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dmsans.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  --beren:#621058;--beren-o:#4B0B43;--beren-s:#7A2A70;--crema:#FFFBED;--crema-o:#F6EEDA;--amarillo:#F0E018;--limon:#F2E85A;
+  --tinta:#2A1626;--suave:#6B5866;--raya:#E6DCCB;--blanco:#FFFFFF;
+  --m:clamp(20px,5vw,72px);--cab:76px;--ola:150px;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --curva:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--beren);-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16.5px;line-height:1.6;color:var(--tinta);background:var(--crema);overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.ocu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- botones ---------- */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;line-height:1.2;transition:background-color .3s,color .3s,border-color .3s,transform .3s var(--curva)}
+.bt .ico{width:17px;height:17px;flex:none}
+.bt.lleno{background:var(--beren);color:var(--crema)}
+.bt.lleno:hover{background:var(--beren-o)}
+.bt.amar{background:var(--amarillo);color:var(--beren-o)}
+.bt.amar:hover{background:#FFF06A}
+.bt.borde{border:1.5px solid currentColor}
+.bt.borde:hover{background:var(--tinta);color:var(--crema);border-color:var(--tinta)}
+.bt.borde.claro:hover{background:var(--crema);color:var(--beren);border-color:var(--crema)}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.ojo{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.6vw,56px);line-height:1.04;letter-spacing:-.022em}
+.sub{position:relative;display:inline-block;white-space:nowrap}
+.sub svg{position:absolute;left:-2%;width:104%;bottom:-.2em;height:.36em;overflow:visible}
+.sub path,.circ path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.trazo path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,.1,.3,1) .35s}
+.trazo.visto path{stroke-dashoffset:0}
+html:not(.js) .trazo path{stroke-dashoffset:0}
+
+/* ---------- logo: su rótulo, en vectores ---------- */
+.placa{display:inline-flex;align-items:center;justify-content:center;background:var(--beren);border-radius:10px;padding:7px 11px}
+.placa svg{display:block;height:34px;width:98px;--c1:var(--amarillo);--c2:#fff}
+
+/* ---------- cabecera crema, como Six ---------- */
+.cab{position:fixed;left:0;right:0;top:0;z-index:40;height:var(--cab);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--m);background:var(--crema);color:var(--tinta);transition:box-shadow .4s,height .4s var(--curva)}
+.cab .nav{display:flex;gap:clamp(16px,2.2vw,34px);font-size:15px;font-weight:500}
+.cab .nav button{position:relative;padding:6px 0}
+.cab .nav button::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--curva)}
+.cab .nav button:hover::after,.cab .nav button[aria-current="true"]::after{transform:none}
+.acciones{display:flex;align-items:center;gap:10px}
+.cab .bt{min-height:44px;padding:0 20px;font-size:14.5px}
+.b-menu i{display:grid;gap:4px;width:15px}
+.b-menu i::before,.b-menu i::after,.b-menu i b{content:"";display:block;height:1.5px;background:currentColor}
+.baja .cab{box-shadow:0 1px 0 rgba(42,22,38,.08),0 10px 30px -18px rgba(42,22,38,.35)}
+
+/* ---------- secciones ---------- */
+main>section{position:relative;min-height:100vh;min-height:100svh}
+.rev{transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.rev[style*="--i"]{transition-delay:calc(var(--i) * .1s)}
+.js .rev.pre{opacity:0;transform:translateY(14px)}
+.marco{overflow:hidden;background-color:var(--crema-o);background-image:var(--ph);background-position:center;background-size:cover}
+.marco img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.foto-rev .marco img,.foto-rev.marco img{transition:transform 1.6s var(--curva),opacity 1s ease}
+.js .foto-rev.pre .marco img,.js .foto-rev.pre.marco img{opacity:0;transform:scale(1.05)}
+
+/* ===== 1 · Portada (Six Physio) ===== */
+.portada{height:100vh;height:100svh;min-height:600px;background:var(--beren);overflow:hidden;color:#fff}
+.p-foto{position:absolute;left:0;right:0;top:var(--cab);bottom:0;overflow:hidden;background:var(--beren)}
+.p-mueve{position:absolute;inset:0;will-change:transform}
+.p-mueve picture,.p-mueve img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:26% 38%}
+.p-foto::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(270deg,rgba(58,6,52,.86) 0%,rgba(58,6,52,.66) 34%,rgba(58,6,52,.18) 58%,rgba(58,6,52,0) 72%),linear-gradient(180deg,rgba(58,6,52,0) 55%,rgba(58,6,52,.45) 100%)}
+.vertebras{position:absolute;inset:0;z-index:2;pointer-events:none}
+.vb{position:absolute;left:0;right:0;overflow:hidden}
+.vb img{position:absolute;left:0;width:100%;object-fit:cover;object-position:26% 38%}
+.p-texto{position:absolute;z-index:5;right:var(--m);top:calc(var(--cab) + clamp(36px,8vh,96px));width:min(640px,47vw)}
+.p-texto h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.5vw,84px);line-height:1.0;letter-spacing:-.025em}
+.lin{display:block;overflow:hidden;padding:.06em 0 .1em;margin:-.06em 0 -.1em}
+.ln{display:block}
+.circ{position:relative;display:inline-block;color:#fff}
+.circ svg{position:absolute;left:-6%;top:-14%;width:112%;height:132%;overflow:visible;color:var(--amarillo)}
+.circ path{stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:0}
+.p-texto p{font-size:clamp(16.5px,1.3vw,19px);line-height:1.55;max-width:31em;margin-top:clamp(18px,3vh,28px);color:rgba(255,255,255,.92)}
+.estrellas{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:14.5px;color:rgba(255,255,255,.9)}
+.estrellas b{color:var(--amarillo);letter-spacing:.12em;font-size:15px}
+.ola{position:absolute;left:0;right:0;bottom:0;height:var(--ola);z-index:4;pointer-events:none}
+.ola svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--beren)}
+.p-tarjetas{position:absolute;z-index:6;left:var(--m);bottom:28px;display:flex;gap:16px}
+.tj{position:relative;width:clamp(250px,21vw,310px);min-height:156px;border-radius:22px;padding:20px 22px 20px;display:flex;flex-direction:column;justify-content:space-between;color:var(--beren-o);transition:transform .5s var(--curva),box-shadow .5s}
+.tj:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.tj.t1{background:var(--amarillo)}
+.tj.t2{background:var(--crema)}
+.tj .ojo{font-size:11.5px;opacity:.78}
+.tj strong{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.75vw,27px);line-height:1.12;letter-spacing:-.015em}
+.tj .fl{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--beren);color:var(--crema);transition:transform .4s var(--curva)}
+.tj:hover .fl{transform:translateX(4px)}
+.tj .fl svg{width:16px;height:16px}
+
+/* ===== 2 · Equipo (Six «Better together», sobre amarillo) ===== */
+.equipo{background:var(--limon);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(30px,5vw,90px);padding:calc(var(--cab) + 28px) var(--m) 44px}
+.equipo .ojo{color:var(--beren)}
+.equipo h2{margin-top:16px;color:var(--beren-o)}
+.eq-p{font-size:clamp(16.5px,1.25vw,18.5px);max-width:32em;margin-top:22px}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(28px,5vh,48px);max-width:620px}
+.cifras div{border-top:1.5px solid var(--beren-o);padding-top:14px}
+.cifras b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,3.8vw,60px);line-height:1;letter-spacing:-.03em;color:var(--beren-o)}
+.cifras span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--tinta)}
+.eq-foto{position:relative;justify-self:center;width:min(100%,500px);width:min(100%,calc((100svh - var(--cab) - 150px) * .8),500px)}
+.arco{aspect-ratio:4/5;border-radius:999px 999px 26px 26px}
+.caras{position:absolute;left:-64px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.cara{display:flex;align-items:center;gap:12px}
+.cara .redondo{width:clamp(84px,7.4vw,112px);height:clamp(84px,7.4vw,112px);border-radius:50%;border:4px solid var(--limon);background:var(--crema-o) var(--ph) center/cover;overflow:hidden;transition:transform .5s var(--curva),border-color .3s,box-shadow .4s}
+.cara .redondo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.cara .nom{font-size:12.5px;font-weight:600;letter-spacing:.02em;background:var(--crema);color:var(--beren-o);border-radius:999px;padding:6px 12px;opacity:0;transform:translateX(-6px);transition:opacity .35s,transform .45s var(--curva);white-space:nowrap}
+.cara:hover .redondo,.cara[aria-pressed="true"] .redondo{transform:scale(1.06);border-color:var(--beren)}
+.cara:hover .nom,.cara[aria-pressed="true"] .nom{opacity:1;transform:none}
+.eq-pie{margin-top:16px;min-height:3.2em;font-size:15px;line-height:1.45}
+.eq-pie b{display:block;font-family:var(--serif);font-weight:400;font-size:21px;color:var(--beren-o)}
+
+/* ===== 3 · Tratamientos (Ten: fotos redondeadas con rótulo de contorno) ===== */
+.serv{background:var(--crema);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--cab) + 26px) var(--m) 40px;--tile:min(236px,28vh)}
+.s-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.s-cab h2{color:var(--beren-o)}
+.s-cab p{max-width:30em;font-size:16px;color:var(--suave)}
+.s-rejilla{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(22px,4vh,40px);width:min(100%,calc(var(--tile) * 5 + 96px))}
+.sv{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.sv .marco{width:100%;aspect-ratio:4/5;border-radius:20px;transition:box-shadow .5s,transform .5s var(--curva)}
+.sv .marco img{transition:transform 1.2s var(--curva),opacity 1s ease}
+.sv:hover .marco img{transform:scale(1.05)}
+.pill{display:inline-flex;align-items:center;min-height:34px;padding:0 15px;border:1.5px solid var(--tinta);border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.15;transition:background-color .3s,color .3s,border-color .3s}
+.sv:hover .pill{border-color:var(--beren);color:var(--beren)}
+.sv[aria-pressed="true"] .pill{background:var(--beren);border-color:var(--beren);color:var(--crema)}
+.sv[aria-pressed="true"] .marco{box-shadow:0 0 0 3px var(--crema),0 0 0 5.5px var(--beren)}
+.s-detalle{margin-top:clamp(20px,3.4vh,32px);border:1.5px solid var(--raya);border-radius:22px;background:#fff;padding:clamp(20px,2.6vh,28px) clamp(22px,2.4vw,34px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:20px 40px;align-items:center;width:min(100%,calc(var(--tile) * 5 + 96px))}
+.s-detalle h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.2vw,34px);line-height:1.08;letter-spacing:-.018em;color:var(--beren-o)}
+.s-detalle .d-p{font-size:15px;color:var(--suave);margin-top:8px}
+.d-lista{display:flex;flex-wrap:wrap;gap:8px}
+.d-lista li{font-size:14px;background:var(--crema);border-radius:999px;padding:6px 13px}
+.s-detalle .botones{flex-direction:column;align-items:stretch}
+.s-detalle .bt{min-height:46px}
+.d-cambia{animation:aparece .55s var(--curva) both}
+@keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== 4 · Opiniones (Ten: banda amarilla + tarjeta blanca) ===== */
+.opi{background:var(--crema-o);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--cab) + 26px) var(--m) 44px}
+.o-cab{display:flex;gap:14px 28px;align-items:center;flex-wrap:wrap}
+.o-cab .ojo{color:var(--beren)}
+.o-cab .rayita{width:44px;height:1.5px;background:var(--beren)}
+.o-cuerpo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,2vw,28px);margin-top:clamp(20px,3.5vh,34px);align-items:stretch}
+.o-banda{background:var(--amarillo);color:var(--beren-o);border-radius:30px;padding:clamp(28px,5vh,54px) clamp(26px,3.6vw,56px);display:grid;grid-template-rows:auto 1fr auto;min-height:min(56vh,480px)}
+.o-banda .nota{display:flex;align-items:baseline;gap:14px;font-size:14.5px;font-weight:500}
+.o-banda .nota b{font-family:var(--serif);font-weight:400;font-size:48px;line-height:1;letter-spacing:-.03em}
+.o-ventana{overflow:hidden;align-self:center;margin:22px 0}
+.o-tira{display:flex;will-change:transform}
+.o-tira li{flex:0 0 100%;padding-right:20px}
+.o-tira blockquote{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.25vw,34px);line-height:1.22;letter-spacing:-.015em}
+.o-tira cite{display:flex;align-items:center;gap:12px;margin-top:20px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.o-tira cite::before{content:"";width:28px;height:1.5px;background:currentColor}
+.o-pie{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.o-ctl{display:flex;gap:8px}
+.o-ctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--beren-o);display:grid;place-items:center;transition:background-color .3s,color .3s}
+.o-ctl button:hover{background:var(--beren-o);color:var(--amarillo)}
+.o-ctl svg{width:16px;height:16px}
+.o-num{font-size:13px;font-weight:600;letter-spacing:.1em}
+.o-card{background:#fff;border:1.5px solid var(--tinta);border-radius:30px;padding:clamp(26px,4vh,42px) clamp(24px,2.6vw,40px);display:flex;flex-direction:column}
+.o-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.1vw,32px);line-height:1.1;letter-spacing:-.018em;color:var(--beren-o)}
+.razones{counter-reset:r;margin-top:clamp(14px,2.6vh,24px);display:grid;gap:0}
+.razones li{counter-increment:r;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:clamp(10px,1.7vh,15px) 0;border-top:1px solid var(--raya);font-size:15px;line-height:1.45}
+.razones li::before{content:"0" counter(r);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--beren);padding-top:2px}
+.razones b{display:block;font-weight:600;color:var(--tinta)}
+.razones span{color:var(--suave)}
+
+/* ===== 5 · Cómo llegar y pie (Six, en berenjena) ===== */
+.llegar{background:var(--beren);color:var(--crema);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:1fr auto;gap:0 clamp(30px,4.5vw,80px);padding:calc(var(--cab) + 26px) var(--m) 0}
+.ll-texto{align-self:center;padding-bottom:24px}
+.ll-texto .ojo{color:var(--amarillo)}
+.ll-texto h2{margin-top:14px}
+.ll-texto .sub svg{color:var(--amarillo)}
+.dir{margin-top:20px;font-size:17px;line-height:1.5}
+.medios{margin-top:20px;display:grid;gap:10px}
+.medios li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;font-size:15px;line-height:1.4}
+.medios .ins{height:30px;border-radius:999px;border:1.5px solid rgba(255,251,237,.5);display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.04em}
+.medios small{display:block;color:rgba(255,251,237,.68);font-size:13.5px}
+.horas{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:15px}
+.horas b{font-weight:600;color:var(--amarillo)}
+.ll-texto .botones{margin-top:24px}
+.ll-mapa{position:relative;align-self:center;height:min(64vh,600px);margin-bottom:24px}
+.ll-marco{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#EDE7DC}
+.ll-marco img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.ll-marco a{display:block;width:100%;height:100%;border-radius:inherit}
+.pin{position:absolute;z-index:2;display:none;pointer-events:none}
+.js .pin{display:block}
+.pin.casa{transform:translate(-50%,-100%)}
+.pin.casa .gota{display:block;width:46px;height:56px;filter:drop-shadow(0 8px 10px rgba(40,6,36,.35))}
+.pin.casa .eti{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;background:var(--beren-o);color:var(--crema);font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px}
+.pin.est{transform:translate(-50%,-50%)}
+.pin.est i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--beren)}
+.pin.est .eti{position:absolute;left:24px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--tinta);font-size:12.5px;font-weight:600;border-radius:999px;padding:4px 11px;box-shadow:0 4px 14px -6px rgba(0,0,0,.35)}
+.pin.est.izq .eti{left:auto;right:24px}
+.pin.fuera i{background:var(--amarillo)}
+.osm{position:absolute;right:16px;bottom:12px;z-index:2;font-size:11px;color:var(--tinta);background:rgba(255,255,255,.82);border-radius:6px;padding:2px 7px;pointer-events:none}
+.pie{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px 30px;flex-wrap:wrap;border-top:1px solid rgba(255,251,237,.16);padding:18px 0 22px;font-size:13.5px;color:rgba(255,251,237,.72)}
+.pie .placa{background:none;padding:0}
+.pie .placa svg{height:30px;width:87px}
+.pie nav{display:flex;gap:20px;flex-wrap:wrap}
+.pie nav button,.pie nav a{text-decoration:none;color:rgba(255,251,237,.85)}
+.pie nav button:hover,.pie nav a:hover{color:var(--amarillo)}
+
+/* ---------- menú ---------- */
+.menu{position:fixed;inset:0;z-index:60;background:var(--beren);color:var(--crema);visibility:hidden;opacity:0;transition:opacity .45s,visibility 0s .45s;display:grid;grid-template-rows:auto 1fr}
+.abierto .menu{visibility:visible;opacity:1;transition:opacity .45s}
+.menu-cab{display:flex;justify-content:space-between;align-items:center;height:var(--cab);padding:0 var(--m)}
+.menu-cab .placa{padding:0;background:none}
+.menu-cab .bt{min-height:44px;padding:0 20px;font-size:14.5px}
+.menu-cuerpo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--m);align-items:center;padding:0 var(--m) 6vh}
+.mi{display:flex;align-items:baseline;gap:20px;padding:5px 0;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,64px);line-height:1.1;letter-spacing:-.02em;color:var(--crema);opacity:0;transform:translateY(12px);transition:color .3s,opacity .5s,transform .5s var(--curva)}
+.mi small{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.12em;color:rgba(255,251,237,.55);min-width:22px}
+.abierto .mi{opacity:1;transform:none;transition:color .3s,opacity .5s calc(.12s + var(--i) * .06s),transform .6s var(--curva) calc(.12s + var(--i) * .06s)}
+.mi:hover,.mi[aria-current="true"]{color:var(--amarillo)}
+.menu-datos{font-size:15.5px;line-height:1.6;color:rgba(255,251,237,.82)}
+.menu-datos .ojo{color:var(--amarillo);display:block;margin:22px 0 6px}
+.menu-datos .ojo:first-child{margin-top:0}
+.menu-datos .botones{margin-top:24px}
+
+/* ---------- ficha del teléfono y orientador ---------- */
+.ficha,.guia{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(40,6,36,.62);padding:20px}
+.ficha.ver,.guia.ver{display:flex}
+.caja-f{position:relative;width:min(440px,100%);background:var(--crema);color:var(--tinta);border-radius:26px;padding:34px 32px 30px;animation:aparece .4s var(--curva) both}
+.caja-f .num-f{font-family:var(--serif);font-size:42px;letter-spacing:-.01em;line-height:1;margin:10px 0 12px;color:var(--beren-o)}
+.caja-f p{font-size:14.5px;color:var(--suave)}
+.caja-f .botones{margin-top:22px}
+.cerrar-f{position:absolute;right:14px;top:12px;padding:6px 10px;font-size:13px;font-weight:600;border-radius:999px}
+.cerrar-f:hover{background:var(--crema-o)}
+.guia .caja-f{width:min(620px,100%);padding:34px clamp(22px,4vw,40px) 32px}
+.guia h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.08;letter-spacing:-.02em;color:var(--beren-o);margin-top:6px}
+.guia .ojo{color:var(--beren)}
+.opciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.opciones button{border:1.5px solid var(--tinta);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500;transition:background-color .25s,color .25s,border-color .25s}
+.opciones button:hover{background:var(--beren);border-color:var(--beren);color:var(--crema)}
+.resultado{margin-top:6px}
+.resultado .r-area{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);line-height:1.05;color:var(--beren-o);margin:8px 0 10px}
+.resultado p{font-size:15.5px;color:var(--tinta)}
+.resultado .r-quien{margin-top:10px;color:var(--suave)}
+.resultado .botones{margin-top:22px}
+.otra{margin-top:16px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== entrada: la espalda se alinea =====
+   La foto de portada sale en vértebras (bandas con hueco y esquinas redondas), torcidas en ese;
+   suben de abajo arriba, se enderezan y se cierran en la foto entera. Luego el titular y las tarjetas. */
+.entra .cab,.entra .p-texto .ln,.entra .p-texto p,.entra .estrellas,.entra .tj,.entra .p-foto::after{opacity:0}
+.entra .vertebras ~ picture,.entra .p-mueve>picture{opacity:0}
+.entra .vb{opacity:0;transform:translate3d(var(--dx),0,0);clip-path:inset(5px 2.5% 5px 2.5% round 16px)}
+.entra .p-mueve{transform:scale(1.07)}
+.arranca .vb{animation:alinea 1.25s cubic-bezier(.25,.85,.25,1) both;animation-delay:var(--dl)}
+@keyframes alinea{0%{opacity:0;transform:translate3d(var(--dx),18px,0)}30%{opacity:1}62%{clip-path:inset(5px 2.5% 5px 2.5% round 16px)}100%{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 0)}}
+.arranca .p-mueve{animation:asienta 2.2s cubic-bezier(.3,.7,.2,1) .2s both}
+@keyframes asienta{from{transform:scale(1.07)}to{transform:none}}
+.arranca .p-foto::after{animation:sube-o 1s ease 1.35s both}
+.arranca .p-texto .ln{animation:linea 1s var(--curva) both}
+.arranca .p-texto .lin:nth-child(1) .ln{animation-delay:1.55s}
+.arranca .p-texto .lin:nth-child(2) .ln{animation-delay:1.67s}
+.entra .p-texto .ln{transform:translateY(105%)}
+@keyframes linea{from{opacity:1;transform:translateY(105%)}to{opacity:1;transform:none}}
+.arranca .p-texto p{animation:sube .9s var(--curva) 1.95s both}
+.arranca .estrellas{animation:sube .9s var(--curva) 2.05s both}
+.arranca .tj.t1{animation:sube-t .9s var(--curva) 2.1s both}
+.arranca .tj.t2{animation:sube-t .9s var(--curva) 2.22s both}
+.arranca .cab{animation:baja .8s var(--curva) 2.3s both}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sube-t{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes sube-o{from{opacity:0}to{opacity:1}}
+@keyframes baja{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+.entra .circ path{stroke-dashoffset:1;transition:none}
+.arranca .circ path{animation:traza 1.2s cubic-bezier(.6,.1,.3,1) 1.95s both}
+@keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.trazo path{stroke-dashoffset:0}}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .cab .nav{display:none}
+  .equipo{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+  .s-detalle{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .s-detalle .botones{grid-column:1/-1;flex-direction:row}
+}
+/* ---------- móvil ---------- */
+@media (max-width:760px){
+  :root{--cab:64px;--ola:200px}
+  body{font-size:16px}
+  .placa{padding:6px 9px;border-radius:9px}
+  .placa svg{height:28px;width:81px}
+  .cab .bt{min-height:40px;padding:0 15px;font-size:14px}
+  .cab .bt.lleno .tx{display:none}
+  .portada{min-height:560px}
+  .p-mueve img,.vb img{object-position:50% 30%}
+  .p-foto::after{background:linear-gradient(180deg,rgba(58,6,52,0) 22%,rgba(58,6,52,.62) 52%,rgba(58,6,52,.9) 76%)}
+  .p-texto{left:var(--m);right:var(--m);top:auto;bottom:calc(var(--ola) - 6px);width:auto}
+  .p-texto h1{font-size:clamp(40px,11.5vw,52px)}
+  .p-texto p{display:none}
+  .estrellas{margin-top:12px;font-size:13.5px}
+  .p-tarjetas{left:var(--m);right:var(--m);bottom:18px;gap:10px}
+  .tj{width:auto;flex:1 1 0;min-height:128px;padding:16px 15px;border-radius:18px}
+  .tj strong{font-size:18px}
+  .tj .fl{width:30px;height:30px}
+  .tj .ojo{font-size:10.5px;letter-spacing:.1em}
+  .h2{font-size:clamp(32px,9vw,40px)}
+  .equipo{grid-template-columns:minmax(0,1fr);gap:20px;padding:calc(var(--cab) + 20px) var(--m) 26px}
+  .equipo h2{margin-top:10px}
+  .eq-p{font-size:15px;line-height:1.55;margin-top:14px}
+  .cifras{gap:14px;margin-top:20px}
+  .cifras b{font-size:32px}
+  .cifras span{font-size:12.5px}
+  .eq-foto{width:calc(100% - 80px);justify-self:end;max-width:300px}
+  .arco{aspect-ratio:5/4}
+  .caras{left:-76px;gap:8px}
+  .cara .redondo{width:64px;height:64px;border-width:3px}
+  .cara .nom{display:none}
+  .eq-pie{margin-top:10px;min-height:0;font-size:13.5px}
+  .eq-pie b{font-size:18px}
+  .eq-pie span{display:none}
+  .serv{--tile:62vw;padding:calc(var(--cab) + 20px) var(--m) 24px}
+  .s-cab{gap:10px}
+  .s-cab p{font-size:14.5px;line-height:1.5}
+  .s-rejilla{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:18px calc(var(--m) * -1) 0;padding:4px var(--m) 6px;width:auto;scrollbar-width:none}
+  .s-rejilla::-webkit-scrollbar{display:none}
+  .sv{flex:0 0 40vw;scroll-snap-align:start;gap:10px}
+  .sv .marco{aspect-ratio:1/1;border-radius:16px}
+  .pill{font-size:10px;padding:0 10px;min-height:28px;letter-spacing:.08em}
+  .s-detalle{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;margin-top:14px;border-radius:18px}
+  .s-detalle h3{font-size:25px}
+  .s-detalle .d-p{display:none}
+  .s-detalle .botones{flex-direction:row;flex-wrap:nowrap;gap:8px}
+  .s-detalle .bt{flex:1 1 0;min-height:44px;padding:0 10px;font-size:13.5px}
+  .d-lista{gap:6px}
+  .d-lista li{font-size:12.5px;padding:4px 10px}
+  .opi{padding:calc(var(--cab) + 18px) var(--m) 24px}
+  .o-cuerpo{grid-template-columns:minmax(0,1fr);margin-top:14px;gap:12px}
+  .o-banda{min-height:0;padding:20px 20px 18px;border-radius:22px}
+  .o-banda .nota{font-size:13px}
+  .o-banda .nota b{font-size:36px}
+  .o-ventana{margin:14px 0}
+  .o-tira blockquote{font-size:19.5px;line-height:1.25}
+  .o-tira cite{margin-top:12px}
+  .o-ctl button{width:40px;height:40px}
+  .o-card{padding:20px;border-radius:22px}
+  .o-card h3{font-size:24px}
+  .razones{margin-top:8px}
+  .razones li{grid-template-columns:34px minmax(0,1fr);font-size:13.5px;padding:8px 0}
+  .razones li:nth-child(n+4){display:none}
+  .llegar{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding-top:calc(var(--cab) + 18px)}
+  .ll-texto{padding-bottom:0}
+  .ll-texto h2{margin-top:10px}
+  .dir{margin-top:12px;font-size:15px}
+  .medios{margin-top:12px;gap:7px}
+  .medios li{grid-template-columns:46px minmax(0,1fr);font-size:13.5px;line-height:1.3}
+  .medios small{font-size:12.5px}
+  .horas{margin-top:12px;font-size:14px}
+  .ll-texto .botones{margin-top:14px;flex-wrap:nowrap;gap:8px}
+  .ll-texto .bt{flex:1 1 0;min-height:46px;padding:0 12px;font-size:14px}
+  .ll-mapa{height:28vh;min-height:210px;margin:16px 0 14px}
+  .ll-marco{border-radius:20px}
+  .pie{padding:12px 0 16px;gap:10px}
+  .pie>span:nth-child(2){display:none}
+  .pie nav{gap:16px;font-size:13px}
+  .menu-cuerpo{grid-template-columns:minmax(0,1fr);align-content:center;gap:30px}
+  .mi{font-size:clamp(32px,9.4vw,42px)}
+}
+@media (max-width:760px) and (max-height:700px){
+  .eq-p{font-size:14px;line-height:1.5}
+  .cifras{margin-top:14px}
+  .cifras b{font-size:28px}
+  .eq-foto{max-width:236px}
+  .caras{gap:6px}
+  .cara .redondo{width:56px;height:56px}
+  .s-cab p{display:none}
+  .opi{padding-bottom:16px}
+  .o-tira blockquote{font-size:17.5px}
+  .o-card h3{font-size:21px}
+  .razones li:nth-child(n+3){display:none}
+  .medios small{display:none}
+  .ll-mapa{height:24vh;min-height:150px;margin:12px 0 10px}
+  .llegar .h2{font-size:30px}
+  .medios{gap:5px}
+  .dir{font-size:14px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="44 8 792 274"><path style="fill:var(--c1,#F0E018)" d="M65.24 54.83V70.24H124.28V80.30H65.24V127.0H52.16V54.67Q52.16 36.59 64.89 26.29Q77.62 16.0 100.77 16.0Q123.22 16.0 136.83 24.64L132.05 34.23Q120.04 26.37 101.30 26.37Q83.09 26.37 74.17 33.68Q65.24 40.99 65.24 54.83ZM168.50 17.00h12.99v109.00h-12.99ZM325.03 15.19C326.75 15.14 328.95 15.11 330.91 15.10C332.87 15.10 334.84 15.14 336.82 15.18C338.79 15.22 340.77 15.25 342.75 15.34C344.72 15.42 346.70 15.51 348.67 15.67C350.63 15.84 352.59 16.06 354.53 16.34C356.48 16.62 358.41 16.99 360.35 17.37C362.28 17.75 364.21 18.20 366.14 18.63C368.07 19.07 370.00 19.52 371.92 20.00C373.84 20.48 375.78 20.95 377.64 21.49C379.49 22.03 381.39 22.56 383.06 23.25C384.73 23.95 386.37 24.68 387.67 25.67C388.97 26.66 390.06 27.83 390.87 29.18C391.68 30.54 392.19 32.19 392.54 33.81C392.90 35.43 393.04 37.30 393.00 38.89C392.96 40.49 392.78 42.16 392.30 43.38C391.82 44.60 391.11 45.61 390.12 46.20C389.13 46.79 387.80 46.95 386.37 46.92C384.94 46.88 383.23 46.43 381.53 46.00C379.83 45.57 378.00 44.91 376.17 44.35C374.35 43.79 372.47 43.17 370.60 42.62C368.73 42.07 366.83 41.54 364.93 41.05C363.04 40.56 361.13 40.08 359.21 39.69C357.30 39.29 355.37 38.94 353.43 38.66C351.50 38.39 349.54 38.19 347.58 38.03C345.61 37.87 343.63 37.78 341.66 37.70C339.68 37.62 337.70 37.57 335.72 37.56C333.74 37.55 331.75 37.57 329.78 37.66C327.81 37.75 325.84 37.89 323.88 38.10C321.92 38.30 319.97 38.57 318.05 38.92C316.12 39.26 314.21 39.68 312.33 40.18C310.45 40.68 308.59 41.27 306.75 41.90C304.91 42.53 303.08 43.24 301.28 43.98C299.47 44.72 297.66 45.49 295.91 46.35C294.16 47.21 292.43 48.13 290.77 49.14C289.11 50.14 287.49 51.25 285.93 52.41C284.36 53.56 282.84 54.80 281.39 56.06C279.94 57.33 278.52 58.63 277.23 60.01C275.94 61.38 274.74 62.80 273.66 64.32C272.59 65.84 271.64 67.44 270.78 69.11C269.92 70.78 269.16 72.55 268.51 74.34C267.86 76.13 267.28 78.00 266.86 79.88C266.44 81.75 266.13 83.68 265.98 85.59C265.83 87.51 265.83 89.46 265.96 91.38C266.09 93.30 266.37 95.22 266.75 97.10C267.14 98.98 267.65 100.84 268.27 102.65C268.90 104.46 269.64 106.24 270.50 107.94C271.35 109.65 272.34 111.31 273.40 112.89C274.47 114.48 275.66 115.99 276.89 117.45C278.12 118.92 279.44 120.31 280.79 121.66C282.13 123.02 283.54 124.31 284.96 125.59C286.39 126.87 287.86 128.11 289.35 129.33C290.84 130.56 292.36 131.75 293.90 132.93C295.44 134.12 297.02 135.27 298.59 136.43C300.16 137.59 301.74 138.75 303.31 139.91C304.88 141.07 306.45 142.24 308.02 143.39C309.58 144.55 311.14 145.70 312.70 146.84C314.26 147.98 315.82 149.10 317.38 150.22C318.94 151.33 320.52 152.41 322.08 153.52C323.65 154.63 325.23 155.71 326.77 156.87C328.30 158.03 329.83 159.21 331.29 160.47C332.76 161.74 334.18 163.07 335.55 164.45C336.92 165.83 338.24 167.29 339.53 168.75C340.82 170.22 342.08 171.73 343.30 173.23C344.52 174.73 345.74 176.23 346.86 177.75C347.97 179.28 349.06 180.79 350.01 182.36C350.96 183.92 351.80 185.50 352.54 187.14C353.29 188.77 353.89 190.46 354.46 192.19C355.03 193.93 355.50 195.72 355.94 197.55C356.39 199.37 356.80 201.25 357.14 203.13C357.47 205.01 357.77 206.93 357.96 208.83C358.16 210.74 358.28 212.66 358.31 214.57C358.34 216.48 358.29 218.39 358.14 220.30C357.99 222.20 357.75 224.10 357.42 226.00C357.09 227.90 356.65 229.80 356.15 231.67C355.66 233.55 355.07 235.43 354.43 237.27C353.80 239.12 353.11 240.95 352.35 242.73C351.60 244.52 350.80 246.28 349.92 247.99C349.03 249.70 348.08 251.36 347.06 252.99C346.03 254.61 344.92 256.19 343.79 257.74C342.66 259.28 341.47 260.81 340.25 262.28C339.03 263.76 337.79 265.23 336.45 266.56C335.11 267.90 333.72 269.21 332.21 270.30C330.69 271.40 329.08 272.38 327.37 273.15C325.66 273.93 323.83 274.49 321.96 274.94C320.10 275.38 318.14 275.62 316.19 275.82C314.24 276.02 312.24 276.08 310.26 276.15C308.27 276.22 306.27 276.22 304.28 276.23C302.29 276.25 300.28 276.25 298.32 276.24C296.36 276.23 294.34 276.26 292.50 276.18C290.66 276.11 288.75 276.04 287.27 275.79C285.79 275.54 284.39 275.19 283.63 274.67C282.88 274.14 282.56 273.43 282.75 272.62C282.94 271.81 283.79 270.83 284.77 269.83C285.76 268.83 287.26 267.73 288.66 266.62C290.07 265.51 291.69 264.35 293.20 263.15C294.71 261.95 296.26 260.72 297.72 259.43C299.19 258.15 300.62 256.82 301.98 255.43C303.34 254.04 304.64 252.59 305.88 251.10C307.11 249.61 308.29 248.06 309.40 246.50C310.51 244.94 311.57 243.34 312.55 241.72C313.54 240.11 314.47 238.49 315.30 236.83C316.14 235.17 316.90 233.50 317.55 231.75C318.20 230.01 318.75 228.22 319.20 226.38C319.64 224.54 319.97 222.63 320.20 220.72C320.43 218.81 320.57 216.85 320.60 214.93C320.63 213.00 320.58 211.07 320.40 209.17C320.21 207.28 319.92 205.41 319.49 203.57C319.07 201.74 318.50 199.93 317.82 198.16C317.14 196.38 316.32 194.64 315.41 192.94C314.50 191.24 313.46 189.57 312.35 187.97C311.25 186.36 310.03 184.80 308.77 183.30C307.51 181.80 306.16 180.37 304.79 178.97C303.42 177.58 301.99 176.25 300.55 174.95C299.11 173.64 297.65 172.38 296.16 171.15C294.68 169.92 293.17 168.74 291.63 167.58C290.10 166.43 288.52 165.33 286.94 164.23C285.36 163.13 283.76 162.06 282.17 160.96C280.58 159.87 278.98 158.78 277.41 157.65C275.83 156.52 274.27 155.38 272.73 154.21C271.18 153.03 269.66 151.82 268.14 150.62C266.62 149.41 265.11 148.19 263.60 146.97C262.10 145.76 260.58 144.56 259.10 143.35C257.63 142.13 256.17 140.93 254.76 139.69C253.34 138.45 251.98 137.21 250.63 135.91C249.29 134.62 247.97 133.29 246.69 131.91C245.40 130.54 244.13 129.11 242.91 127.64C241.69 126.17 240.50 124.65 239.37 123.09C238.24 121.53 237.15 119.93 236.13 118.30C235.10 116.66 234.12 114.99 233.22 113.28C232.33 111.58 231.48 109.83 230.76 108.05C230.04 106.27 229.40 104.45 228.90 102.59C228.41 100.74 228.04 98.84 227.81 96.93C227.57 95.02 227.48 93.07 227.48 91.14C227.48 89.21 227.60 87.25 227.79 85.34C227.98 83.42 228.27 81.50 228.62 79.64C228.98 77.79 229.42 75.95 229.93 74.18C230.43 72.42 231.02 70.70 231.67 69.05C232.32 67.39 233.05 65.81 233.84 64.24C234.63 62.67 235.48 61.17 236.41 59.65C237.33 58.13 238.33 56.63 239.39 55.14C240.45 53.66 241.59 52.16 242.80 50.73C244.00 49.29 245.29 47.88 246.63 46.52C247.96 45.17 249.37 43.87 250.81 42.62C252.25 41.37 253.73 40.17 255.25 39.02C256.77 37.87 258.33 36.79 259.93 35.72C261.53 34.66 263.17 33.66 264.83 32.66C266.48 31.65 268.17 30.66 269.87 29.70C271.57 28.74 273.28 27.77 275.02 26.88C276.77 25.99 278.53 25.12 280.33 24.35C282.14 23.57 283.97 22.86 285.83 22.21C287.69 21.57 289.59 20.99 291.49 20.46C293.39 19.93 295.32 19.47 297.25 19.03C299.18 18.59 301.12 18.19 303.06 17.82C305.01 17.45 306.95 17.10 308.90 16.80C310.85 16.49 312.81 16.21 314.76 15.98C316.72 15.75 318.92 15.55 320.63 15.42C322.35 15.29 323.32 15.24 325.03 15.19ZM514.33 70.0Q514.33 54.11 521.98 41.37Q529.63 28.62 543.23 21.31Q556.83 14.0 573.58 14.0Q590.32 14.0 603.76 21.23Q617.20 28.47 624.93 41.29Q632.66 54.11 632.66 70.0Q632.66 85.88 624.93 98.70Q617.20 111.52 603.76 118.76Q590.32 126.0 573.58 126.0Q556.83 126.0 543.23 118.68Q529.63 111.37 521.98 98.62Q514.33 85.88 514.33 70.0ZM620.74 70.0Q620.74 57.10 614.63 46.64Q608.51 36.17 597.72 30.28Q586.94 24.38 573.58 24.38Q560.21 24.38 549.35 30.28Q538.48 36.17 532.28 46.64Q526.09 57.10 526.09 70.0Q526.09 82.89 532.28 93.35Q538.48 103.82 549.35 109.71Q560.21 115.61 573.58 115.61Q586.94 115.61 597.72 109.71Q608.51 103.82 614.63 93.35Q620.74 82.89 620.74 70.0ZM607.43 199.37Q607.43 216.81 597.18 226.69Q586.94 236.58 568.88 236.58H543.54V271.0H533.56V162.0H568.88Q586.94 162.0 597.18 171.96Q607.43 181.93 607.43 199.37ZM597.45 199.37Q597.45 186.13 590.04 179.05Q582.63 171.96 568.61 171.96H543.54V226.46H568.61Q582.63 226.46 590.04 219.38Q597.45 212.29 597.45 199.37ZM616.74 217.5Q616.74 201.75 625.04 189.12Q633.35 176.49 648.12 169.24Q662.90 162.0 681.08 162.0Q699.27 162.0 713.87 169.17Q728.47 176.34 736.86 189.04Q745.25 201.75 745.25 217.5Q745.25 233.24 736.86 245.95Q728.47 258.65 713.87 265.82Q699.27 273.0 681.08 273.0Q662.90 273.0 648.12 265.75Q633.35 258.50 625.04 245.87Q616.74 233.24 616.74 217.5ZM732.31 217.5Q732.31 204.71 725.67 194.34Q719.03 183.98 707.31 178.13Q695.60 172.28 681.08 172.28Q666.57 172.28 654.77 178.13Q642.96 183.98 636.23 194.34Q629.50 204.71 629.50 217.5Q629.50 230.28 636.23 240.65Q642.96 251.01 654.77 256.86Q666.57 262.71 681.08 262.71Q695.60 262.71 707.31 256.86Q719.03 251.01 725.67 240.65Q732.31 230.28 732.31 217.5ZM758.97 255.81 763.04 246.92Q768.37 252.85 777.20 256.51Q786.03 260.17 795.42 260.17Q808.60 260.17 815.19 254.79Q821.78 249.42 821.78 240.84Q821.78 234.29 818.21 230.40Q814.63 226.50 809.44 224.39Q804.26 222.29 795.00 219.80Q783.93 216.68 777.34 213.79Q770.75 210.91 766.05 204.99Q761.36 199.06 761.36 188.93Q761.36 180.66 765.28 173.88Q769.21 167.10 777.34 163.05Q785.47 159.0 797.53 159.0Q805.94 159.0 814.00 161.57Q822.06 164.14 827.95 168.66L824.45 177.86Q818.28 173.34 811.27 171.08Q804.26 168.82 797.53 168.82Q784.63 168.82 778.11 174.35Q771.59 179.89 771.59 188.62Q771.59 195.16 775.17 199.14Q778.74 203.11 784.14 205.22Q789.54 207.32 798.65 209.82Q809.44 212.78 816.10 215.66Q822.76 218.55 827.39 224.39Q832.02 230.24 832.02 240.22Q832.02 248.48 828.02 255.26Q824.03 262.04 815.75 266.02Q807.48 270.0 795.42 270.0Q784.49 270.0 774.46 266.10Q764.44 262.20 758.97 255.81Z"/><g style="fill:var(--c2,#fff)"><path transform="translate(450.99 34.53) rotate(-28.52)" d="M1.98 -5.00h3.53a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-3.53a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.42 -3.40C-3.48 -3.00 -6.50 0.50 -8.50 3.60C-6.90 5.00 -5.30 4.60 -4.50 3.80C-2.80 2.20 -0.42 1.80 -0.42 1.80Z"/><path transform="translate(454.16 47.5) rotate(0.57)" d="M1.94 -5.00h3.84a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-3.84a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.45 -3.40C-3.62 -3.00 -6.78 0.50 -8.78 3.60C-7.18 5.00 -5.58 4.60 -4.78 3.80C-2.91 2.20 -0.45 1.80 -0.45 1.80Z"/><path transform="translate(451.67 60.71) rotate(18.1)" d="M1.90 -5.00h4.28a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-4.28a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.50 -3.40C-3.80 -3.00 -7.17 0.50 -9.17 3.60C-7.57 5.00 -5.97 4.60 -5.17 3.80C-3.07 2.20 -0.50 1.80 -0.50 1.80Z"/><path transform="translate(446.59 73.21) rotate(24.69)" d="M1.84 -5.00h4.78a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-4.78a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.55 -3.40C-4.02 -3.00 -7.62 0.50 -9.62 3.60C-8.02 5.00 -6.42 4.60 -5.62 3.80C-3.25 2.20 -0.55 1.80 -0.55 1.80Z"/><path transform="translate(440.87 85.44) rotate(24.72)" d="M1.78 -5.00h5.32a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-5.32a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.61 -3.40C-4.25 -3.00 -8.10 0.50 -10.10 3.60C-8.50 5.00 -6.90 4.60 -6.10 3.80C-3.44 2.20 -0.61 1.80 -0.61 1.80Z"/><path transform="translate(435.6 97.87) rotate(20.71)" d="M1.72 -5.00h5.90a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-5.90a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.67 -3.40C-4.50 -3.00 -8.62 0.50 -10.62 3.60C-9.02 5.00 -7.42 4.60 -6.62 3.80C-3.65 2.20 -0.67 1.80 -0.67 1.80Z"/><path transform="translate(431.68 110.77) rotate(12.92)" d="M1.66 -5.00h6.50a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-6.50a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.74 -3.40C-4.76 -3.00 -9.16 0.50 -11.16 3.60C-9.56 5.00 -7.96 4.60 -7.16 3.80C-3.86 2.20 -0.74 1.80 -0.74 1.80Z"/><path transform="translate(429.88 124.13) rotate(2.09)" d="M1.59 -5.00h7.14a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-7.14a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.81 -3.40C-5.03 -3.00 -9.72 0.50 -11.72 3.60C-10.12 5.00 -8.52 4.60 -7.72 3.80C-4.09 2.20 -0.81 1.80 -0.81 1.80Z"/><path transform="translate(430.59 137.59) rotate(-8.23)" d="M1.52 -5.00h7.79a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-7.79a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.88 -3.40C-5.31 -3.00 -10.31 0.50 -12.31 3.60C-10.71 5.00 -9.11 4.60 -8.31 3.80C-4.32 2.20 -0.88 1.80 -0.88 1.80Z"/><path transform="translate(433.6 150.74) rotate(-16.96)" d="M1.45 -5.00h8.47a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-8.47a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-0.95 -3.40C-5.60 -3.00 -10.91 0.50 -12.91 3.60C-11.31 5.00 -9.71 4.60 -8.91 3.80C-4.57 2.20 -0.95 1.80 -0.95 1.80Z"/><path transform="translate(438.3 163.39) rotate(-23.2)" d="M1.37 -5.00h9.17a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-9.17a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.02 -3.40C-5.90 -3.00 -11.54 0.50 -13.54 3.60C-11.94 5.00 -10.34 4.60 -9.54 3.80C-4.81 2.20 -1.02 1.80 -1.02 1.80Z"/><path transform="translate(444.02 175.62) rotate(-26.56)" d="M1.30 -5.00h9.88a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-9.88a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.10 -3.40C-6.20 -3.00 -12.17 0.50 -14.17 3.60C-12.57 5.00 -10.97 4.60 -10.17 3.80C-5.07 2.20 -1.10 1.80 -1.10 1.80Z"/><path transform="translate(450.22 187.61) rotate(-27.73)" d="M1.22 -5.00h10.61a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-10.61a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.18 -3.40C-6.52 -3.00 -12.83 0.50 -14.83 3.60C-13.23 5.00 -11.63 4.60 -10.83 3.80C-5.33 2.20 -1.18 1.80 -1.18 1.80Z"/><path transform="translate(456.43 199.59) rotate(-26.77)" d="M1.14 -5.00h11.36a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-11.36a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.26 -3.40C-6.84 -3.00 -13.49 0.50 -15.49 3.60C-13.89 5.00 -12.29 4.60 -11.49 3.80C-5.60 2.20 -1.26 1.80 -1.26 1.80Z"/><path transform="translate(462.22 211.79) rotate(-23.71)" d="M1.06 -5.00h12.12a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-12.12a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.34 -3.40C-7.16 -3.00 -14.17 0.50 -16.17 3.60C-14.57 5.00 -12.97 4.60 -12.17 3.80C-5.87 2.20 -1.34 1.80 -1.34 1.80Z"/><path transform="translate(467.07 224.38) rotate(-18.08)" d="M0.97 -5.00h12.89a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-12.89a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.42 -3.40C-7.49 -3.00 -14.86 0.50 -16.86 3.60C-15.26 5.00 -13.66 4.60 -12.86 3.80C-6.14 2.20 -1.42 1.80 -1.42 1.80Z"/><path transform="translate(470.44 237.44) rotate(-10.39)" d="M0.89 -5.00h13.68a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-13.68a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.51 -3.40C-7.83 -3.00 -15.56 0.50 -17.56 3.60C-15.96 5.00 -14.36 4.60 -13.56 3.80C-6.43 2.20 -1.51 1.80 -1.51 1.80Z"/><path transform="translate(471.83 250.86) rotate(-1.64)" d="M0.80 -5.00h14.48a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-14.48a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.59 -3.40C-8.17 -3.00 -16.28 0.50 -18.28 3.60C-16.68 5.00 -15.08 4.60 -14.28 3.80C-6.71 2.20 -1.59 1.80 -1.59 1.80Z"/><path transform="translate(471.14 264.33) rotate(7.06)" d="M0.72 -5.00h15.29a3.00 3.00 0 0 1 3.00 3.00v4.00a3.00 3.00 0 0 1 -3.00 3.00h-15.29a3.00 3.00 0 0 1 -3.00 -3.00v-4.00a3.00 3.00 0 0 1 3.00 -3.00ZM-1.68 -3.40C-8.52 -3.00 -17.00 0.50 -19.00 3.60C-17.40 5.00 -15.80 4.60 -15.00 3.80C-7.00 2.20 -1.68 1.80 -1.68 1.80Z"/></g></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 3.5h3.2l1.6 4.2-2 1.4a12 12 0 0 0 7.1 7.1l1.4-2 4.2 1.6v3.2A2 2 0 0 1 18.4 21 16.4 16.4 0 0 1 3 5.6 2 2 0 0 1 5 3.5Z"/></symbol>
+  <symbol id="flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="flecha-i" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 12H5m6-6-6 6 6 6"/></symbol>
+</svg>
+
+<header class="cab">
+  <button class="placa" type="button" data-ir="inicio" aria-label="FisioSipos, ir al inicio"><svg viewBox="0 0 792 274" aria-hidden="true"><use href="#logo"/></svg></button>
+  <nav class="nav" aria-label="Secciones">
+    <button type="button" data-ir="equipo">Equipo</button>
+    <button type="button" data-ir="tratamientos">Tratamientos</button>
+    <button type="button" data-ir="opiniones">Opiniones</button>
+    <button type="button" data-ir="llegar">Cómo llegar</button>
+  </nav>
+  <div class="acciones">
+    <button class="bt borde b-menu" type="button" aria-expanded="false" aria-controls="menu"><i><b></b></i>Menú</button>
+    <a class="bt lleno tel" href="tel:+34915050288" data-num="91 505 02 88"><svg class="ico" aria-hidden="true"><use href="#tel"/></svg><span class="tx">Pedir cita</span><span class="ocu"> en el 91 505 02 88</span></a>
+  </div>
+</header>
+
+<main>
+<!-- 1 · Portada -->
+<section id="inicio" class="portada">
+  <div class="p-foto">
+    <div class="p-mueve">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/img/portada-m.webp" width="900" height="1534">
+        <img class="p-img" src="assets/img/portada.webp" width="2600" height="1625" alt="Una esteticista de FisioSipos prepara a una clienta para una sesión de presoterapia" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </div>
+  <div class="p-texto">
+    <h1><span class="lin"><span class="ln">Te cuidamos</span></span><span class="lin"><span class="ln"><span class="circ">de pies a cabeza<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M42 78C20 52 70 18 190 12c118-6 196 16 198 46 2 34-96 54-206 52C82 108 6 92 14 62 22 36 104 20 214 18"/></svg></span></span></span></h1>
+    <p>Fisioterapia, osteopatía, pilates, estética, nutrición y psicología en Villaverde Alto. Antes de tratarte, estudiamos tu caso con calma.</p>
+    <div class="estrellas"><b aria-hidden="true">★★★★★</b><span>4,9 en Google · 77 opiniones</span></div>
+  </div>
+  <div class="ola" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="none"><path d="M0 64C180 18 330 8 520 40s330 86 520 70c160-14 270-60 400-82V150H0Z"/></svg></div>
+  <div class="p-tarjetas">
+    <button class="tj t1" type="button" data-ir="tratamientos"><span class="ojo">Tratamientos</span><strong>Ver todo lo que hacemos<span class="fl"><svg aria-hidden="true"><use href="#flecha"/></svg></span></strong></button>
+    <button class="tj t2 abre-guia" type="button"><span class="ojo">¿Qué te pasa? · 1 min</span><strong>Te decimos a quién ver<span class="fl"><svg aria-hidden="true"><use href="#flecha"/></svg></span></strong></button>
+  </div>
+</section>
+
+<!-- 2 · Equipo -->
+<section id="equipo" class="equipo">
+  <div class="eq-texto">
+    <span class="ojo rev">Quiénes somos</span>
+    <h2 class="h2 rev" style="--i:1">Mejor <span class="sub trazo">en equipo<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 15C50 6 130 4 197 9M24 21c46-5 104-6 152-3"/></svg></span></h2>
+    <p class="eq-p rev" style="--i:2">Laura Gil Sipos dirige la clínica y trata con Sergio e Iñaki en fisioterapia. Cristina Tur lleva la psicología y Cristina Herrero, la nutrición. Antes de empezar, hacemos una historia clínica sin prisa para dar con el problema y con el tratamiento adecuado.</p>
+    <div class="cifras">
+      <div class="rev" style="--i:3"><b>5</b><span>especialidades en el mismo centro</span></div>
+      <div class="rev" style="--i:4"><b>4,9</b><span>de nota en Google</span></div>
+      <div class="rev" style="--i:5"><b>77</b><span>opiniones de pacientes</span></div>
+    </div>
+  </div>
+  <div class="eq-foto rev" style="--i:2">
+    <div class="arco marco foto-rev" style="--ph:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwBACdASoWABwAPs1SokunpKMht/VYAPAZiWUAxnwQ7MqMONSUGuhF1127uA7iIgAA/vFEDxZYaG/TQMz0nzRWhjTU4RiQPQ+CZ5v9bJSMD4zAySaBkoM1P66k+LXbxiTWFSHR8khR5S47oRmUWEfdF5Mh7AAA)"><img src="assets/img/fachada.webp" width="1000" height="1251" alt="La entrada de FisioSipos, con su rótulo berenjena y amarillo, en la calle del Doctor Martín Arévalo" loading="lazy" decoding="async"></div>
+    <div class="caras">
+      <button class="cara" type="button" aria-pressed="true" data-nom="Laura Gil Sipos" data-pap="Fisioterapeuta. Dirige la clínica y la mayoría de pacientes la conoce por su nombre."><span class="redondo" style="--ph:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBQCdASocABwAPr1Mn0unJCMht/qoAOAXiWQAnTLfAuXOJE1Qj0+Fc7T+VZPy3jjfOoAA/k3Px5+YxkErqLOvxGWqMZ3b1LxBJ4jYxcDDDO7uv6WU/HsNWYVUM2Zk2QxrHVrHJDLCGfA2QTvWzIByVAJ8O7PI9xxGYxIY4rG4NmUmkslpD5veFYlh4AAA)"><img src="assets/img/laura.webp" width="300" height="300" alt="" loading="lazy" decoding="async"></span><span class="nom">Laura</span><span class="ocu">Laura Gil Sipos</span></button>
+      <button class="cara" type="button" aria-pressed="false" data-nom="Cristina Tur" data-pap="Psicóloga. Enfoque humanista e integrador: ansiedad, depresión, autoestima, pareja y duelo."><span class="redondo" style="--ph:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASocABwAPsVYoEunpaMht/VYAPAYiUAAFGVu+QA3vm/Qm6SKhkxxZxG1TxEfAAD+ud1yoOgqWjO7AJg7Fx/N51XH/k/7o8xOqOeFXXOIrosFVQIajeUj4AkNqkP8VTBY74m0esf5PtW6So1MeuvdK7HZYw3AwIbgwk6OTF72AAAAAA==)"><img src="assets/img/ctur.webp" width="278" height="278" alt="" loading="lazy" decoding="async"></span><span class="nom">Cristina T.</span><span class="ocu">Cristina Tur</span></button>
+      <button class="cara" type="button" aria-pressed="false" data-nom="Cristina Herrero" data-pap="Nutricionista. Pautas hechas contigo para cambiar hábitos, no dietas que se acaban."><span class="redondo" style="--ph:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBQCdASocABwAPtFapkuoJaOhsBgMAQAaCWIAwNw0Kga+bBnx0pWJPyJr66Li26Jx5gIlRAwAAP72CYvNYdMtS+xAwlBEKBJVbm8yY9oZfpx/wYAM8I4e+eO/2apOIfl0MG9PCqKgfga4BCV1KBPxEgBjm1O2VXgzE/pghmr+SS9u48KXk+jYcao1ZHoXG9mb1IoyD/gAAA==)"><img src="assets/img/cherrero.webp" width="278" height="278" alt="" loading="lazy" decoding="async"></span><span class="nom">Cristina H.</span><span class="ocu">Cristina Herrero</span></button>
+    </div>
+    <p class="eq-pie" aria-live="polite"><b>Laura Gil Sipos</b><span>Fisioterapeuta. Dirige la clínica y la mayoría de pacientes la conoce por su nombre.</span></p>
+  </div>
+</section>
+
+<!-- 3 · Tratamientos -->
+<section id="tratamientos" class="serv">
+  <div class="s-cab">
+    <h2 class="h2 rev">Lo que hacemos</h2>
+    <p class="rev" style="--i:1">Cinco áreas bajo el mismo techo, para que no tengas que ir de un sitio a otro. Toca una para ver qué tratamos.</p>
+  </div>
+  <div class="s-rejilla">
+    <button class="sv rev" style="--i:1" type="button" aria-pressed="true" data-s="0"><span class="marco foto-rev" style="--ph:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBQCdASoWABwAPslSn0unpKKhsAwA8BkJYgCdMxyCmCnETX97dqL8Z+K7ntG7eqYs+hbeAAD8v8RQeZHvhKgQfwz4YT77SxL05KDRg2NGZT1Y5YBO85LhK9dEEjSVJZjxrK7skmqtAlcNcFh71iiZnPoaL8HNgIGGz+6/JLddAAAA)"><img src="assets/img/s-fisio.webp" width="640" height="800" alt="" loading="lazy" decoding="async"></span><span class="pill">Fisioterapia</span></button>
+    <button class="sv rev" style="--i:2" type="button" aria-pressed="false" data-s="1"><span class="marco foto-rev" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBQCdASoWABwAPtFcpU6oJSMiKAqpABoJQBOnKCpPx/APh+UFZs9NgOlW7A7U7yWuOHGlaAAA9x9vrmNfHTLuLgU3PpNlFezWaMU1XI9jEeVa6HtUczdbwjdySjqTSN7/0r496EQBrVel/iYrZV5Z9U2Jb6ohqkhoP92AAAA=)"><img src="assets/img/s-osteo.webp" width="640" height="800" alt="" loading="lazy" decoding="async"></span><span class="pill">Osteopatía y acupuntura</span></button>
+    <button class="sv rev" style="--i:3" type="button" aria-pressed="false" data-s="2"><span class="marco foto-rev" style="--ph:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoWABwAPtFepU6oJSMiKAqpABoJZgC7MzQ/UBTSUNshenJXDmwXV6F0RP4AAP65cgLQnWJP20OQY4F5wO7HQ6/Z9pJyfIFdjxN51X3j+X4FqzATbzykBTnD/M+rk3w/X6aDIxCg4pMB4MTZvsOM/4qtLAA=)"><img src="assets/img/s-pilates.webp" width="640" height="800" alt="" loading="lazy" decoding="async"></span><span class="pill">Pilates</span></button>
+    <button class="sv rev" style="--i:4" type="button" aria-pressed="false" data-s="3"><span class="marco foto-rev" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASoWABwAPtFap04oJKOiKAqpABoJQBOmbkg0lcMbRVUVpB1wSQuoql8jZoAA/lL1zn6/h98cTAJkD6t69FJdnko6ecidrC/SOzV79dOXiVkNFTNOEk1riSWbKaGGICdATZdb2lOD0K0BwAyxqxxBl5WRNLe2Hg8AAAA=)"><img src="assets/img/s-estetica.webp" width="640" height="800" alt="" loading="lazy" decoding="async"></span><span class="pill">Estética y láser</span></button>
+    <button class="sv rev" style="--i:5" type="button" aria-pressed="false" data-s="4"><span class="marco foto-rev" style="--ph:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBQCdASoWABwAPsFMoEunpCMht/qoAPAYCUAToAMY9CS1PQ7DdZNhoEHVW0ou5WrAAP6Zp+fDFH7397i1IIhqiC7d6ORDDsaRnR2iMYmE0TCN7xkfsrBHluT8kvVKSP9hXycsdqAmYQ5d7r+vsWw0D66eOFl4rSbs+NsqgAA=)"><img src="assets/img/s-nutri.webp" width="367" height="459" alt="" loading="lazy" decoding="async"></span><span class="pill">Nutrición y psicología</span></button>
+  </div>
+  <div class="s-detalle rev" style="--i:2" aria-live="polite">
+    <div class="d-cab"><h3>Fisioterapia</h3><p class="d-p">Fisioterapeutas colegiados para dolencias agudas y crónicas.</p></div>
+    <ul class="d-lista"><li>Dolor de espalda y cervicales</li><li>Contracturas</li><li>Tendinitis</li><li>Esguinces</li><li>Rehabilitación</li><li>Lesiones deportivas</li></ul>
+    <div class="botones"><a class="bt lleno tel" href="tel:+34915050288" data-num="91 505 02 88"><svg class="ico" aria-hidden="true"><use href="#tel"/></svg>Pedir cita</a><button class="bt borde abre-guia" type="button">¿Dudas? Te orientamos</button></div>
+  </div>
+</section>
+
+<!-- 4 · Opiniones -->
+<section id="opiniones" class="opi">
+  <div class="o-cab rev"><span class="ojo">Opiniones</span><span class="rayita"></span><span class="ojo">Por qué venir</span></div>
+  <div class="o-cuerpo">
+    <div class="o-banda rev" style="--i:1">
+      <div class="nota"><b>4,9</b><span>★★★★★ · 77 opiniones en Google</span></div>
+      <div class="o-ventana">
+        <ul class="o-tira">
+          <li><blockquote>«Una de las mejores clínicas de fisioterapia que conozco. Es un regalo para este barrio: la atención es personal y te tratan con respeto.»</blockquote><cite>Sergio G.</cite></li>
+          <li><blockquote>«He ido a otras clínicas y no encontré el tratamiento adecuado. Llevo años tratándome en FisioSipos y no cambiaré. ¡Gracias, Laura!»</blockquote><cite>José Fidel</cite></li>
+          <li><blockquote>«Mi centro de confianza en la zona. Te escucha, te resuelve las dudas sobre la recuperación y la gestión de citas es rápida.»</blockquote><cite>Alex</cite></li>
+          <li><blockquote>«Llevaba una semana fatal de las cervicales, no podía ni mover el cuello, y salí nueva. Gracias, Iñaki.»</blockquote><cite>Indiana C.</cite></li>
+          <li><blockquote>«Buen lugar para darte un buen masaje, relajarte y disfrutar de un momento de paz.»</blockquote><cite>José</cite></li>
+        </ul>
+      </div>
+      <div class="o-pie">
+        <span class="o-num">1 / 5</span>
+        <div class="o-ctl">
+          <button class="ant" type="button" aria-label="Opinión anterior"><svg aria-hidden="true"><use href="#flecha-i"/></svg></button>
+          <button class="pausa" type="button" aria-label="Pausar las opiniones"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg></button>
+          <button class="sig" type="button" aria-label="Opinión siguiente"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="o-card rev" style="--i:2">
+      <h3>Por qué FisioSipos</h3>
+      <ol class="razones">
+        <li><div><b>Un estudio para cada paciente</b><span>Historia clínica sin prisa antes de tratar.</span></div></li>
+        <li><div><b>Fisioterapeutas colegiados</b><span>Para dolencias agudas y crónicas.</span></div></li>
+        <li><div><b>Cinco áreas en un solo sitio</b><span>Fisio, pilates, estética, nutrición y psicología.</span></div></li>
+        <li><div><b>Al lado del Cercanías</b><span>Puente Alcocer (C-5), a unos 450 metros.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Cómo llegar -->
+<section id="llegar" class="llegar">
+  <div class="ll-texto">
+    <span class="ojo rev">Cómo llegar</span>
+    <h2 class="h2 rev" style="--i:1">Te esperamos en <span class="sub trazo">Villaverde Alto<svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 14C60 7 128 5 197 10M30 20c40-4 96-5 140-2"/></svg></span></h2>
+    <p class="dir rev" style="--i:2">Calle del Doctor Martín Arévalo, 49<br>28021 Madrid</p>
+    <ul class="medios">
+      <li class="rev" style="--i:3"><span class="ins">C-5</span><span>Cercanías Puente Alcocer<small>A unos 450 metros</small></span></li>
+      <li class="rev" style="--i:4"><span class="ins">L3</span><span>Metro y Cercanías Villaverde Alto<small>A unos 900 metros</small></span></li>
+      <li class="rev" style="--i:5"><span class="ins">Bus</span><span>22, 76, 79, 86, 130, 131, 432, 448 y N14<small>Paradas a menos de 450 metros</small></span></li>
+    </ul>
+    <p class="horas rev" style="--i:6"><b>Lunes a viernes</b><span>de 9:00 a 21:00</span></p>
+    <div class="botones rev" style="--i:7">
+      <a class="bt amar tel" href="tel:+34915050288" data-num="91 505 02 88"><svg class="ico" aria-hidden="true"><use href="#tel"/></svg>91 505 02 88</a>
+      <a class="bt borde claro" href="mailto:fisiosipos@hotmail.es">Escribir un correo</a>
+    </div>
+  </div>
+  <div class="ll-mapa rev" style="--i:2">
+    <div class="ll-marco"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=FisioSipos%2C%20Calle%20del%20Dr.%20Mart%C3%ADn%20Ar%C3%A9valo%2049%2C%2028021%20Madrid" target="_blank" rel="noopener" aria-label="Abrir la ruta hasta FisioSipos en Google Maps"><picture><source media="(max-width: 760px)" srcset="assets/img/mapa-m.webp" width="900" height="1100"><img src="assets/img/mapa.webp" width="1600" height="1300" alt="Mapa de Villaverde Alto con FisioSipos en la calle del Doctor Martín Arévalo" loading="lazy" decoding="async"></picture></a></div>
+    <span class="pin casa" data-x="58.13" data-y="53.91" data-xm="50.01" data-ym="58.26"><svg class="gota" viewBox="0 0 46 56" aria-hidden="true"><path d="M23 54C23 54 4 34 4 21a19 19 0 0 1 38 0c0 13-19 33-19 33Z" fill="#621058" stroke="#FFFBED" stroke-width="3"/><circle cx="23" cy="21" r="7" fill="#F0E018"/></svg><span class="eti">FisioSipos</span></span>
+    <span class="pin est" data-x="54.32" data-y="16.01" data-xm="43.24" data-ym="13.47"><i></i><span class="eti">Puente Alcocer · C-5</span></span>
+    <span class="pin est" data-x="15.58" data-y="101.02" data-xm="-25.64" data-ym="113.94"><i></i><span class="eti">Villaverde Alto · L3 · C-5</span></span>
+    <span class="osm">© OpenStreetMap</span>
+  </div>
+  <footer class="pie">
+    <span class="placa"><svg viewBox="0 0 792 274" role="img" aria-label="FisioSipos"><use href="#logo"/></svg></span>
+    <span>© FisioSipos · Fisioterapia, estética, nutrición y psicología en Villaverde Alto</span>
+    <nav aria-label="Pie">
+      <button type="button" data-ir="equipo">Equipo</button>
+      <button type="button" data-ir="tratamientos">Tratamientos</button>
+      <a href="https://www.instagram.com/fisiosipos/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </footer>
+</section>
+</main>
+
+<div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="menu-cab">
+    <span class="placa"><svg viewBox="0 0 792 274" role="img" aria-label="FisioSipos"><use href="#logo"/></svg></span>
+    <button class="bt borde claro cerrar" type="button">Cerrar</button>
+  </div>
+  <div class="menu-cuerpo">
+    <ul>
+      <li><button class="mi" style="--i:0" type="button" data-ir="inicio"><small>01</small>Inicio</button></li>
+      <li><button class="mi" style="--i:1" type="button" data-ir="equipo"><small>02</small>Equipo</button></li>
+      <li><button class="mi" style="--i:2" type="button" data-ir="tratamientos"><small>03</small>Tratamientos</button></li>
+      <li><button class="mi" style="--i:3" type="button" data-ir="opiniones"><small>04</small>Opiniones</button></li>
+      <li><button class="mi" style="--i:4" type="button" data-ir="llegar"><small>05</small>Cómo llegar</button></li>
+    </ul>
+    <div class="menu-datos">
+      <span class="ojo">Cita previa</span>
+      <p>Por teléfono, de lunes a viernes de 9:00 a 21:00.</p>
+      <span class="ojo">Dónde</span>
+      <p>Calle del Doctor Martín Arévalo, 49<br>Villaverde Alto · 28021 Madrid</p>
+      <div class="botones"><a class="bt amar tel" href="tel:+34915050288" data-num="91 505 02 88"><svg class="ico" aria-hidden="true"><use href="#tel"/></svg>91 505 02 88</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="guia" role="dialog" aria-modal="true" aria-label="¿Qué te pasa?">
+  <div class="caja-f">
+    <button class="cerrar-f" type="button">Cerrar</button>
+    <div class="g-paso1">
+      <span class="ojo">¿Qué te pasa? · 1 min</span>
+      <h2>Cuéntanos qué te trae y te decimos a quién ver</h2>
+      <div class="opciones">
+        <button type="button" data-r="0">Me duele la espalda o el cuello</button>
+        <button type="button" data-r="1">Me he lesionado haciendo deporte</button>
+        <button type="button" data-r="2">Tengo un dolor que no se va</button>
+        <button type="button" data-r="3">Quiero moverme y ganar tono</button>
+        <button type="button" data-r="4">Quiero cuidar la piel o el cuerpo</button>
+        <button type="button" data-r="5">Quiero comer mejor</button>
+        <button type="button" data-r="6">Ando con ansiedad o de bajón</button>
+      </div>
+    </div>
+    <div class="g-paso2 resultado" hidden>
+      <span class="ojo">Te recomendamos</span>
+      <p class="r-area">Fisioterapia</p>
+      <p class="r-txt"></p>
+      <p class="r-quien"></p>
+      <div class="botones"><a class="bt lleno tel" href="tel:+34915050288" data-num="91 505 02 88"><svg class="ico" aria-hidden="true"><use href="#tel"/></svg>Llamar para pedir cita</a><button class="bt borde ver-trat" type="button">Ver el tratamiento</button></div>
+      <button class="otra" type="button">Volver a empezar</button>
+    </div>
+  </div>
+</div>
+
+<div class="ficha" role="dialog" aria-modal="true" aria-label="Teléfono">
+  <div class="caja-f">
+    <button class="cerrar-f" type="button">Cerrar</button>
+    <p>Pide cita en el</p>
+    <p class="num-f">91 505 02 88</p>
+    <p>De lunes a viernes, de 9:00 a 21:00.<br>Calle del Doctor Martín Arévalo, 49 · Villaverde Alto</p>
+    <div class="botones"><button class="bt lleno copiar" type="button">Copiar el número</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var d=document,h=d.documentElement,w=window;
+  var reducido=w.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var movil=/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+  var mqM=w.matchMedia('(max-width: 760px)');
+  var secciones=[].slice.call(d.querySelectorAll('main > section'));
+  var mis=[].slice.call(d.querySelectorAll('.mi,.cab .nav button'));
+
+  /* ---- desplazamiento propio: botones, nunca enlaces # ---- */
+  var anim=null;
+  function para(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+  ['wheel','touchstart','keydown'].forEach(function(e){w.addEventListener(e,para,{passive:true});});
+  function irA(id){
+    var el=d.getElementById(id);if(!el)return;
+    var y0=w.scrollY,y1=Math.round(el.getBoundingClientRect().top+y0),dist=y1-y0;
+    if(reducido||Math.abs(dist)<2){w.scrollTo(0,y1);return;}
+    var dur=Math.min(1400,Math.max(750,Math.abs(dist)*.4)),t0=null,hubo=false;para();
+    function paso(t){hubo=true;if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;w.scrollTo(0,y0+dist*e);if(p<1)anim=requestAnimationFrame(paso);else anim=null;}
+    anim=requestAnimationFrame(paso);
+    setTimeout(function(){if(!hubo){para();w.scrollTo(0,y1);}},150);
+  }
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-ir]');if(!b)return;
+    e.preventDefault();cierraMenu();cierraGuia();irA(b.getAttribute('data-ir'));
+  });
+
+  /* ---- menú ---- */
+  var bMenu=d.querySelector('.b-menu'),menu=d.getElementById('menu');
+  function abreMenu(){h.classList.add('abierto');bMenu.setAttribute('aria-expanded','true');marcha();setTimeout(function(){var f=menu.querySelector('.mi');if(f)f.focus({preventScroll:true});},350);}
+  function cierraMenu(){if(!h.classList.contains('abierto'))return;h.classList.remove('abierto');bMenu.setAttribute('aria-expanded','false');marcha();}
+  bMenu.addEventListener('click',function(){h.classList.contains('abierto')?cierraMenu():abreMenu();});
+  menu.querySelector('.cerrar').addEventListener('click',function(){cierraMenu();bMenu.focus();});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){cierraMenu();cierraFicha();cierraGuia();}});
+
+  /* ---- teléfonos: en el ordenador, ficha con el número ---- */
+  var ficha=d.querySelector('.ficha'),numF=ficha.querySelector('.num-f');
+  function cierraFicha(){ficha.classList.remove('ver');}
+  if(!movil){
+    [].forEach.call(d.querySelectorAll('a.tel'),function(a){
+      a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('tabindex','0');
+      function abre(){numF.textContent=a.getAttribute('data-num');cierraMenu();cierraGuia();ficha.classList.add('ver');ficha.querySelector('.copiar').focus();}
+      a.addEventListener('click',abre);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre();}});
+    });
+  }
+  ficha.querySelector('.cerrar-f').addEventListener('click',cierraFicha);
+  ficha.addEventListener('click',function(e){if(e.target===ficha)cierraFicha();});
+  ficha.querySelector('.copiar').addEventListener('click',function(){
+    var b=this,n=numF.textContent.replace(/\s/g,'');
+    function hecho(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el número';},1600);}
+    if(navigator.clipboard&&w.isSecureContext){navigator.clipboard.writeText(n).then(hecho,hecho);}
+    else{var t=d.createElement('textarea');t.value=n;d.body.appendChild(t);t.select();try{d.execCommand('copy');}catch(_){}d.body.removeChild(t);hecho();}
+  });
+
+  /* ---- tratamientos: la ficha de abajo cambia con la foto que tocas ---- */
+  var SERV=[
+    {t:'Fisioterapia',p:'Fisioterapeutas colegiados para dolencias agudas y crónicas.',l:['Dolor de espalda y cervicales','Contracturas','Tendinitis','Esguinces','Rehabilitación','Lesiones deportivas']},
+    {t:'Osteopatía y acupuntura',p:'Técnicas manuales y agujas para ir al origen del dolor.',l:['Lumbalgias','Cervicalgias','Lesiones musculares','Enfermedades óseas','Patología neurológica','Escuela de espalda']},
+    {t:'Pilates',p:'En la sala de multiactividades, para ganar tono y moverte mejor.',l:['Método pilates','Tono muscular','Preparación al parto','Técnicas de relajación','Escuela de espalda']},
+    {t:'Estética y láser',p:'Cabinas de belleza con aparatología y medicina estética.',l:['Rejuvenecimiento facial','Acné','Depilación láser','Presoterapia','Reductores y tonificantes','Medicina estética']},
+    {t:'Nutrición y psicología',p:'Para comer mejor y sentirte mejor, con la nutricionista y la psicóloga del centro.',l:['Nutrición personalizada','Cambio de hábitos','Ansiedad y depresión','Autoestima','Pareja y duelo']}
+  ];
+  var svs=[].slice.call(d.querySelectorAll('.sv')),det=d.querySelector('.s-detalle');
+  function ponServ(i){
+    svs.forEach(function(s,k){s.setAttribute('aria-pressed',k===i?'true':'false');});
+    var s=SERV[i],c=det.querySelector('.d-cab'),u=det.querySelector('.d-lista');
+    c.querySelector('h3').textContent=s.t;c.querySelector('.d-p').textContent=s.p;
+    u.innerHTML='';s.l.forEach(function(x){var li=d.createElement('li');li.textContent=x;u.appendChild(li);});
+    [c,u].forEach(function(el){el.classList.remove('d-cambia');void el.offsetWidth;el.classList.add('d-cambia');});
+  }
+  svs.forEach(function(s,i){s.addEventListener('click',function(){ponServ(i);});});
+
+  /* ---- equipo: cada cara cuenta quién es ---- */
+  var caras=[].slice.call(d.querySelectorAll('.cara')),pie=d.querySelector('.eq-pie');
+  caras.forEach(function(c){c.addEventListener('click',function(){
+    caras.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+    pie.querySelector('b').textContent=c.getAttribute('data-nom');pie.querySelector('span').textContent=c.getAttribute('data-pap');
+    pie.classList.remove('d-cambia');void pie.offsetWidth;pie.classList.add('d-cambia');
+  });});
+
+  /* ---- orientador «¿Qué te pasa?» ---- */
+  var guia=d.querySelector('.guia'),g1=guia.querySelector('.g-paso1'),g2=guia.querySelector('.g-paso2'),rS=0;
+  var RES=[
+    {a:'Fisioterapia',s:0,t:'Valoramos de dónde viene el dolor y te tratamos con terapia manual y ejercicios para casa.',q:'Te atienden Laura, Sergio o Iñaki, fisioterapeutas colegiados.'},
+    {a:'Fisioterapia',s:0,t:'Esguinces, tendinitis, roturas y sobrecargas: te ayudamos a volver a entrenar sin recaídas.',q:'Te atienden Laura, Sergio o Iñaki, fisioterapeutas colegiados.'},
+    {a:'Osteopatía y acupuntura',s:1,t:'Cuando el dolor vuelve una y otra vez, buscamos el origen con técnicas manuales y acupuntura.',q:'Al llamar te decimos qué profesional lleva tu caso.'},
+    {a:'Pilates',s:2,t:'En la sala de multiactividades, para ganar tono, cuidar la espalda o prepararte para el parto.',q:'Pregunta por los horarios al pedir cita.'},
+    {a:'Estética y láser',s:3,t:'Tratamientos faciales y corporales, depilación láser, presoterapia y medicina estética.',q:'Al llamar te contamos qué tratamiento encaja contigo.'},
+    {a:'Nutrición',s:4,t:'Una pauta hecha contigo para cambiar hábitos, no una dieta que se acaba.',q:'Te atiende Cristina Herrero, la nutricionista del centro.'},
+    {a:'Psicología',s:4,t:'Ansiedad, depresión, autoestima, problemas de pareja o duelo, desde el respeto y la empatía.',q:'Te atiende Cristina Tur, la psicóloga del centro.'}
+  ];
+  var deGuia=null;
+  function abreGuia(e){deGuia=e&&e.currentTarget;g1.hidden=false;g2.hidden=true;cierraMenu();guia.classList.add('ver');var f=guia.querySelector('.opciones button');if(f)f.focus({preventScroll:true});}
+  function cierraGuia(){if(!guia.classList.contains('ver'))return;guia.classList.remove('ver');if(deGuia)deGuia.focus({preventScroll:true});}
+  [].forEach.call(d.querySelectorAll('.abre-guia'),function(b){b.addEventListener('click',abreGuia);});
+  guia.querySelector('.cerrar-f').addEventListener('click',cierraGuia);
+  guia.addEventListener('click',function(e){if(e.target===guia)cierraGuia();});
+  [].forEach.call(guia.querySelectorAll('.opciones button'),function(b){b.addEventListener('click',function(){
+    var r=RES[+b.getAttribute('data-r')];rS=r.s;
+    g2.querySelector('.r-area').textContent=r.a;g2.querySelector('.r-txt').textContent=r.t;g2.querySelector('.r-quien').textContent=r.q;
+    g1.hidden=true;g2.hidden=false;g2.classList.remove('d-cambia');void g2.offsetWidth;g2.classList.add('d-cambia');
+    var f=g2.querySelector('.bt');if(f)f.focus({preventScroll:true});
+  });});
+  guia.querySelector('.otra').addEventListener('click',function(){g2.hidden=true;g1.hidden=false;guia.querySelector('.opciones button').focus();});
+  guia.querySelector('.ver-trat').addEventListener('click',function(){deGuia=null;cierraGuia();ponServ(rS);irA('tratamientos');});
+
+  /* ---- apariciones: solo se esconde lo que está por debajo de la pantalla ---- */
+  var alto=w.innerHeight;
+  var revs=[].slice.call(d.querySelectorAll('.rev,.foto-rev,.trazo'));
+  if(!reducido&&'IntersectionObserver' in w){
+    revs.forEach(function(el){if(el.getBoundingClientRect().top>alto*.94)el.classList.add('pre');else if(el.classList.contains('trazo'))el.classList.add('visto');});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
+      if(el.classList.contains('trazo')){el.classList.add('visto');return;}
+      var img=el.classList.contains('foto-rev')&&el.querySelector('img');
+      function abre(){el.classList.remove('pre');}
+      if(img&&!img.complete){img.loading='eager';img.addEventListener('load',function(){(img.decode?img.decode():Promise.resolve()).then(abre,abre);},{once:true});img.addEventListener('error',abre,{once:true});setTimeout(abre,2200);}
+      else abre();
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    revs.forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
+  }else{revs.forEach(function(el){if(el.classList.contains('trazo'))el.classList.add('visto');});}
+
+  /* ---- cabecera con sombra al bajar; sección actual marcada ---- */
+  var act=-1,pend=false;
+  function marco(){
+    pend=false;var vh=w.innerHeight,i=0;
+    h.classList.toggle('baja',w.scrollY>20);
+    secciones.forEach(function(s,k){if(s.getBoundingClientRect().top<=vh*.45)i=k;});
+    if(i!==act){act=i;mis.forEach(function(m){if(m.getAttribute('data-ir')===secciones[i].id)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current');});}
+  }
+  function pide(){if(!pend){pend=true;requestAnimationFrame(marco);}}
+  w.addEventListener('scroll',pide,{passive:true});
+  marco();
+
+  /* ---- opiniones que pasan solas ---- */
+  var op=d.querySelector('.o-banda'),marcha=function(){};
+  if(op){
+    var tira=op.querySelector('.o-tira'),its=[].slice.call(tira.children),n=its.length,k=0,timer=null,parado=reducido,visible=false,bP=op.querySelector('.pausa'),oN=op.querySelector('.o-num');
+    var cl1=its[0].cloneNode(true);cl1.setAttribute('aria-hidden','true');tira.appendChild(cl1);
+    function pon(j,an){tira.style.transition=an?'transform .7s cubic-bezier(.6,.05,.2,1)':'none';tira.style.transform='translate3d('+(-100*j)+'%,0,0)';oN.textContent=((j%n)+1)+' / '+n;}
+    tira.addEventListener('transitionend',function(){if(k===n){k=0;pon(0,false);}});
+    function sig(){if(k===n){k=0;pon(0,false);tira.offsetWidth;}k++;pon(k,true);}
+    function ant(){if(k===0){k=n;pon(n,false);tira.offsetWidth;}k--;pon(k,true);}
+    function icono(){bP.querySelector('.pp').setAttribute('d',parado?'M8 5.5v13l10.5-6.5z':'M8 6h3v12H8zM13 6h3v12h-3z');bP.setAttribute('aria-label',parado?'Seguir con las opiniones':'Pausar las opiniones');}
+    marcha=function(){clearInterval(timer);timer=null;if(!parado&&visible&&!h.classList.contains('abierto')&&!d.hidden)timer=setInterval(sig,2700);};
+    op.querySelector('.sig').addEventListener('click',function(){sig();marcha();});
+    op.querySelector('.ant').addEventListener('click',function(){ant();marcha();});
+    bP.addEventListener('click',function(){parado=!parado;icono();marcha();});
+    icono();
+    if('IntersectionObserver' in w){new IntersectionObserver(function(es){visible=es[0].isIntersecting;marcha();},{threshold:.3}).observe(op);}
+    d.addEventListener('visibilitychange',function(){marcha();});
+  }
+
+  /* ---- mapa: recorte con object-position y chinchetas fuera del marco redondo ---- */
+  var lm=d.querySelector('.ll-mapa'),mImg=lm.querySelector('img'),pinsE=[].slice.call(lm.querySelectorAll('.pin'));
+  function cl(v,a,b){return v<a?a:v>b?b:v;}
+  function pins(){
+    var W=lm.clientWidth,H=lm.clientHeight;if(!W||!H)return;
+    var m=mqM.matches,iw=m?900:1600,ih=m?1100:1300,cx=(m?50.01:58.13)/100,cy=(m?58.26:53.91)/100;
+    var s=Math.max(W/iw,H/ih),dw=iw*s,dh=ih*s;
+    var ox=cl(W*.5-cx*dw,W-dw,0),oy=cl(H*(m?.66:.56)-cy*dh,H-dh,0);
+    mImg.style.objectPosition=(dw>W?(ox/(W-dw)*100):50).toFixed(2)+'% '+(dh>H?(oy/(H-dh)*100):50).toFixed(2)+'%';
+    pinsE.forEach(function(p){
+      var x=ox+parseFloat(p.getAttribute(m?'data-xm':'data-x'))/100*dw,y=oy+parseFloat(p.getAttribute(m?'data-ym':'data-y'))/100*dh;
+      var fuera=x<0||y<0||x>W||y>H;p.classList.toggle('fuera',fuera);
+      x=cl(x,18,W-18);y=cl(y,22,H-22);
+      p.classList.toggle('izq',x>W-200);
+      p.style.left=x.toFixed(1)+'px';p.style.top=y.toFixed(1)+'px';
+    });
+  }
+  pins();
+  var tRes=null;
+  w.addEventListener('resize',function(){clearTimeout(tRes);tRes=setTimeout(pins,120);pide();});
+
+  /* ---- entrada: la espalda se alinea ---- */
+  if(h.classList.contains('entra')){
+    var hero=d.querySelector('.p-img'),mueve=d.querySelector('.p-mueve'),ya=false,listo=0,cont=null;
+    function montaVertebras(){
+      var N=mqM.matches?7:8,src=hero.currentSrc||hero.src;
+      cont=d.createElement('div');cont.className='vertebras';
+      for(var i=0;i<N;i++){
+        var vb=d.createElement('div'),im=d.createElement('img');vb.className='vb';
+        vb.style.top=(i*100/N).toFixed(4)+'%';vb.style.height=(100/N+.02).toFixed(4)+'%';
+        var u=i/(N-1),dx=Math.sin(u*Math.PI*2)*(mqM.matches?7:5.6);
+        vb.style.setProperty('--dx',dx.toFixed(2)+'vw');
+        vb.style.setProperty('--dl',((N-1-i)*75+60)+'ms');
+        im.src=src;im.alt='';im.style.top=(-i*100)+'%';im.style.height=(N*100)+'%';
+        vb.appendChild(im);cont.appendChild(vb);
+      }
+      mueve.appendChild(cont);
+    }
+    function arranca(){if(ya)return;ya=true;montaVertebras();requestAnimationFrame(function(){h.classList.add('arranca');});}
+    function uno(){if(++listo>=2)arranca();}
+    if(hero.complete)uno();else{hero.addEventListener('load',uno,{once:true});hero.addEventListener('error',uno,{once:true});}
+    if(d.fonts&&d.fonts.ready)d.fonts.ready.then(uno);else uno();
+    setTimeout(arranca,700);
+    var hecho=false;
+    var recoge=function(){if(hecho)return;hecho=true;h.classList.remove('entra','arranca');if(cont&&cont.parentNode)cont.parentNode.removeChild(cont);};
+    var cab=d.querySelector('.cab');
+    cab.addEventListener('animationend',function(e){if(e.target===cab)recoge();});
+    setTimeout(recoge,5200);
+    w.addEventListener('scroll',function(){if(w.scrollY>40){arranca();}},{passive:true});
+  }
+  w.__animOk=true;
+})();
+</script>
+</body>
+</html>
