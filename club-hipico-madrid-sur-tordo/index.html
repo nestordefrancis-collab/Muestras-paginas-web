@@ -9,6 +9,7 @@
 <script>
 (function(d){var h=d.documentElement;h.classList.add('js');
 var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!location.hash&&'scrollRestoration' in history)history.scrollRestoration='manual';
 if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
 d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classList.remove('js','entra','arranca');}});})(document);
 </script>
@@ -76,8 +77,9 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 main img{transition:opacity .6s ease}
 .js main img.espera{opacity:0}
 .js .f-foto:not(.cargada) .bg-finca{opacity:0}
-.foto-rev .marco>*,.foto-rev.marco>*{transition:transform 1.6s var(--curva),opacity 1s ease}
-.js .foto-rev.pre .marco>*,.js .foto-rev.pre.marco>*{opacity:0;transform:scale(1.06)}
+/* las fotos aparecen enteras: sube el marco con la foto ya nítida dentro (nunca de borroso a nítido) */
+.foto-rev:not(.rev){transition:opacity .9s ease,transform 1.2s var(--curva)}
+.js .foto-rev.pre:not(.rev){opacity:0;transform:translateY(26px)}
 .cabeza{font-family:var(--mont);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.12}
 
 /* ===== 1 · Portada (Casas Novas) ===== */
@@ -158,8 +160,7 @@ main img{transition:opacity .6s ease}
 .bloque{display:grid;width:100%;height:min(calc(100vh - var(--cab) - 80px),760px);height:min(calc(100svh - var(--cab) - 80px),760px);min-height:460px}
 .finca .bloque{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
 .f-foto{position:relative;overflow:hidden}
-.f-foto .bg-finca{position:absolute;inset:0;background-color:#8F8A7E;background-position:62% 40%;transition:transform 1.6s var(--curva),opacity 1s ease}
-.js .f-foto.pre .bg-finca{opacity:0;transform:scale(1.06)}
+.f-foto .bg-finca{position:absolute;inset:0;background-color:#8F8A7E;background-position:62% 40%;transition:opacity .6s ease}
 .f-sobre{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(34px,6vh,72px) clamp(30px,5.6vw,80px)}
 .f-sobre h2{font-size:clamp(28px,2.9vw,44px);color:var(--tinta);max-width:10.5em}
 .f-sobre .bt{align-self:flex-start;background:var(--crema)}
@@ -332,6 +333,12 @@ main img{transition:opacity .6s ease}
   .p-mueve img{object-position:28% 20%}
   .p-foto::after{background:linear-gradient(180deg,rgba(20,17,10,.5) 0%,rgba(20,17,10,.2) 16%,rgba(20,17,10,.45) 42%,rgba(20,17,10,.7) 60%,rgba(30,26,10,.96) calc(100% - var(--banda)))}
   .p-centro{justify-content:flex-end;padding-bottom:34px}
+  /* en el iPhone la barra de Safari flota encima de la página: la portada llega hasta abajo del todo (lvh) para que
+     no asome la sección siguiente, y la banda se alarga por detrás de la barra con las cifras por encima de ella */
+  .portada{min-height:100vh;min-height:100lvh}
+  .p-banda{height:calc(var(--banda) + 100lvh - 100svh);padding-bottom:calc(100lvh - 100svh)}
+  .p-centro{bottom:calc(var(--banda) + 100lvh - 100svh)}
+  .p-foto::after{background:linear-gradient(180deg,rgba(20,17,10,.5) 0%,rgba(20,17,10,.2) 16%,rgba(20,17,10,.45) 42%,rgba(20,17,10,.7) 60%,rgba(30,26,10,.96) calc(100% - var(--banda) - 100lvh + 100svh))}
   .lockup h1{font-size:clamp(27px,8.4vw,34px)}
   .p-ed{font-size:clamp(11px,3.3vw,13px)}
   .p-raya{height:4px;margin:11px 0 10px}
@@ -433,7 +440,7 @@ main img{transition:opacity .6s ease}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rev.pre{opacity:1;transform:none}
-  .js .foto-rev.pre .marco>*,.js .foto-rev.pre.marco>*{opacity:1;transform:none}
+  .js .foto-rev.pre:not(.rev){opacity:1;transform:none}
 }
 </style>
 </head>
@@ -791,11 +798,14 @@ main img{transition:opacity .6s ease}
     revs.forEach(function(el){if(el.getBoundingClientRect().top>alto*.94)el.classList.add('pre');});
     var io=new IntersectionObserver(function(es){es.forEach(function(en){
       if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
+      /* una foto no aparece hasta estar descargada y descodificada: así entra ya nítida */
       var img=el.classList.contains('foto-rev')&&el.querySelector('img');
       function abre(){el.classList.remove('pre');}
-      if(img&&!img.complete){img.loading='eager';img.addEventListener('load',function(){(img.decode?img.decode():Promise.resolve()).then(abre,abre);},{once:true});img.addEventListener('error',abre,{once:true});setTimeout(abre,2200);}
+      var dec=function(){(img.decode?img.decode():Promise.resolve()).then(abre,abre);};
+      if(img){img.loading='eager';if(img.complete&&img.naturalWidth)dec();else{img.addEventListener('load',dec,{once:true});img.addEventListener('error',abre,{once:true});}setTimeout(abre,2200);}
+      else if(el.classList.contains('f-foto')&&!el.classList.contains('cargada')){el._abre=abre;setTimeout(abre,2200);}
       else abre();
-    });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    });},{rootMargin:'0px 0px -4% 0px',threshold:.04});
     revs.forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }
 
@@ -899,7 +909,10 @@ main img{transition:opacity .6s ease}
   fondos.forEach(function(el){
     var cs=getComputedStyle(el),caja=el.closest('.f-foto')||el,m=/url\(["']?(.*?)["']?\)$/.exec(cs.backgroundImage);
     if(!m||cs.display==='none'){caja.classList.add('cargada');return;}
-    var i=new Image();i.onload=i.onerror=function(){caja.classList.add('cargada');};i.src=m[1];
+    var i=new Image();i.onload=i.onerror=function(){
+      var fin=function(){caja.classList.add('cargada');if(caja._abre)caja._abre();};
+      (i.decode?i.decode():Promise.resolve()).then(fin,fin);
+    };i.src=m[1];
   });
   function pideFotos(){fotos.forEach(function(im){im.loading='eager';});}
   if(d.readyState==='complete')setTimeout(pideFotos,150);
