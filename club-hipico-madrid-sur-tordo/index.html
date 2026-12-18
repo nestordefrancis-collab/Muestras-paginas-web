@@ -72,6 +72,10 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 .js .rev.pre{opacity:0;transform:translateY(14px)}
 .marco{position:relative;overflow:hidden;background-color:#D9D1BD;background-position:center;background-size:cover;background-repeat:no-repeat}
 .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ninguna foto se ve a medio cargar: espera entera y sale con un fundido sobre su versión borrosa */
+main img{transition:opacity .6s ease}
+.js main img.espera{opacity:0}
+.js .f-foto:not(.cargada) .bg-finca{opacity:0}
 .foto-rev .marco>*,.foto-rev.marco>*{transition:transform 1.6s var(--curva),opacity 1s ease}
 .js .foto-rev.pre .marco>*,.js .foto-rev.pre.marco>*{opacity:0;transform:scale(1.06)}
 .cabeza{font-family:var(--mont);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.12}
@@ -879,6 +883,28 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
     setTimeout(arranca,700);
     w.addEventListener('scroll',function(){if(w.scrollY>40)arranca();},{passive:true});
   }
+  /* ---- fotos: se piden todas en cuanto ha cargado la portada (Safari pide las «lazy» cuando ya asoman)
+     y cada una sale entera, nunca pintándose a trozos ---- */
+  var fotos=[].slice.call(d.querySelectorAll('main img[loading="lazy"]'));
+  fotos.forEach(function(im){
+    if(im.complete&&im.naturalWidth)return;
+    im.classList.add('espera');
+    im.addEventListener('load',function(){
+      var p=im.decode?im.decode():null;
+      (p&&p.then?p:Promise.resolve()).then(null,function(){}).then(function(){im.classList.remove('espera');});
+    },{once:true});
+    im.addEventListener('error',function(){im.classList.remove('espera');},{once:true});
+  });
+  var fondos=[].slice.call(d.querySelectorAll('.f-foto .bg-finca,.m-lado .bg-corte'));
+  fondos.forEach(function(el){
+    var cs=getComputedStyle(el),caja=el.closest('.f-foto')||el,m=/url\(["']?(.*?)["']?\)$/.exec(cs.backgroundImage);
+    if(!m||cs.display==='none'){caja.classList.add('cargada');return;}
+    var i=new Image();i.onload=i.onerror=function(){caja.classList.add('cargada');};i.src=m[1];
+  });
+  function pideFotos(){fotos.forEach(function(im){im.loading='eager';});}
+  if(d.readyState==='complete')setTimeout(pideFotos,150);
+  else w.addEventListener('load',function(){setTimeout(pideFotos,150);},{once:true});
+
   w.__animOk=true;
 })();
 </script>
