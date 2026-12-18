@@ -77,9 +77,14 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 main img{transition:opacity .6s ease}
 .js main img.espera{opacity:0}
 .js .f-foto:not(.cargada) .bg-finca{opacity:0}
-/* las fotos aparecen enteras: sube el marco con la foto ya nítida dentro (nunca de borroso a nítido) */
-.foto-rev:not(.rev){transition:opacity .9s ease,transform 1.2s var(--curva)}
-.js .foto-rev.pre:not(.rev){opacity:0;transform:translateY(26px)}
+/* las fotos nunca se esconden: ya están puestas cuando asoman y solo se asientan con una escala leve
+   (en Safari, un recuadro vacío que se va llenando al bajar parece una web que carga mal) */
+.foto-rev .marco img,.foto-rev .bg-finca{transition:transform 1.6s var(--curva),opacity .6s ease}
+.js .foto-rev.pre .marco img,.js .foto-rev.pre .bg-finca{transform:scale(1.07)}
+/* en las tarjetas de clases la foto se queda quieta y solo sube el texto de debajo */
+.js .carta.rev.pre{opacity:1;transform:none}
+.carta>:not(.marco){transition:opacity .9s var(--curva),transform .9s var(--curva);transition-delay:calc(var(--i) * .1s)}
+.js .carta.pre>:not(.marco){opacity:0;transform:translateY(14px)}
 .cabeza{font-family:var(--mont);font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.12}
 
 /* ===== 1 · Portada (Casas Novas) ===== */
@@ -440,7 +445,8 @@ main img{transition:opacity .6s ease}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rev.pre{opacity:1;transform:none}
-  .js .foto-rev.pre:not(.rev){opacity:1;transform:none}
+  .js .foto-rev.pre .marco img,.js .foto-rev.pre .bg-finca{transform:none}
+  .js .carta.pre>:not(.marco){opacity:1;transform:none}
 }
 </style>
 </head>
@@ -798,14 +804,9 @@ main img{transition:opacity .6s ease}
     revs.forEach(function(el){if(el.getBoundingClientRect().top>alto*.94)el.classList.add('pre');});
     var io=new IntersectionObserver(function(es){es.forEach(function(en){
       if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
-      /* una foto no aparece hasta estar descargada y descodificada: así entra ya nítida */
-      var img=el.classList.contains('foto-rev')&&el.querySelector('img');
-      function abre(){el.classList.remove('pre');}
-      var dec=function(){(img.decode?img.decode():Promise.resolve()).then(abre,abre);};
-      if(img){img.loading='eager';if(img.complete&&img.naturalWidth)dec();else{img.addEventListener('load',dec,{once:true});img.addEventListener('error',abre,{once:true});}setTimeout(abre,2200);}
-      else if(el.classList.contains('f-foto')&&!el.classList.contains('cargada')){el._abre=abre;setTimeout(abre,2200);}
-      else abre();
-    });},{rootMargin:'0px 0px -4% 0px',threshold:.04});
+      /* se dispara en cuanto asoma el primer píxel: nada llega vacío a la pantalla */
+      el.classList.remove('pre');
+    });},{rootMargin:'0px',threshold:0});
     revs.forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }
 
@@ -910,7 +911,7 @@ main img{transition:opacity .6s ease}
     var cs=getComputedStyle(el),caja=el.closest('.f-foto')||el,m=/url\(["']?(.*?)["']?\)$/.exec(cs.backgroundImage);
     if(!m||cs.display==='none'){caja.classList.add('cargada');return;}
     var i=new Image();i.onload=i.onerror=function(){
-      var fin=function(){caja.classList.add('cargada');if(caja._abre)caja._abre();};
+      var fin=function(){caja.classList.add('cargada');};
       (i.decode?i.decode():Promise.resolve()).then(fin,fin);
     };i.src=m[1];
   });
