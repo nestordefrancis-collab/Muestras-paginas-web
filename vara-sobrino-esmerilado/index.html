@@ -709,7 +709,8 @@ h2 em,h1 em{font-style:normal;color:var(--cian-o)}
         if((fotoP.complete&&fotoP.naturalWidth)||performance.now()-t0>700){arranca();}else{requestAnimationFrame(espera);}
       })();
       addEventListener('scroll',function(){if(window.scrollY>40)finEntrada();},{passive:true});
-      addEventListener('resize',finEntrada);
+      /* solo si cambia el ancho: en Android la barra de direcciones mueve el alto y cortaba la entrada */
+      var an0=innerWidth;addEventListener('resize',function(){if(innerWidth!==an0)finEntrada();});
     }
   }
 
