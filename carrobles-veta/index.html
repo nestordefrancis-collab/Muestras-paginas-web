@@ -210,20 +210,20 @@ html.tono-oscuro .presu .pul{background:#fff;color:var(--tinta);border-color:#ff
 html.intro .vano{display:block;position:fixed;left:0;top:0;width:100%;height:100%;z-index:100;pointer-events:none;background:#F4F1EC}
 html.intro .vano.dibujado{background:transparent}
 html.intro .vano-nom{display:block;position:fixed;left:0;right:0;z-index:101;text-align:center;pointer-events:none;opacity:0;
-  font:400 clamp(20px,2.4vw,26px)/1.2 var(--serif);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--tinta);transition:opacity .25s}
+  font:400 clamp(20px,2.4vw,26px)/1.2 var(--serif);letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--tinta);transition:opacity .5s}
 .vano-nom small{display:block;margin-top:8px;font:500 11px/1.3 var(--sans);letter-spacing:.22em;padding-left:.22em;color:var(--gris)}
 html.intro .vano-nom.listo{opacity:1}
-html.intro .vano-nom.fuera{opacity:0;transition:opacity .25s}
+html.intro .vano-nom.fuera{opacity:0;transition:opacity .35s}
 html.intro .h-txt>*,html.intro .logo,html.intro .tag,html.intro .presu{opacity:0}
-html.sale .h-txt>*{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+html.sale .h-txt>*{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1)}
 html.intro .h-txt>*{transform:translateY(12px)}
-html.sale .h-txt>:nth-child(2){transition-delay:.05s}
-html.sale .h-txt>:nth-child(3){transition-delay:.1s}
-html.sale .h-txt>:nth-child(4){transition-delay:.15s}
-html.sale .logo,html.sale .tag,html.sale .presu{opacity:1;transition:opacity .4s .15s}
+html.sale .h-txt>:nth-child(2){transition-delay:.08s}
+html.sale .h-txt>:nth-child(3){transition-delay:.16s}
+html.sale .h-txt>:nth-child(4){transition-delay:.24s}
+html.sale .logo,html.sale .tag,html.sale .presu{opacity:1;transition:opacity .6s .3s}
 
 /* ── Entradas al bajar ─────────────────────────────────────────── */
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rev.pre{opacity:0;transform:translateY(14px)}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
 .losa img{transition:scale 1.6s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
@@ -610,7 +610,7 @@ html.sale .logo,html.sale .tag,html.sale .presu{opacity:1;transition:opacity .4s
   if (!quieto && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .04 });
     $$('.rev,.losa').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('pre'); io.observe(el); }
     });
@@ -653,7 +653,7 @@ html.sale .logo,html.sale .tag,html.sale .presu{opacity:1;transition:opacity .4s
       ctx.fillStyle = '#F4F1EC'; ctx.fill('evenodd');
     };
     pon(s0); vano.classList.add('dibujado');
-    var T0 = 260, DUR = 640, ini = null;
+    var T0 = 450, DUR = 950, ini = null;
     var paso = function (t) {
       if (ini === null) ini = t;
       var p = Math.max(0, Math.min(1, (t - ini - T0) / DUR));
@@ -664,10 +664,10 @@ html.sale .logo,html.sale .tag,html.sale .presu{opacity:1;transition:opacity .4s
       else {
         vano.remove(); vNom.remove();
         html.classList.add('sale');
-        setTimeout(function () { html.classList.remove('intro', 'sale'); }, 780);
+        setTimeout(function () { html.classList.remove('intro', 'sale'); }, 1100);
       }
     };
-    /* el zum espera a la foto de la portada, pero como mucho 450 ms: sin ella, se ve su
+    /* el zum espera a la foto de la portada, pero como mucho 700 ms: sin ella, se ve su
        marcador borroso, que tiene los mismos tonos */
     var fotoP = $('.h-foto img');
     var una = false, arranca = function () { if (!una) { una = true; requestAnimationFrame(paso); } };
@@ -675,7 +675,7 @@ html.sale .logo,html.sale .tag,html.sale .presu{opacity:1;transition:opacity .4s
     else {
       fotoP.addEventListener('load', arranca);
       fotoP.addEventListener('error', arranca);
-      setTimeout(arranca, 450);
+      setTimeout(arranca, 700);
     }
   }
   /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado

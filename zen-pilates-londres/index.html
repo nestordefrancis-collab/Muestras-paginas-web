@@ -250,29 +250,29 @@ html.es-tel .solo-pc,html:not(.es-tel) .solo-tel{display:none}
 /* ── Entrada: el logo aparece en grande sobre la portada y la esfera viaja a su sitio ── */
 .velo{display:none}
 html.intro .velo{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;
-  background:rgba(245,241,235,.9);transition:background .5s cubic-bezier(.6,0,.3,1)}
-.intro-esf{width:min(30vmin,200px);height:min(30vmin,200px);opacity:0;transform:scale(.86);transition:opacity .35s,transform .55s cubic-bezier(.3,.7,.2,1)}
+  background:rgba(245,241,235,.9);transition:background .9s cubic-bezier(.6,0,.3,1)}
+.intro-esf{width:min(30vmin,200px);height:min(30vmin,200px);opacity:0;transform:scale(.86);transition:opacity .7s,transform 1.1s cubic-bezier(.3,.7,.2,1)}
 .intro-esf svg{width:100%;height:100%}
-.intro-rot{display:block;width:min(19vmin,128px);height:auto;margin-top:min(3vmin,20px);color:var(--ambar);opacity:0;transform:translateY(10px);transition:opacity .35s .08s,transform .45s .08s cubic-bezier(.2,.7,.2,1)}
-.intro-l{margin-top:min(4vmin,26px);font:400 11.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris);opacity:0;transition:opacity .3s}
+.intro-rot{display:block;width:min(19vmin,128px);height:auto;margin-top:min(3vmin,20px);color:var(--ambar);opacity:0;transform:translateY(10px);transition:opacity .7s .15s,transform .9s .15s cubic-bezier(.2,.7,.2,1)}
+.intro-l{margin-top:min(4vmin,26px);font:400 11.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gris);opacity:0;transition:opacity .7s}
 html.i1 .intro-esf{opacity:1;transform:none}
 html.i1 .intro-rot{opacity:1;transform:none}
 html.i2 .intro-l{opacity:1}
 html.i3 .velo{background:rgba(245,241,235,0)}
-html.i3 .intro-rot,html.i3 .intro-l{opacity:0;transition:opacity .2s}
-html.i3 .intro-esf{transition:transform .55s cubic-bezier(.65,0,.25,1)}
+html.i3 .intro-rot,html.i3 .intro-l{opacity:0;transition:opacity .35s}
+html.i3 .intro-esf{transition:transform 1s cubic-bezier(.65,0,.25,1)}
 html.intro .logo-esf,html.intro .logo-rot,html.intro .carril,html.intro .ini-txt>*{opacity:0}
 html.intro .ini-txt>*{transform:translateY(14px)}
 html.sale .logo-esf{opacity:1}
-html.sale .logo-rot,html.sale .carril{opacity:1;transition:opacity .45s .05s}
-html.sale .ini-txt>*{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
-html.sale .ini-txt>:nth-child(2){transition-delay:.05s}
-html.sale .ini-txt>:nth-child(3){transition-delay:.1s}
-html.sale .ini-txt>:nth-child(4){transition-delay:.15s}
-html.sale .ini-txt>:nth-child(5){transition-delay:.2s}
+html.sale .logo-rot,html.sale .carril{opacity:1;transition:opacity .7s .1s}
+html.sale .ini-txt>*{opacity:1;transform:none;transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+html.sale .ini-txt>:nth-child(2){transition-delay:.08s}
+html.sale .ini-txt>:nth-child(3){transition-delay:.16s}
+html.sale .ini-txt>:nth-child(4){transition-delay:.24s}
+html.sale .ini-txt>:nth-child(5){transition-delay:.32s}
 
 /* ── Entradas al bajar ─────────────────────────────────────────── */
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rev.pre{opacity:0;transform:translateY(14px)}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
 .apa img{transition:scale 1.6s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
@@ -768,7 +768,7 @@ html.sale .ini-txt>:nth-child(5){transition-delay:.2s}
   if (!quieto && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .04 });
     $$('.rev,.apa,.linea-t').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('pre'); io.observe(el); }
     });
@@ -780,25 +780,25 @@ html.sale .ini-txt>:nth-child(5){transition-delay:.2s}
     var esf = $('#intro-esf'), dest = $('#logo-esf');
     var empieza = function () {
       requestAnimationFrame(function () { html.classList.add('i1'); });
-      setTimeout(function () { html.classList.add('i2'); }, 200);
+      setTimeout(function () { html.classList.add('i2'); }, 650);
       setTimeout(function () {
         var a = esf.getBoundingClientRect(), b = dest.getBoundingClientRect();
         var k = b.width / a.width;
         var dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
         html.classList.add('i3');
         esf.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
-      }, 620);
+      }, 1450);
       setTimeout(function () {
         html.classList.add('sale');
         $('#intro').remove();
-        setTimeout(function () { html.classList.remove('intro', 'i1', 'i2', 'i3', 'sale'); }, 820);
-      }, 1180);
+        setTimeout(function () { html.classList.remove('intro', 'i1', 'i2', 'i3', 'sale'); }, 1200);
+      }, 2480);
     };
     /* espera a la foto de la portada, como mucho 600 ms: se ve a través del velo */
     var fotoP = $('.ini-foto img'), una = false;
     var arranca = function () { if (!una) { una = true; empieza(); } };
     if (fotoP.complete && fotoP.naturalWidth) arranca();
-    else { fotoP.addEventListener('load', arranca); fotoP.addEventListener('error', arranca); setTimeout(arranca, 400); }
+    else { fotoP.addEventListener('load', arranca); fotoP.addEventListener('error', arranca); setTimeout(arranca, 600); }
   }
   /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
      con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */

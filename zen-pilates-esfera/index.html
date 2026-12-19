@@ -248,23 +248,23 @@ html.es-tel .solo-pc,html:not(.es-tel) .solo-tel{display:none}
 /* ── Entrada: las fotos salen apiladas del centro y se reparten como bolas ── */
 html.intro .orb{opacity:0}
 html.intro.mazo .orb{opacity:1;transform:translate(var(--dx,0),var(--dy,0)) scale(.42) rotate(-8deg);transition:none}
-html.intro.mazo.suelta .orb{transform:none;transition:transform .9s var(--muelle),opacity .3s}
+html.intro.mazo.suelta .orb{transform:none;transition:transform 1.25s var(--muelle),opacity .4s}
 html.intro .ini-txt>*,html.intro .logo,html.intro .reserva,html.intro .anillo{opacity:0}
 html.intro .ini-txt>*{transform:translateY(18px)}
-html.intro.suelta .ini-txt>*{opacity:1;transform:none;transition:opacity .5s .15s,transform .65s .15s var(--suave)}
-html.intro.suelta .ini-txt>:nth-child(2){transition-delay:.2s}
-html.intro.suelta .ini-txt>:nth-child(3){transition-delay:.26s}
-html.intro.suelta .ini-txt>:nth-child(4){transition-delay:.32s}
-html.intro.suelta .logo,html.intro.suelta .reserva,html.intro.suelta .anillo{opacity:1;transition:opacity .45s .4s}
+html.intro.suelta .ini-txt>*{opacity:1;transform:none;transition:opacity .8s .45s,transform 1s .45s var(--suave)}
+html.intro.suelta .ini-txt>:nth-child(2){transition-delay:.55s}
+html.intro.suelta .ini-txt>:nth-child(3){transition-delay:.65s}
+html.intro.suelta .ini-txt>:nth-child(4){transition-delay:.75s}
+html.intro.suelta .logo,html.intro.suelta .reserva,html.intro.suelta .anillo{opacity:1;transition:opacity .7s .9s}
 
 /* ── Entradas al bajar ─────────────────────────────────────────── */
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s var(--suave)}
+.rev{transition:opacity .9s ease,transform .9s var(--suave)}
 .js .rev.pre{opacity:0;transform:translateY(16px)}
 .pop{transition:opacity .6s ease,transform 1.1s var(--muelle)}
 .js .pop.pre{opacity:0;transform:scale(.86)}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
 .js .tj.pop.pre,.js .circ.pop.pre,.js .l-mapa.pop.pre{opacity:1;transform:none}
-.tj h3,.tj p{transition:opacity .7s ease,translate .8s var(--suave)}
+.tj h3,.tj p{transition:opacity .9s ease,translate 1.1s var(--suave)}
 .js .tj.pre h3,.js .tj.pre p{opacity:0;translate:0 12px}
 .circ img{transition:scale 1.6s var(--suave),opacity .6s ease}
 .js .circ.pre img,.js .tj.pre .circ img{scale:1.07}
@@ -698,7 +698,7 @@ html.intro.suelta .logo,html.intro.suelta .reserva,html.intro.suelta .anillo{opa
   if (!quieto && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: .04 });
     $$('.rev,.pop').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('pre'); io.observe(el); }
     });
@@ -713,22 +713,22 @@ html.intro.suelta .logo,html.intro.suelta .reserva,html.intro.suelta .anillo{opa
       var r = o.getBoundingClientRect();
       o.style.setProperty('--dx', (cx - (r.left + r.width / 2)).toFixed(1) + 'px');
       o.style.setProperty('--dy', (cy - (r.top + r.height / 2)).toFixed(1) + 'px');
-      o.style.transitionDelay = (k * .04).toFixed(2) + 's';
+      o.style.transitionDelay = (k * .07).toFixed(2) + 's';
     });
     html.classList.add('mazo');
     var empieza = function () {
       void d.body.offsetWidth;
-      setTimeout(function () { html.classList.add('suelta'); }, 160);
+      setTimeout(function () { html.classList.add('suelta'); }, 380);
       setTimeout(function () {
         orbes.forEach(function (o) { o.style.transitionDelay = ''; });
         html.classList.remove('intro', 'mazo', 'suelta');
-      }, 1650);
+      }, 2700);
     };
     /* espera a la foto grande, como mucho 600 ms: sin ella se ve su marcador borroso */
     var foto = $('.o1 img'), una = false;
     var arranca = function () { if (!una) { una = true; requestAnimationFrame(empieza); } };
     if (foto.complete && foto.naturalWidth) arranca();
-    else { foto.addEventListener('load', arranca); foto.addEventListener('error', arranca); setTimeout(arranca, 450); }
+    else { foto.addEventListener('load', arranca); foto.addEventListener('error', arranca); setTimeout(arranca, 600); }
   }
   /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
      con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */

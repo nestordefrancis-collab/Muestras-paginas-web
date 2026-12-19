@@ -111,14 +111,14 @@ h2{font-size:clamp(32px,3.6vw,56px);line-height:1}
 .servicio li+li::before{content:" · "}
 
 /* entradas suaves: suben un poco y aparecen */
-.sube{transition:opacity .5s cubic-bezier(.2,.7,.2,1), transform .9s var(--suave)}
+.sube{transition:opacity .9s var(--suave), transform .9s var(--suave)}
 .js .pre .sube{opacity:0;transform:translateY(14px);transition:none}
 
 /* fotos */
 .fotos{min-width:0;height:100%;max-height:660px;display:grid;gap:12px}
 .foto{margin:0;min-width:0;min-height:0;display:flex;flex-direction:column}
 .marco{position:relative;overflow:hidden;background:var(--mesa) var(--ph) center/cover no-repeat;flex:1;min-height:0}
-.marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--suave), transform 1.6s var(--suave)}
+.marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s var(--suave), transform 1.4s var(--suave)}
 .marco.contiene{background:var(--papel)}
 .marco.contiene img{object-fit:contain;background:var(--papel)}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
@@ -572,7 +572,7 @@ h2{font-size:clamp(32px,3.6vw,56px);line-height:1}
         s.classList.add('pre');
         [].forEach.call(s.querySelectorAll('.marco'), function (m) { m.classList.add('espera'); });
       }
-      [].forEach.call(s.querySelectorAll('.sube'), function (el, i) { el.style.transitionDelay = (Math.min(i, 8) * 45) + 'ms'; });
+      [].forEach.call(s.querySelectorAll('.sube'), function (el, i) { el.style.transitionDelay = (i * 90) + 'ms'; });
       [].forEach.call(s.querySelectorAll('.carta i'), function (el, i) { el.style.transitionDelay = (200 + i * 35) + 'ms'; });
     });
     var io = new IntersectionObserver(function (ents) {
@@ -580,10 +580,10 @@ h2{font-size:clamp(32px,3.6vw,56px);line-height:1}
         if (!en.isIntersecting) return;
         var s = en.target; io.unobserve(s);
         s.classList.remove('pre');
-        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m) { m.classList.remove('espera'); });
+        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m, i) { setTimeout(function () { m.classList.remove('espera'); }, 150 + i * 120); });
         setTimeout(function () { [].forEach.call(s.querySelectorAll('.sube'), function (el) { el.style.transitionDelay = ''; }); }, 1800);
       });
-    }, { threshold: 0, rootMargin: '0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
     secciones.forEach(function (s) { if (s.classList.contains('pre')) io.observe(s); });
   }
 

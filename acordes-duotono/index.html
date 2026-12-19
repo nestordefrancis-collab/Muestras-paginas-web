@@ -131,7 +131,7 @@ h1 .r,h2 .r{color:var(--rojo)}
 .marco figcaption,.pie-foto{position:absolute;left:0;bottom:0;z-index:2;font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--negro);color:#fff;padding:8px 10px}
 
 /* entradas: aparecen y suben 14 px */
-.ap{transition:opacity .5s cubic-bezier(.2,.7,.2,1), transform .9s var(--suave)}
+.ap{transition:opacity .9s var(--suave), transform .9s var(--suave)}
 .js .pre .ap{opacity:0;transform:translateY(14px);transition:none}
 .js .pre .ficha-c.ap,.js .pre .marco.ap,.js .pre .persiana.ap{opacity:1;transform:none}
 
@@ -662,17 +662,17 @@ h1 .r,h2 .r{color:var(--rojo)}
         s.classList.add('pre');
         [].forEach.call(s.querySelectorAll('.marco'), function (m) { m.classList.add('espera'); });
       }
-      [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (Math.min(i, 8) * 45) + 'ms'; });
+      [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (i * 90) + 'ms'; });
     });
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) {
         if (!en.isIntersecting) return;
         var s = en.target; io.unobserve(s);
         s.classList.remove('pre');
-        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m) { m.classList.remove('espera'); });
+        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m, i) { setTimeout(function () { m.classList.remove('espera'); }, 150 + i * 120); });
         setTimeout(function () { [].forEach.call(s.querySelectorAll('.ap'), function (el) { el.style.transitionDelay = ''; }); }, 2200);
       });
-    }, { threshold: 0, rootMargin: '0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -22% 0px' });
     secciones.forEach(function (s) { if (s.classList.contains('pre')) io.observe(s); });
   }
 

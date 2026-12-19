@@ -212,22 +212,22 @@ html.abierto .menu{opacity:1;visibility:visible;transform:none;transition:opacit
 .v-nav{display:flex;gap:10px;margin-top:18px}
 
 /* ---- movimiento: aparece lo que estaba por debajo de la pantalla ---- */
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) * .6),translate .9s var(--ease) var(--d,0s)}
+.rev{transition:opacity .9s var(--ease) var(--d,0s),translate .9s var(--ease) var(--d,0s)}
 .js .rev.pre{opacity:0;translate:0 18px}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
 .js .tarjeta.rev.pre{opacity:1;translate:none}
-.tarjeta h3,.tarjeta p{transition:opacity .5s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) * .6),translate .8s var(--ease) var(--d,0s)}
+.tarjeta h3,.tarjeta p{transition:opacity .9s var(--ease) var(--d,0s),translate .9s var(--ease) var(--d,0s)}
 .js .tarjeta.pre h3,.js .tarjeta.pre p{opacity:0;translate:0 14px}
 .js .tarjeta.pre .ft img,.js .carril.pre .obra img{scale:1.07}
 .js img.sin-llegar{opacity:0!important}
-.abre img{transition:scale 1.6s var(--ease) calc(var(--d,0s) * .4),opacity .6s ease}
+.abre img{transition:scale 1.6s var(--ease) var(--d,0s),opacity .6s ease}
 .js .abre.pre img{scale:1.1}
 .js .ln.pre::after{transform:scaleX(0)}
-.ln > *{transition:opacity .5s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) * .6)}
+.ln > *{transition:opacity .8s var(--ease) calc(var(--d,0s) + .15s)}
 .js .ln.pre > *{opacity:0}
 .js .m-vista.pre img{scale:1.04}
 .js .m-vista.pre .pin{opacity:0;translate:0 -18px}
-.desliza{transition:opacity .5s cubic-bezier(.2,.7,.2,1) calc(var(--d,0s) * .6),translate .9s var(--ease) calc(var(--d,0s) * .6)}
+.desliza{transition:opacity .9s var(--ease) var(--d,0s),translate 1.1s var(--ease) var(--d,0s)}
 .js .desliza.pre{opacity:0;translate:70px 0}
 .js .carril.desliza.pre{opacity:1;translate:none}
 
@@ -255,14 +255,14 @@ html.entra .ent{display:flex;position:fixed;inset:0;z-index:200;background:var(-
 @keyframes funde{from{opacity:0}to{opacity:1}}
 @keyframes baja{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 html.entra .p-a,html.entra .cab{opacity:0}
-html.entra.arranca .pz{animation:pieza .56s calc(.05s + var(--t) * .4) both,nada .01s linear .83s forwards}
-html.entra.arranca .ent-entero{animation:vale .01s linear .83s forwards}
-html.entra.arranca .ent-logo{animation:late .3s cubic-bezier(.3,.7,.4,1) .83s,nada .22s ease 1.15s forwards}
-html.entra.arranca .ent-sub{animation:subt .3s var(--ease) .78s both,nada .22s ease 1.15s forwards}
-html.entra.arranca .ent{animation:vete .35s ease 1.2s forwards}
-html.entra.arranca .p-fondo{animation:asienta .85s var(--ease) 1.15s both}
-html.entra.arranca .p-a{animation:sube .55s var(--ease) calc((var(--d) - 3.25s) * .5 + 1.2s) both}
-html.entra.arranca .cab{animation:baja .5s var(--ease) 1.45s both}
+html.entra.arranca .pz{animation:pieza 1.05s calc(.3s + var(--t)) both,nada .01s linear 1.9s forwards}
+html.entra.arranca .ent-entero{animation:vale .01s linear 1.9s forwards}
+html.entra.arranca .ent-logo{animation:late .5s cubic-bezier(.3,.7,.4,1) 1.9s,nada .4s ease 2.85s forwards}
+html.entra.arranca .ent-sub{animation:subt .7s var(--ease) 2.05s both,nada .4s ease 2.85s forwards}
+html.entra.arranca .ent{animation:vete .6s ease 3s forwards}
+html.entra.arranca .p-fondo{animation:asienta 1.7s var(--ease) 2.9s both}
+html.entra.arranca .p-a{animation:sube .9s var(--ease) var(--d) both}
+html.entra.arranca .cab{animation:baja .9s var(--ease) 3.6s both}
 
 /* ---- pantallas medianas ---- */
 @media (max-width:1100px){
@@ -761,7 +761,7 @@ html.entra.arranca .cab{animation:baja .5s var(--ease) 1.45s both}
     revs.forEach(function(el){if(el.getBoundingClientRect().top>alto*.92)el.classList.add('pre');});
     var io=new IntersectionObserver(function(es){es.forEach(function(en){
       if(!en.isIntersecting)return;io.unobserve(en.target);en.target.classList.remove('pre');
-    });},{rootMargin:'0px',threshold:0});
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     revs.forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }
 
@@ -810,10 +810,10 @@ html.entra.arranca .cab{animation:baja .5s var(--ease) 1.45s both}
     var u=(getComputedStyle(fondo).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)||[])[1];
     if(u){var im=new Image();im.onload=im.onerror=uno;im.src=u;if(im.complete)uno();}else uno();
     if(d.fonts&&d.fonts.ready)d.fonts.ready.then(uno);else uno();
-    setTimeout(arranca,500);
+    setTimeout(arranca,700);
     var recoge=function(){if(hecho)return;hecho=true;arranca();h.classList.remove('entra','arranca');};
     boton.addEventListener('animationend',function(e){if(e.target===boton)recoge();});
-    setTimeout(recoge,3500);
+    setTimeout(recoge,6400);
     /* si se baja (o el navegador recupera la posición al recargar) con la portada fuera de vista, la entrada no se ve: se quita del todo */
     w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();if(w.scrollY>w.innerHeight*.6)recoge();w.removeEventListener('scroll',q);}},{passive:true});
   }

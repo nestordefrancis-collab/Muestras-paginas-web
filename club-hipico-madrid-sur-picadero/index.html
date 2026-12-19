@@ -105,8 +105,8 @@ h1 em,h2 em{font-style:italic;color:var(--tostado)}
 .js .foto.pre .marco img{scale:1.07}
 .js img.sin-llegar{opacity:0!important}
 .js .rev.pre{opacity:0;transform:translateY(14px)}
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s var(--curva)}
-.rev[style*="--i"]{transition-delay:calc(var(--i) * .07s)}
+.rev{transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.rev[style*="--i"]{transition-delay:calc(var(--i) * .12s)}
 
 /* ---------- A · inicio ---------- */
 /* la foto grande, a todo el alto de la pista, en su proporción (casi cuadrada) */
@@ -249,20 +249,20 @@ h1 em,h2 em{font-style:italic;color:var(--tostado)}
 @keyframes traza{to{stroke-dashoffset:0}}
 @keyframes asoma{from{opacity:0;transform:translate(-50%,-50%) scale(.55)}to{opacity:1;transform:translate(-50%,-50%)}}
 @keyframes zum{from{transform:scale(1.07)}to{transform:scale(1)}}
-.entra .logo-e .j-i{animation:llega-i .7s cubic-bezier(.16,.62,.24,1) .05s both,aparece .25s ease .05s both}
-.entra .logo-e .j-d{animation:llega-d .7s cubic-bezier(.16,.62,.24,1) .05s both,aparece .25s ease .05s both}
-.entra .logo-e .rot{animation:sube .4s var(--curva) .45s both}
-.entra .logo-e{animation:saluda .5s cubic-bezier(.5,0,.3,1) .85s both,vete .3s ease .92s both}
-.entra .velo{animation:vete .35s ease 1s both}
+.entra .logo-e .j-i{animation:llega-i 1.3s cubic-bezier(.16,.62,.24,1) .1s both,aparece .4s ease .1s both}
+.entra .logo-e .j-d{animation:llega-d 1.3s cubic-bezier(.16,.62,.24,1) .1s both,aparece .4s ease .1s both}
+.entra .logo-e .rot{animation:sube .75s var(--curva) 1.12s both}
+.entra .logo-e{animation:saluda 1s cubic-bezier(.5,0,.3,1) 1.85s both,vete .5s ease 2s both}
+.entra .velo{animation:vete .65s ease 2.3s both}
 .entra .traza{display:block}
-.entra .traza path{animation:traza .6s linear .75s both}
+.entra .traza path{animation:traza 1.15s linear 1.7s both}
 .entra .pista{border-color:transparent;z-index:87}
-.entra .pista .le{animation:asoma .3s var(--curva) both;animation-delay:var(--t,.75s)}
+.entra .pista .le{animation:asoma .4s var(--curva) both;animation-delay:var(--t,1.7s)}
 .entra .jinete{opacity:0}
-.entra .portada .foto{animation:aparece .5s ease .9s both}
-.entra .portada .marco img{animation:zum .95s cubic-bezier(.2,.6,.2,1) .9s both}
-.entra .portada .ent{animation:sube .55s var(--curva) both;animation-delay:calc(1s + var(--i) * .05s)}
-.entra .cab{animation:aparece .4s ease 1.45s both}
+.entra .portada .foto{animation:aparece 1s ease 2.2s both}
+.entra .portada .marco img{animation:zum 2.6s cubic-bezier(.2,.6,.2,1) 2.2s both}
+.entra .portada .ent{animation:sube .95s var(--curva) both;animation-delay:calc(2.55s + var(--i) * .11s)}
+.entra .cab{animation:aparece .6s ease 2.95s both}
 .entra:not(.arranca) *,.entra:not(.arranca) *::before,.entra:not(.arranca) *::after{animation-play-state:paused!important}
 
 /* ---------- escritorio bajo ---------- */
@@ -701,7 +701,7 @@ h1 em,h2 em{font-style:italic;color:var(--tostado)}
       if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
       if(el.classList.contains('rev')){el.classList.remove('pre');return;}
       el.classList.remove('pre');
-    });},{rootMargin:'0px',threshold:0});
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.1});
     revs.concat(fotos).forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }
 
@@ -722,7 +722,7 @@ h1 em,h2 em{font-style:italic;color:var(--tostado)}
     var ks=[0,W,W+H,2*W+H].map(function(c){return(c-a+P)%P;}).filter(function(k){return k>0;}).sort(function(x,y){return x-y;});
     var dd='M'+xy(pt(a));ks.forEach(function(k){dd+='L'+xy(pt(a+k));});dd+='L'+xy(pt(a+P-.01));
     traza.setAttribute('d',dd);
-    letras.forEach(function(l){l._d=(l._p-a+P)%P;l.style.setProperty('--t',(.75+l._d/P*.6).toFixed(3)+'s');});
+    letras.forEach(function(l){l._d=(l._p-a+P)%P;l.style.setProperty('--t',(1.7+l._d/P*1.15).toFixed(3)+'s');});
   }
   function ponJ(x){var q=G.pt(G.a+x);jin.style.transform='translate3d('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px,0)';}
   function llena(k){paradas.forEach(function(p,i){p.classList.toggle('lleno',i===k);});}
@@ -808,10 +808,10 @@ h1 em,h2 em{font-style:italic;color:var(--tostado)}
     var hero=d.querySelector('.portada .marco img'),ya=false;
     function arranca(){if(ya)return;ya=true;geo();h.classList.add('arranca');}
     if(hero.complete)arranca();else{hero.addEventListener('load',arranca,{once:true});hero.addEventListener('error',arranca,{once:true});}
-    setTimeout(arranca,450);
+    setTimeout(arranca,700);
     var recoge=function(){h.classList.remove('entra','arranca');ponJ(dAct);};
     d.querySelector('.cab').addEventListener('animationend',recoge,{once:true});
-    setTimeout(recoge,3000);
+    setTimeout(recoge,5200);
     w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();}},{passive:true});
   }
   /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado

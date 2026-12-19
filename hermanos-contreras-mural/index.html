@@ -50,7 +50,7 @@ html.bajado .cab{height:64px;background:rgba(8,8,8,.86);-webkit-backdrop-filter:
 /* ---- titulares: anchos en mayúsculas (Ferrari) que suben letra a letra (Brembo) ---- */
 .frase{font-stretch:125%;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:1.08;text-wrap:balance}
 .pal{display:inline-block;white-space:nowrap}
-.le{display:inline-block;transition:opacity .6s var(--ease),translate .6s var(--ease);transition-delay:calc(var(--i) * 12ms)}
+.le{display:inline-block;transition:opacity .8s var(--ease),translate .8s var(--ease);transition-delay:calc(var(--i) * 22ms)}
 .frase.pre .le{opacity:0;translate:0 40px}
 .cabeza{padding:0 24px;text-align:center}
 .s-eti{font-size:14px;font-weight:600}
@@ -244,8 +244,8 @@ html.abierto .m-lista:hover .mi{transition-delay:0s}
 .copiar{margin-top:24px;height:46px;padding:0 24px;background:var(--rojo);font-size:11px;font-weight:600;font-stretch:115%;text-transform:uppercase;letter-spacing:.14em}
 
 /* ---- apariciones ---- */
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .95s var(--ease) var(--d,0s)}
-.rev.pre{opacity:0;translate:0 30px}
+.rev{transition:opacity .95s var(--ease) var(--d,0s),translate .95s var(--ease) var(--d,0s)}
+.rev.pre{opacity:0;translate:0 56px}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
 .baldosa.rev.pre,.mapa.rev.pre{opacity:1;translate:none}
 .baldosa.pre img{scale:1.07}
@@ -260,17 +260,17 @@ html.entra .p-tit .ln>span{translate:0 110%}
 html.entra .p-sub,html.entra .b-oscuro,html.entra .p-lugar{opacity:0;translate:0 16px}
 html.entra .cab{opacity:0}
 html.entra .cita{opacity:0;translate:0 40px}
-html.arranca .persiana{animation:persiana .95s cubic-bezier(.6,0,.25,1) .22s both}
-html.arranca .p-foto img{animation:llega 1.5s cubic-bezier(.2,.7,.2,1) .22s both}
-html.arranca .p-foto::after{animation:aclara 1.1s ease .22s both}
-html.arranca .portada::after{animation:aparece .6s ease .65s both}
-html.arranca .p-tit .ln>span{animation:renglon .65s var(--ease) .75s both}
-html.arranca .p-tit .ln+.ln>span{animation-delay:.83s}
-html.arranca .p-sub{animation:sube .6s var(--ease) .98s both}
-html.arranca .b-oscuro{animation:sube .6s var(--ease) 1.05s both}
-html.arranca .p-lugar{animation:sube .6s var(--ease) 1.12s both}
-html.arranca .cab{animation:aparece .5s ease .95s both}
-html.arranca .cita{animation:sube-p .6s var(--ease) 1.18s both}
+html.arranca .persiana{animation:persiana 1.5s cubic-bezier(.6,0,.25,1) .75s both}
+html.arranca .p-foto img{animation:llega 2.2s cubic-bezier(.2,.7,.2,1) .75s both}
+html.arranca .p-foto::after{animation:aclara 1.8s ease .75s both}
+html.arranca .portada::after{animation:aparece 1s ease 1.55s both}
+html.arranca .p-tit .ln>span{animation:renglon 1s var(--ease) 1.95s both}
+html.arranca .p-tit .ln+.ln>span{animation-delay:2.07s}
+html.arranca .p-sub{animation:sube .9s var(--ease) 2.3s both}
+html.arranca .b-oscuro{animation:sube .9s var(--ease) 2.42s both}
+html.arranca .p-lugar{animation:sube .9s var(--ease) 2.54s both}
+html.arranca .cab{animation:aparece .8s ease 2.25s both}
+html.arranca .cita{animation:sube-p .85s var(--ease) 2.65s both}
 @keyframes persiana{from{translate:0 0}to{translate:0 -104%}}
 @keyframes llega{from{scale:1.12}to{scale:1}}
 @keyframes aclara{from{opacity:.55}to{opacity:0}}
@@ -738,7 +738,7 @@ html.arranca .cita{animation:sube-p .6s var(--ease) 1.18s both}
     revs.concat(frases).forEach(function(el){if(el.getBoundingClientRect().top>alto*.92)el.classList.add('pre');});
     var io=new IntersectionObserver(function(es){es.forEach(function(en){
       if(!en.isIntersecting)return;io.unobserve(en.target);en.target.classList.remove('pre');
-    });},{rootMargin:'0px',threshold:0});
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     revs.concat(frases).forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }
 
@@ -783,10 +783,10 @@ html.arranca .cita{animation:sube-p .6s var(--ease) 1.18s both}
     function uno(){if(++listo>=3)arranca();}
     fotos.forEach(function(im){if(im.complete)uno();else{im.addEventListener('load',uno,{once:true});im.addEventListener('error',uno,{once:true});}});
     if(d.fonts&&d.fonts.ready)d.fonts.ready.then(uno);else uno();
-    setTimeout(arranca,500);
+    setTimeout(arranca,900);
     var recoge=function(){if(hecho)return;hecho=true;arranca();h.classList.remove('entra','arranca');};
     cita.addEventListener('animationend',function(e){if(e.target===cita)recoge();});
-    setTimeout(recoge,3000);
+    setTimeout(recoge,5800);
     w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();w.removeEventListener('scroll',q);}},{passive:true});
   }
   /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado

@@ -267,7 +267,7 @@ footer p{margin:0 0 6px}
 }
 
 /* ---------- entrada ---------- */
-.js .rev{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.js .rev{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
 /* las fotos están siempre a la vista: solo sube el texto */
 .js figure.rev{opacity:1;transform:none}
 .js .rev.visto{opacity:1;transform:none}
@@ -703,9 +703,9 @@ html:has(.conmutador:checked){overflow:hidden}
     es.forEach(function(e){
       if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}
     })
-  },{threshold:0,rootMargin:'0px'});
+  },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
   Array.prototype.forEach.call(todos,function(el,i){
-    el.style.transitionDelay=((i%5)*50)+'ms';
+    el.style.transitionDelay=(Math.min(i,6)*55)+'ms';
     io.observe(el);
   });
   // Red de seguridad: pase lo que pase, a los tres segundos está todo visible.

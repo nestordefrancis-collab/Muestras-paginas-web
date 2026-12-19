@@ -98,11 +98,11 @@ h2{font-size:clamp(40px,4.6vw,72px);line-height:1;margin:18px 0 0}
 /* la foto está a la vista desde el principio, con la tapa entornada: al asomar solo termina de abrirse */
 @keyframes tapa{from{clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
 .js .foto.pre .marco{clip-path:polygon(0 15%,100% 0,100% 100%,0 100%)}
-.foto.abre .marco{animation:tapa .95s cubic-bezier(.4,.04,.22,1) both}
+.foto.abre .marco{animation:tapa 1.35s cubic-bezier(.62,.04,.22,1) both}
 .js img.sin-llegar{opacity:0!important}
 .js .rev.pre{opacity:0;transform:translateY(14px)}
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s var(--curva)}
-.rev[style*="--i"]{transition-delay:calc(var(--i) * .07s)}
+.rev{transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.rev[style*="--i"]{transition-delay:calc(var(--i) * .12s)}
 
 /* ---------- 1 · portada ---------- */
 .portada .dentro{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:0;padding-right:0;padding-top:0;padding-bottom:0}
@@ -129,13 +129,13 @@ h1 em{font-style:normal;color:var(--fieltro)}
 @keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
 @keyframes zum{from{transform:scale(1.07)}to{transform:scale(1)}}
-.entra .portada .marco{animation:tapa-intro .95s cubic-bezier(.62,.04,.22,1) .08s both}
-.entra .portada .marco img{animation:zum 1.65s cubic-bezier(.2,.6,.2,1) .08s both}
-.entra .portada .filo{animation:filo .5s ease-out .95s both}
-.entra .tecla{animation:pulsa .42s ease both;animation-delay:calc(.05s + var(--k) * .05s)}
-.entra .portada .texto .ent{animation:sube .65s var(--curva) both;animation-delay:calc(.4s + var(--i) * .07s)}
-.entra .cab{animation:aparece .45s ease .95s both}
-.entra .portada .pie-foto{animation:aparece .45s ease 1.3s both}
+.entra .portada .marco{animation:tapa-intro 1.55s cubic-bezier(.62,.04,.22,1) .35s both}
+.entra .portada .marco img{animation:zum 2.6s cubic-bezier(.2,.6,.2,1) .35s both}
+.entra .portada .filo{animation:filo .8s ease-out 1.75s both}
+.entra .tecla{animation:pulsa .42s ease both;animation-delay:calc(.2s + var(--k) * .09s)}
+.entra .portada .texto .ent{animation:sube .95s var(--curva) both;animation-delay:calc(1.05s + var(--i) * .11s)}
+.entra .cab{animation:aparece .7s ease 1.9s both}
+.entra .portada .pie-foto{animation:aparece .7s ease 2.1s both}
 .entra:not(.arranca) *,.entra:not(.arranca) *::before{animation-play-state:paused!important}
 
 /* ---------- 2 · servicios ---------- */
@@ -605,7 +605,7 @@ blockquote footer{font-size:13px;letter-spacing:.06em;text-transform:uppercase;c
       if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
       if(el.classList.contains('rev')){el.classList.remove('pre');return;}
       el.classList.remove('pre');el.classList.add('abre');
-    });},{rootMargin:'0px',threshold:0});
+    });},{rootMargin:'0px 0px -10% 0px',threshold:.12});
     revs.concat(fotos).forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }
 
@@ -638,10 +638,10 @@ blockquote footer{font-size:13px;letter-spacing:.06em;text-transform:uppercase;c
     var hero=d.querySelector('.portada .marco img'),ya=false;
     function arranca(){if(ya)return;ya=true;h.classList.add('arranca');}
     if(hero.complete)arranca();else{hero.addEventListener('load',arranca,{once:true});hero.addEventListener('error',arranca,{once:true});}
-    setTimeout(arranca,450);
+    setTimeout(arranca,700);
     var fin=d.querySelector('.portada .pie-foto'),recoge=function(){h.classList.remove('entra','arranca');};
     fin.addEventListener('animationend',recoge,{once:true});
-    setTimeout(recoge,3000);
+    setTimeout(recoge,5200);
     w.addEventListener('scroll',function q(){if(w.scrollY>40){arranca();}},{passive:true});
   }
   /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado

@@ -81,8 +81,8 @@ html:not(.js) .trazo path{stroke-dashoffset:0}
 
 /* ---------- secciones ---------- */
 main>section{position:relative;min-height:100vh;min-height:100svh}
-.rev{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s var(--curva)}
-.rev[style*="--i"]{transition-delay:calc(var(--i) * .06s)}
+.rev{transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.rev[style*="--i"]{transition-delay:calc(var(--i) * .1s)}
 .js .rev.pre{opacity:0;transform:translateY(14px)}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
 .js .sv.rev.pre,.js .eq-foto.rev.pre,.js .ll-mapa.rev.pre{opacity:1;transform:none}
@@ -274,27 +274,27 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
    Sin foto: las 19 vértebras de su rótulo caen una a una de abajo arriba y se asientan con un rebote,
    como si se montara la espalda; después sube el titular y las tarjetas. */
 .entra .cab,.entra .p-texto .ojo,.entra .p-texto .ln,.entra .p-texto p,.entra .estrellas,.entra .tj,.entra .vt,.entra .p-halo,.entra .p-pie{opacity:0}
-.arranca .vt{animation:apila .5s cubic-bezier(.3,1.4,.45,1) calc(var(--d) * .42) both}
+.arranca .vt{animation:apila .8s cubic-bezier(.3,1.4,.45,1) var(--d) both}
 @keyframes apila{0%{opacity:0;transform:translate(var(--dx),-44px) rotate(var(--rr))}40%{opacity:1}100%{opacity:1;transform:none}}
-.arranca .p-halo{animation:sube-o 1s ease .05s both}
-.arranca .p-pie{animation:sube-o .5s ease 1.2s both}
-.arranca .p-texto .ojo{animation:sube .5s var(--curva) .5s both}
-.arranca .p-texto .ln{animation:linea .6s var(--curva) both}
-.arranca .p-texto .lin:nth-child(1) .ln{animation-delay:.6s}
-.arranca .p-texto .lin:nth-child(2) .ln{animation-delay:.68s}
+.arranca .p-halo{animation:sube-o 1.6s ease .1s both}
+.arranca .p-pie{animation:sube-o 1s ease 2.2s both}
+.arranca .p-texto .ojo{animation:sube .8s var(--curva) 1.15s both}
+.arranca .p-texto .ln{animation:linea 1s var(--curva) both}
+.arranca .p-texto .lin:nth-child(1) .ln{animation-delay:1.3s}
+.arranca .p-texto .lin:nth-child(2) .ln{animation-delay:1.42s}
 .entra .p-texto .ln{transform:translateY(120%)}
 @keyframes linea{from{opacity:1;transform:translateY(120%)}to{opacity:1;transform:none}}
-.arranca .p-texto p{animation:sube .55s var(--curva) .8s both}
-.arranca .estrellas{animation:sube .55s var(--curva) .87s both}
-.arranca .tj.t1{animation:sube-t .55s var(--curva) .9s both}
-.arranca .tj.t2{animation:sube-t .55s var(--curva) .98s both}
-.arranca .cab{animation:baja .5s var(--curva) 1.2s both}
+.arranca .p-texto p{animation:sube .9s var(--curva) 1.65s both}
+.arranca .estrellas{animation:sube .9s var(--curva) 1.75s both}
+.arranca .tj.t1{animation:sube-t .9s var(--curva) 1.85s both}
+.arranca .tj.t2{animation:sube-t .9s var(--curva) 1.97s both}
+.arranca .cab{animation:baja .8s var(--curva) 2s both}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sube-t{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @keyframes sube-o{from{opacity:0}to{opacity:1}}
 @keyframes baja{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 .entra .circ path{stroke-dashoffset:1;transition:none}
-.arranca .circ path{animation:traza .7s cubic-bezier(.6,.1,.3,1) 1s both}
+.arranca .circ path{animation:traza 1.2s cubic-bezier(.6,.1,.3,1) 1.75s both}
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}.trazo path{stroke-dashoffset:0}}
 
@@ -742,7 +742,7 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
       if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
       if(el.classList.contains('trazo')){el.classList.add('visto');return;}
       el.classList.remove('pre');
-    });},{rootMargin:'0px',threshold:0});
+    });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
     revs.forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }else{revs.forEach(function(el){if(el.classList.contains('trazo'))el.classList.add('visto');});}
 
@@ -803,12 +803,12 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
     var ya=false;
     function arranca(){if(ya)return;ya=true;requestAnimationFrame(function(){h.classList.add('arranca');});}
     if(d.fonts&&d.fonts.ready)d.fonts.ready.then(arranca);else arranca();
-    setTimeout(arranca,450);
+    setTimeout(arranca,700);
     var hecho=false;
     var recoge=function(){if(hecho)return;hecho=true;h.classList.remove('entra','arranca');};
     var cab=d.querySelector('.cab');
     cab.addEventListener('animationend',function(e){if(e.target===cab)recoge();});
-    setTimeout(recoge,3000);
+    setTimeout(recoge,5200);
     w.addEventListener('scroll',function(){if(w.scrollY>40){arranca();}},{passive:true});
   }
   /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado

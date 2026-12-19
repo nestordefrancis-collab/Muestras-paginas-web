@@ -69,7 +69,7 @@ img.ojo{display:block;object-fit:cover;background:#222}
 .txt{position:absolute;z-index:2}
 
 /* Entradas: solo lo que queda por debajo de la pantalla */
-.rev,.foto img{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s var(--ease);transition-delay:calc(var(--i,0)*55ms)}
+.rev,.foto img{transition:opacity .9s ease,transform 1s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
 .foto img{transition:opacity .6s ease,transform 1.6s var(--ease)}
 .js .s.pre .rev{opacity:0;transform:translateY(14px)}
 /* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
@@ -303,7 +303,7 @@ img.ojo{display:block;object-fit:cover;background:#222}
     c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
     c.style.width=W+'px';c.style.height=H+'px';
     var R0=Math.min(W,H)*.28,R1=D*.62,S=D*1.14;
-    var T_SALE=200,T_GIRO=420,T_CRECE=430,T_ABRE=720;
+    var T_SALE=380,T_GIRO=1050,T_CRECE=720,T_ABRE=1120;
     var t0=null,prev=null,ang=-.6,tCrece=null,abierto=false;
     function suave(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;}
     function listo(){var f=document.querySelector('#madera img');return !!(f&&f.complete&&f.naturalWidth);}
@@ -318,7 +318,7 @@ img.ojo{display:block;object-fit:cover;background:#222}
     function cuadro(n){
       if(t0===null){t0=n;prev=n;}
       var t=n-t0,dt=Math.min(40,n-prev);prev=n;
-      if(tCrece===null&&t>=T_GIRO&&(listo()||t>=T_GIRO+600))tCrece=t;
+      if(tCrece===null&&t>=T_GIRO&&(listo()||t>=T_GIRO+1300))tCrece=t;
       var crece=tCrece===null?0:Math.min(1,(t-tCrece)/T_CRECE);
       var abre=tCrece===null?0:Math.min(1,Math.max(0,(t-tCrece-T_CRECE)/T_ABRE));
       var e=crece*crece*(3-2*crece);
@@ -538,7 +538,7 @@ img.ojo{display:block;object-fit:cover;background:#222}
 
   secciones.forEach(function(s){if(s.getBoundingClientRect().top>innerHeight*.85)s.classList.add('pre');});
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.remove('pre');});},{threshold:0});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.remove('pre');});},{threshold:.16});
     var activa=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)enciende(escudo,e.target.getAttribute('data-el'));});},{rootMargin:'-50% 0px -50% 0px'});
     secciones.forEach(function(s){io.observe(s);activa.observe(s);});
   }else{secciones.forEach(function(s){s.classList.remove('pre');});}
