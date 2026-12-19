@@ -600,6 +600,7 @@ a{color:inherit;}
       animation-timeline:view();
       animation-range:entry 4% cover 26%;
     }
+    .silla.reveal{animation:none} /* lleva foto: siempre a la vista */
     @keyframes rise{
       from{opacity:0;transform:translateY(26px);}
       to{opacity:1;transform:none;}
@@ -962,6 +963,8 @@ a{color:inherit;}
   </div>
 </footer>
 
+<script>/* Safari apura demasiado con loading="lazy": las fotos se piden en cuanto la página está lista */
+window.addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager';});},150);});</script>
 </body>
 </html>
 

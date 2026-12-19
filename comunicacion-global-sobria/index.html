@@ -98,17 +98,20 @@ h1 em,h2 em{font-style:italic;color:var(--azul)}
 .lamina{margin:0;min-width:0;display:flex;flex-direction:column}
 .lamina .marco{position:relative;overflow:hidden;background:#E8E5DE var(--ph) center/cover no-repeat}
 .lamina img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82);
-  transition:opacity 1.3s var(--suave), transform 1.6s var(--suave), filter .6s}
+  transition:opacity .6s var(--suave), transform 1.6s var(--suave), filter .6s}
 .lamina:hover img{filter:saturate(1)}
 .lamina .marco.contiene{background:var(--blanco)}
 .lamina .marco.contiene img{object-fit:contain;filter:none}
 .lamina figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:10px;font:400 12.5px/1.4 var(--sans);color:var(--gris)}
 .lamina figcaption i{font-family:var(--serif);font-size:15px;color:var(--tinta)}
-.js .marco.espera img{opacity:0;transform:scale(1.03)}
+/* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
+.js .marco.espera img{transform:scale(1.07)}
+.js img.sin-llegar{opacity:0!important}
 
 /* entradas: aparecen despacio, sin más */
-.ap{transition:opacity 1.1s var(--suave), transform 1.1s var(--suave)}
+.ap{transition:opacity .5s cubic-bezier(.2,.7,.2,1), transform .9s var(--suave)}
 .js .pre .ap{opacity:0;transform:translateY(10px);transition:none}
+.js .pre .lamina.ap{opacity:1;transform:none}
 
 /* ---------- 1 · portada ---------- */
 .portada .txt{grid-column:1/8}
@@ -528,26 +531,18 @@ h1 em,h2 em{font-style:italic;color:var(--azul)}
         s.classList.add('pre');
         [].forEach.call(s.querySelectorAll('.marco'), function (m) { m.classList.add('espera'); });
       }
-      [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (i * 80) + 'ms'; });
+      [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (Math.min(i, 8) * 45) + 'ms'; });
     });
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) {
         if (!en.isIntersecting) return;
         var s = en.target; io.unobserve(s);
         s.classList.remove('pre');
-        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m, i) { revelar(m, 200 + i * 150); });
+        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m) { m.classList.remove('espera'); });
         setTimeout(function () { [].forEach.call(s.querySelectorAll('.ap'), function (el) { el.style.transitionDelay = ''; }); }, 2000);
       });
-    }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     secciones.forEach(function (s) { if (s.classList.contains('pre')) io.observe(s); });
-  }
-  /* una foto aparece solo cuando ya está descodificada; hasta entonces, su marcador */
-  function revelar(m, retraso) {
-    var img = m.querySelector('img');
-    function va() { setTimeout(function () { m.classList.remove('espera'); }, retraso); }
-    function lista() { (img.decode ? img.decode() : Promise.resolve()).then(va, va); }
-    if (img.complete && img.naturalWidth) lista();
-    else { img.loading = 'eager'; img.addEventListener('load', lista, { once: true }); img.addEventListener('error', va, { once: true }); }
   }
 
   /* ---- folio, entrada actual del índice y cabecera sobre la sección oscura ---- */
@@ -571,6 +566,20 @@ h1 em,h2 em{font-style:italic;color:var(--azul)}
   window.addEventListener('resize', alBajar);
   alBajar();
 
+  /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
+     con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */
+  (function(d,w){
+    var f=[].slice.call(d.querySelectorAll('img[loading="lazy"]'));
+    f.forEach(function(im){
+      if(im.complete&&im.naturalWidth)return;
+      function ver(){im.classList.remove('sin-llegar');}
+      im.classList.add('sin-llegar');
+      im.addEventListener('load',function(){if(im.decode)im.decode().then(ver,ver);else ver();},{once:true});
+      im.addEventListener('error',ver,{once:true});
+    });
+    function pide(){setTimeout(function(){f.forEach(function(im){im.loading='eager';});},150);}
+    if(d.readyState==='complete')pide();else w.addEventListener('load',pide,{once:true});
+  })(document,window);
   window.__animOk = true;
 })();
 </script>

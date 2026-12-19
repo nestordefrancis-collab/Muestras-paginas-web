@@ -56,21 +56,21 @@ svg.logo{display:block;fill:currentColor}
 .telon{display:none}
 .js.telon-on .telon{display:block;position:fixed;inset:0;z-index:90}
 .telon .mitad{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;background:var(--tinta);color:var(--hueso);
-  transition:transform 1.15s var(--telon)}
+  transition:transform .75s var(--telon)}
 .telon .sup{top:0;height:calc(50% + 1px);justify-content:flex-end;padding-bottom:30px;gap:12px}
 .telon .inf{bottom:0;height:50%;justify-content:flex-start;padding-top:26px}
 .js.abre .telon .sup{transform:translateY(-100%)}
 .js.abre .telon .inf{transform:translateY(100%)}
 /* la costura que cruza la pantalla: va en el borde del paño de arriba */
 .telon .sup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;color:var(--rojo-claro);
-  background:repeating-linear-gradient(90deg,currentColor 0 10px,transparent 10px 17px);clip-path:inset(0 100% 0 0);animation:cose 1.1s steps(42) 1.15s forwards}
+  background:repeating-linear-gradient(90deg,currentColor 0 10px,transparent 10px 17px);clip-path:inset(0 100% 0 0);animation:cose .5s steps(42) .5s forwards}
 .telon .i-em{width:128px;height:auto;overflow:visible}
 /* primero se dibujan los contornos; luego se apagan y aparece el respaldo de verdad, con sus huecos */
 .telon .i-em .trazos path{fill:none;stroke:var(--hueso);stroke-width:1.6;stroke-dasharray:var(--l,400);stroke-dashoffset:var(--l,400);
-  animation:traza 1.25s var(--suave) .1s forwards, apaga .6s ease 1.1s forwards}
-.telon .i-em .lleno{fill:var(--hueso);opacity:0;animation:asoma-plano .6s ease 1.05s forwards}
-.telon .i-no{width:250px;height:auto;clip-path:inset(0 100% 0 0);animation:barre 1s var(--suave) .6s forwards}
-.telon .i-lema{width:232px;height:auto;opacity:0;transform:translateY(-6px);animation:asoma .9s var(--suave) 1.7s forwards}
+  animation:traza .6s var(--suave) .05s forwards, apaga .3s ease .5s forwards}
+.telon .i-em .lleno{fill:var(--hueso);opacity:0;animation:asoma-plano .3s ease .48s forwards}
+.telon .i-no{width:250px;height:auto;clip-path:inset(0 100% 0 0);animation:barre .5s var(--suave) .25s forwards}
+.telon .i-lema{width:232px;height:auto;opacity:0;transform:translateY(-6px);animation:asoma .4s var(--suave) .65s forwards}
 @keyframes traza{to{stroke-dashoffset:0}}
 @keyframes apaga{to{stroke-opacity:0}}
 @keyframes asoma-plano{to{opacity:1}}
@@ -148,14 +148,17 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--rojo)}
 /* fotos limpias, sin marco; al pasar, la foto se acerca un poco */
 .marco{position:relative;overflow:hidden;margin:0;background:#3A3530 var(--ph) center/cover no-repeat}
 .marco img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;transform:translate3d(0,var(--py,0px),0);
-  transition:opacity 1.1s var(--suave), scale 1.4s var(--suave)}
+  transition:opacity .6s var(--suave), scale 1.6s var(--suave)}
 .vivo:hover .marco img,.marco.vivo:hover img{scale:1.04}
-.js .marco.espera img{opacity:0;scale:1.05}
+.js .marco.espera img{scale:1.07}
+.js img.sin-llegar{opacity:0!important}
 .pie-foto{position:absolute;left:0;bottom:0;z-index:3;margin:0;background:var(--hueso);color:var(--tinta);padding:11px 14px 10px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 
 /* entradas: aparecen y suben 14 px */
-.ap{transition:opacity .9s var(--suave), transform .9s var(--suave)}
+.ap{transition:opacity .5s cubic-bezier(.2,.7,.2,1), transform .9s var(--suave)}
 .js .pre .ap{opacity:0;transform:translateY(14px);transition:none}
+/* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
+.js .pre .pieza.ap,.js .pre .moto.ap,.js .pre .marco.ap,.js .pre .mapa.ap{opacity:1;transform:none}
 .js.intro .portada .ap{opacity:0;transform:translateY(14px)}
 .js.intro .portada .marco img{scale:1.1}
 
@@ -701,19 +704,19 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--rojo)}
   });
   var portadaAp = [].slice.call(document.querySelectorAll('.portada .ap'));
   function arrancaPortada() {
-    portadaAp.forEach(function (el, i) { el.style.transitionDelay = (120 + i * 110) + 'ms'; });
+    portadaAp.forEach(function (el, i) { el.style.transitionDelay = (30 + i * 55) + 'ms'; });
     root.classList.remove('intro');
-    setTimeout(function () { portadaAp.forEach(function (el) { el.style.transitionDelay = ''; }); }, 2200);
+    setTimeout(function () { portadaAp.forEach(function (el) { el.style.transitionDelay = ''; }); }, 1500);
   }
   if (root.classList.contains('intro')) {
     if (window.pageYOffset > 40) root.classList.remove('intro', 'telon-on');
     else {
-      /* el dibujo dura unos 2,4 s desde que se pinta; si el guion llega tarde, se abre ya */
-      var espera = Math.max(250, 2500 - (window.performance ? performance.now() : 0));
+      /* el dibujo dura algo más de 1 s desde que se pinta; si el guion llega tarde, se abre ya */
+      var espera = Math.max(250, 1150 - (window.performance ? performance.now() : 0));
       setTimeout(function () {
         root.classList.add('abre');
-        setTimeout(arrancaPortada, 260);
-        setTimeout(function () { root.classList.remove('telon-on', 'abre'); }, 1250);
+        setTimeout(arrancaPortada, 60);
+        setTimeout(function () { root.classList.remove('telon-on', 'abre'); }, 800);
       }, espera);
     }
   }
@@ -797,17 +800,17 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--rojo)}
         [].forEach.call(s.querySelectorAll('.marco'), function (m) { m.classList.add('espera'); });
       }
       if (!s.classList.contains('portada'))
-        [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (i * 100) + 'ms'; });
+        [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (Math.min(i, 8) * 45) + 'ms'; });
     });
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) {
         if (!en.isIntersecting) return;
         var s = en.target; io.unobserve(s);
         s.classList.remove('pre');
-        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m, i) { revelar(m, 150 + i * 120); });
+        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m) { m.classList.remove('espera'); });
         setTimeout(function () { [].forEach.call(s.querySelectorAll('.ap'), function (el) { el.style.transitionDelay = ''; }); }, 2400);
       });
-    }, { threshold: 0, rootMargin: '0px 0px -22% 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     secciones.forEach(function (s) { if (s.classList.contains('pre')) io.observe(s); });
 
     /* la costura de cada sección se cose puntada a puntada al asomar */
@@ -820,14 +823,6 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--rojo)}
       });
     }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
     costuras.forEach(function (c) { if (c.classList.contains('pre')) ioC.observe(c); });
-  }
-  /* una foto aparece solo cuando ya está descodificada; hasta entonces, su marcador */
-  function revelar(m, retraso) {
-    var img = m.querySelector('img');
-    function va() { setTimeout(function () { m.classList.remove('espera'); }, retraso); }
-    function lista() { (img.decode ? img.decode() : Promise.resolve()).then(va, va); }
-    if (img.complete && img.naturalWidth) lista();
-    else { img.loading = 'eager'; img.addEventListener('load', lista, { once: true }); img.addEventListener('error', va, { once: true }); }
   }
 
   /* ---- al bajar: color de la cabecera, sección actual y paralaje suave de las fotos ---- */
@@ -858,6 +853,20 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--rojo)}
   window.addEventListener('resize', alBajar);
   alBajar();
 
+  /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
+     con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */
+  (function(d,w){
+    var f=[].slice.call(d.querySelectorAll('img[loading="lazy"]'));
+    f.forEach(function(im){
+      if(im.complete&&im.naturalWidth)return;
+      function ver(){im.classList.remove('sin-llegar');}
+      im.classList.add('sin-llegar');
+      im.addEventListener('load',function(){if(im.decode)im.decode().then(ver,ver);else ver();},{once:true});
+      im.addEventListener('error',ver,{once:true});
+    });
+    function pide(){setTimeout(function(){f.forEach(function(im){im.loading='eager';});},150);}
+    if(d.readyState==='complete')pide();else w.addEventListener('load',pide,{once:true});
+  })(document,window);
   window.__animOk = true;
 })();
 </script>

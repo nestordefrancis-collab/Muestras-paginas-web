@@ -104,10 +104,16 @@ h1,h2,.gordo{font-family:var(--t);font-weight:400;font-variant-numeric:lining-nu
 @keyframes empuja{from{opacity:0;translate:-56px 0}to{opacity:1;translate:0 0}}
 @keyframes sube{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 @keyframes aparece{from{opacity:0}to{opacity:1}}
-.js .pz.pre,.js .rev.pre{opacity:0}
-.pz.posa{animation:cae .95s cubic-bezier(.22,.8,.3,1.04) backwards;animation-delay:calc(var(--o,0) * .11s)}
-.bloque.pz.posa{animation-name:empuja;animation-duration:.9s;animation-timing-function:var(--curva)}
-.rev.posa{animation:sube .8s var(--curva) backwards;animation-delay:calc(.25s + var(--o,0) * .1s)}
+/* al bajar, las piezas ya están sobre la mesa, a la vista y un poco levantadas: solo terminan de posarse */
+@keyframes asienta{from{translate:0 -16px;rotate:calc(var(--g,-2.5deg) * .45);scale:1.02}to{translate:0 0;rotate:0deg;scale:1}}
+@keyframes arrima{from{translate:-22px 0}to{translate:0 0}}
+.js .rev.pre{opacity:0}
+.js .pz.pre{translate:0 -16px;rotate:calc(var(--g,-2.5deg) * .45);scale:1.02}
+.js .bloque.pz.pre{translate:-22px 0;rotate:none;scale:none}
+.pz.posa{animation:asienta .8s cubic-bezier(.22,.8,.3,1.04) backwards;animation-delay:calc(var(--o,0) * .06s)}
+.bloque.pz.posa{animation-name:arrima;animation-duration:.7s;animation-timing-function:var(--curva)}
+.rev.posa{animation:sube .7s var(--curva) backwards;animation-delay:calc(var(--o,0) * .06s)}
+.js img.sin-llegar{opacity:0!important}
 
 /* ---------- 01 · portada ---------- */
 .portada .bloque{left:0;top:14%;width:47%;min-height:66%;z-index:3;display:flex;flex-direction:column;justify-content:space-between;gap:22px;
@@ -149,10 +155,10 @@ html:not(.js) .ctrl .flecha,html:not(.js) .mando{display:none}
 .nota-pz small{font-size:13px;line-height:1.3;color:var(--topo)}
 
 /* entrada: las piezas del collage se dejan caer sobre la mesa */
-.entra .portada .bloque{animation:empuja 1s var(--curva) .15s both}
-.entra .portada .pz:not(.bloque){animation:cae 1s cubic-bezier(.22,.8,.3,1.04) both;animation-delay:calc(.35s + var(--o,0) * .14s)}
-.entra .portada .ent{animation:sube .85s var(--curva) both;animation-delay:calc(1.05s + var(--i,0) * .1s)}
-.entra .cab>*{animation:sube .7s var(--curva) both;animation-delay:calc(1.45s + var(--i,0) * .08s)}
+.entra .portada .bloque{animation:empuja .65s var(--curva) .05s both}
+.entra .portada .pz:not(.bloque){animation:cae .7s cubic-bezier(.22,.8,.3,1.04) both;animation-delay:calc(.12s + var(--o,0) * .08s)}
+.entra .portada .ent{animation:sube .6s var(--curva) both;animation-delay:calc(.4s + var(--i,0) * .07s)}
+.entra .cab>*{animation:sube .5s var(--curva) both;animation-delay:calc(.5s + var(--i,0) * .04s)}
 .entra:not(.arranca) *,.entra:not(.arranca) *::before,.entra:not(.arranca) *::after{animation-play-state:paused!important}
 
 /* ---------- 02 · el oficio: el muestrario ---------- */
@@ -486,7 +492,7 @@ html:not(.js) .ctrl .flecha,html:not(.js) .mando{display:none}
   @media (hover:none) and (prefers-reduced-motion:no-preference){
     @keyframes par{from{transform:translateY(calc(var(--v,0) * -34px))}to{transform:translateY(calc(var(--v,0) * 34px))}}
     .pz[style*="--v"]{animation:par linear both;animation-timeline:view()}
-    .pz.posa[style*="--v"]{animation:cae .95s cubic-bezier(.22,.8,.3,1.04) backwards,par linear both;animation-delay:calc(var(--o,0) * .11s),0s;animation-timeline:auto,view()}
+    .pz.posa[style*="--v"]{animation:asienta .8s cubic-bezier(.22,.8,.3,1.04) backwards,par linear both;animation-delay:calc(var(--o,0) * .06s),0s;animation-timeline:auto,view()}
   }
 }
 </style>
@@ -869,7 +875,7 @@ html:not(.js) .ctrl .flecha,html:not(.js) .mando{display:none}
       if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
       el.classList.remove('pre');el.classList.add('posa');
       el.addEventListener('animationend',function q(ev){if(ev.target===el){el.classList.remove('posa');el.removeEventListener('animationend',q);}});
-    });},{rootMargin:'0px 0px -6% 0px',threshold:.08});
+    });},{rootMargin:'0px',threshold:0});
     cosas.forEach(function(el){if(el.classList.contains('pre'))io.observe(el);});
   }
 
@@ -909,12 +915,26 @@ html:not(.js) .ctrl .flecha,html:not(.js) .mando{display:none}
     var hero=$('.alta .cuadro img'),ya=false;
     function arranca(){if(ya)return;ya=true;h.classList.add('arranca');}
     if(hero.complete)arranca();else{hero.addEventListener('load',arranca,{once:true});hero.addEventListener('error',arranca,{once:true});}
-    setTimeout(arranca,700);
+    setTimeout(arranca,450);
     var fin=$('.portada .botones'),recoge=function(){h.classList.remove('entra','arranca');};
     fin.addEventListener('animationend',function(e){if(e.target===fin)recoge();});
-    setTimeout(recoge,5200);
+    setTimeout(recoge,3000);
     w.addEventListener('scroll',function(){if(w.scrollY>40)arranca();},{passive:true});
   }
+  /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
+     con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */
+  (function(d,w){
+    var f=[].slice.call(d.querySelectorAll('img[loading="lazy"]'));
+    f.forEach(function(im){
+      if(im.complete&&im.naturalWidth)return;
+      function ver(){im.classList.remove('sin-llegar');}
+      im.classList.add('sin-llegar');
+      im.addEventListener('load',function(){if(im.decode)im.decode().then(ver,ver);else ver();},{once:true});
+      im.addEventListener('error',ver,{once:true});
+    });
+    function pide(){setTimeout(function(){f.forEach(function(im){im.loading='eager';});},150);}
+    if(d.readyState==='complete')pide();else w.addEventListener('load',pide,{once:true});
+  })(document,window);
   w.__animOk=true;
 })();
 </script>

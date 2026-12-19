@@ -752,5 +752,7 @@ h3{font-size:clamp(1.35rem,2.2vw,1.75rem);letter-spacing:-.018em;}
   <a href="tel:+34649173770"><small>Zarzaquemada</small><span>649 173 770</span></a>
 </nav>
 
+<script>/* Safari apura demasiado con loading="lazy": las fotos se piden en cuanto la página está lista */
+window.addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager';});},150);});</script>
 </body>
 </html>

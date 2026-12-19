@@ -158,14 +158,17 @@ h2 em,h1 em{font-style:normal;color:var(--rojo)}
 /* fotos: marcador borroso como fondo del propio marco (ver muestras-en-safari) */
 .foto{position:relative;overflow:hidden;background:var(--veta) var(--ph) center/cover no-repeat}
 /* la foto no empuja: el alto lo pone la maqueta (sin esquinas redondeadas, así Safari recorta bien) */
-.foto img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:translateY(var(--py,0)) scale(1.06);transition:opacity 1s,transform 1.4s var(--ease)}
-.foto.espera img{opacity:0;transform:translateY(var(--py,0)) scale(1.12)}
+.foto img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform:translateY(var(--py,0)) scale(1.06);transition:opacity .6s,transform 1.6s var(--ease)}
+/* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
+.foto.espera img{transform:translateY(var(--py,0)) scale(1.13)}
+.js img.sin-llegar{opacity:0!important}
 .pie-f{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12.5px;line-height:1.35;color:var(--gris)}
 .pie-f b{color:var(--tinta);font-weight:600}
 
 /* entradas: subir 14 px y aparecer */
-.ap{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ap{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s var(--ease)}
 .js .pre .ap{opacity:0;transform:translateY(14px)}
+.js .pre figure.ap{opacity:1;transform:none}
 .js .pre .cota::before{transform:scaleX(0)}
 .js .pre .cota.v::before{transform:scaleY(0)}
 .js .pre .cota::after,.js .pre .cota span{opacity:0;transition:none}
@@ -282,27 +285,27 @@ h2 em,h1 em{font-style:normal;color:var(--rojo)}
 .telon{display:none}
 .telon-on .telon{display:flex;position:fixed;inset:0;z-index:120;align-items:center;justify-content:center;background:var(--papel);
   background-image:linear-gradient(rgba(18,18,18,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.05) 1px,transparent 1px);background-size:24px 24px;background-position:center;
-  transition:transform .95s cubic-bezier(.7,0,.2,1)}
+  transition:transform .65s cubic-bezier(.7,0,.2,1)}
 .telon .dib{position:relative;width:min(640px,82vw)}
 .telon svg{display:block;width:100%;height:auto;overflow:visible}
 .telon .cota{position:absolute;left:0;right:0;top:-34px;--fondo:var(--papel)}
 .telon .cota.v{left:-34px;right:auto;top:0;bottom:0}
 .telon .pie-t{position:absolute;left:0;right:0;bottom:-46px;display:flex;justify-content:space-between;font:600 10.5px/1 'Archivo',sans-serif;font-variation-settings:'wdth' 72;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
-.intro .telon .cota::before{animation:mide 1s .15s var(--ease) both}
-.intro .telon .cota.v::before{animation:mideV 1s .3s var(--ease) both}
-.intro .telon .cota::after,.intro .telon .cota span,.intro .telon .pie-t{animation:sale .5s .9s both}
+.intro .telon .cota::before{animation:mide .45s .05s var(--ease) both}
+.intro .telon .cota.v::before{animation:mideV .45s .12s var(--ease) both}
+.intro .telon .cota::after,.intro .telon .cota span,.intro .telon .pie-t{animation:sale .25s .4s both}
 .t-cuadro{fill:none;stroke:var(--tinta);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1}
-.intro .t-cuadro{animation:traza .9s .2s cubic-bezier(.5,0,.3,1) forwards}
+.intro .t-cuadro{animation:traza .4s .06s cubic-bezier(.5,0,.3,1) forwards}
 .t-veta{opacity:0}
-.intro .t-veta{animation:sale .7s 1.05s forwards}
+.intro .t-veta{animation:sale .3s .42s forwards}
 .t-d{fill:#fff;stroke:var(--tinta);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
-.intro .t-d{animation:traza 1s .55s ease-in-out forwards,rellena .5s 1.35s forwards}
+.intro .t-d{animation:traza .45s .2s ease-in-out forwards,rellena .22s .55s forwards}
 .t-m{fill:var(--rojo);stroke:var(--rojo);stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
-.intro .t-m{animation:traza 1.1s .75s ease-in-out forwards,rellena .45s 1.75s forwards}
+.intro .t-m{animation:traza .48s .28s ease-in-out forwards,rellena .22s .7s forwards}
 .t-regla{fill:var(--rojo);transform-box:fill-box;transform-origin:left;transform:scaleX(0)}
-.intro .t-regla{animation:crece .7s 1.55s var(--ease) forwards}
+.intro .t-regla{animation:crece .3s .6s var(--ease) forwards}
 .t-texto{fill:var(--tinta);clip-path:inset(0 100% 0 0)}
-.intro .t-texto{animation:barre .9s 1.8s cubic-bezier(.4,0,.2,1) forwards}
+.intro .t-texto{animation:barre .36s .66s cubic-bezier(.4,0,.2,1) forwards}
 .abre .telon{transform:translateY(-100%)}
 @keyframes traza{to{stroke-dashoffset:0}}
 @keyframes rellena{to{fill-opacity:1;stroke-opacity:0}}
@@ -670,19 +673,19 @@ h2 em,h1 em{font-style:normal;color:var(--rojo)}
   /* ---- entrada: el logo se dibuja y el telón sube ---- */
   var portadaAp = [].slice.call(document.querySelectorAll('.portada .ap'));
   function arrancaPortada() {
-    portadaAp.forEach(function (el, i) { el.style.transitionDelay = (100 + i * 110) + 'ms'; });
+    portadaAp.forEach(function (el, i) { el.style.transitionDelay = (30 + i * 50) + 'ms'; });
     root.classList.remove('intro');
     setTimeout(function () { portadaAp.forEach(function (el) { el.style.transitionDelay = ''; }); }, 2200);
   }
   if (root.classList.contains('intro')) {
     if (window.pageYOffset > 40) root.classList.remove('intro', 'telon-on');
     else {
-      /* el dibujo dura unos 2,8 s desde que se pinta; si el guion llega tarde, se abre ya */
-      var espera = Math.max(300, 2950 - (window.performance ? performance.now() : 0));
+      /* el dibujo dura algo más de 1 s desde que se pinta; si el guion llega tarde, se abre ya */
+      var espera = Math.max(250, 1150 - (window.performance ? performance.now() : 0));
       setTimeout(function () {
         root.classList.add('abre');
-        setTimeout(arrancaPortada, 380);
-        setTimeout(function () { root.classList.remove('telon-on', 'abre'); }, 1050);
+        setTimeout(arrancaPortada, 80);
+        setTimeout(function () { root.classList.remove('telon-on', 'abre'); }, 700);
       }, espera);
     }
   }
@@ -777,26 +780,18 @@ h2 em,h1 em{font-style:normal;color:var(--rojo)}
         [].forEach.call(s.querySelectorAll('.foto'), function (m) { m.classList.add('espera'); });
       }
       if (!s.classList.contains('portada'))
-        [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (i * 90) + 'ms'; });
+        [].forEach.call(s.querySelectorAll('.ap'), function (el, i) { el.style.transitionDelay = (Math.min(i, 8) * 45) + 'ms'; });
     });
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) {
         if (!en.isIntersecting) return;
         var s = en.target; io.unobserve(s);
         s.classList.remove('pre');
-        [].forEach.call(s.querySelectorAll('.foto.espera'), function (m, i) { revelar(m, 150 + i * 110); });
+        [].forEach.call(s.querySelectorAll('.foto.espera'), function (m) { m.classList.remove('espera'); });
         setTimeout(function () { [].forEach.call(s.querySelectorAll('.ap'), function (el) { el.style.transitionDelay = ''; }); }, 2400);
       });
-    }, { threshold: 0, rootMargin: '0px 0px -22% 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     secciones.forEach(function (s) { if (s.classList.contains('pre')) io.observe(s); });
-  }
-  /* una foto aparece solo cuando ya está descodificada; hasta entonces, su marcador */
-  function revelar(m, retraso) {
-    var img = m.querySelector('img');
-    function va() { setTimeout(function () { m.classList.remove('espera'); }, retraso); }
-    function lista() { (img.decode ? img.decode() : Promise.resolve()).then(va, va); }
-    if (img.complete && img.naturalWidth) lista();
-    else { img.loading = 'eager'; img.addEventListener('load', lista, { once: true }); img.addEventListener('error', va, { once: true }); }
   }
 
   /* ---- mapa: el recuadro se pide con la forma exacta del marco, centrado en el taller, y se
@@ -855,6 +850,20 @@ h2 em,h1 em{font-style:normal;color:var(--rojo)}
   window.addEventListener('resize', alBajar);
   alBajar();
 
+  /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
+     con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */
+  (function(d,w){
+    var f=[].slice.call(d.querySelectorAll('img[loading="lazy"]'));
+    f.forEach(function(im){
+      if(im.complete&&im.naturalWidth)return;
+      function ver(){im.classList.remove('sin-llegar');}
+      im.classList.add('sin-llegar');
+      im.addEventListener('load',function(){if(im.decode)im.decode().then(ver,ver);else ver();},{once:true});
+      im.addEventListener('error',ver,{once:true});
+    });
+    function pide(){setTimeout(function(){f.forEach(function(im){im.loading='eager';});},150);}
+    if(d.readyState==='complete')pide();else w.addEventListener('load',pide,{once:true});
+  })(document,window);
   window.__animOk = true;
 })();
 </script>

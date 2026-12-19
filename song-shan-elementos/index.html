@@ -58,10 +58,13 @@ h3{font-size:1.18rem;font-weight:700;line-height:1.15}
 .campo{transition:transform 1.05s var(--curva)}
 
 /* Entradas: todo visible salvo lo que el guion marca por debajo de la pantalla */
-.rev,.h i,.foto img{transition:opacity .9s ease,transform 1s var(--curva);transition-delay:calc(var(--i,0)*90ms)}
+.rev,.h i,.foto img{transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .9s var(--curva);transition-delay:calc(var(--i,0)*55ms)}
+.foto img{transition:opacity .6s ease,transform 1.6s var(--curva)}
 .js .s.pre .rev{opacity:0;transform:translateY(14px)}
 .js .s.pre .h i{opacity:0;transform:translateY(14px)}
-.js .s.pre .foto img{opacity:0;transform:scale(1.04)}
+/* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
+.js .s.pre .foto img{transform:scale(1.07)}
+.js img.sin-llegar{opacity:0!important}
 .js .s.pre .campo{transform:var(--cerrado)}
 
 /* Botón: un sello con el carácter del lugar al que lleva; al pasar, su color llena el botón */
@@ -204,7 +207,7 @@ h3{font-size:1.18rem;font-weight:700;line-height:1.15}
 /* Entrada: los cinco caracteres en el orden de las flechas del escudo */
 .anillo{display:none;position:fixed;inset:0;z-index:45;pointer-events:none}
 .entra .anillo,.viaja .anillo{display:block}
-.ah{position:absolute;left:50%;top:50%;width:1em;height:1em;font:900 var(--f)/1 Hanzi,serif;margin:calc(var(--f)*-.5) 0 0 calc(var(--f)*-.5);color:var(--c);opacity:0;transform:translate3d(var(--x),var(--y),0) scale(calc(var(--e,1)*.82));animation:sale .55s var(--curva) forwards;animation-delay:calc(var(--n)*130ms)}
+.ah{position:absolute;left:50%;top:50%;width:1em;height:1em;font:900 var(--f)/1 Hanzi,serif;margin:calc(var(--f)*-.5) 0 0 calc(var(--f)*-.5);color:var(--c);opacity:0;transform:translate3d(var(--x),var(--y),0) scale(calc(var(--e,1)*.82));animation:sale .35s var(--curva) forwards;animation-delay:calc(var(--n)*70ms)}
 @keyframes sale{to{opacity:1;transform:translate3d(var(--x),var(--y),0) scale(var(--e,1))}}
 .entra .menu-btn,.entra .llamar{opacity:0}
 .entra #madera .campo{transform:scaleX(0)}
@@ -374,8 +377,8 @@ h3{font-size:1.18rem;font-weight:700;line-height:1.15}
     });
     var dx=r.left+r.width*.5-vw*.5,dy=r.top+r.height*.5-vh*.5;
     var listo=(foto.complete&&foto.naturalWidth)?Promise.resolve():new Promise(function(ok){foto.addEventListener('load',ok);foto.addEventListener('error',ok);});
-    var minimo=new Promise(function(ok){setTimeout(ok,1250);});
-    var tope=new Promise(function(ok){setTimeout(ok,2200);});
+    var minimo=new Promise(function(ok){setTimeout(ok,640);});
+    var tope=new Promise(function(ok){setTimeout(ok,1100);});
     Promise.all([minimo,Promise.race([listo,tope])]).then(function(){
       hs.forEach(function(e,i){
         e.style.animation='none';e.style.opacity=1;
@@ -384,17 +387,17 @@ h3{font-size:1.18rem;font-weight:700;line-height:1.15}
       an.offsetWidth;
       hs.forEach(function(e,i){
         if(!i)return;
-        e.style.transition='opacity .4s ease,transform .5s ease';
+        e.style.transition='opacity .25s ease,transform .32s ease';
         e.style.opacity=0;
         e.style.transform='translate3d('+xs[i]+'px,'+ys[i]+'px,0) scale(.6)';
       });
       var w=hs[0];
-      w.style.transition='transform .9s cubic-bezier(.16,1,.3,1) .17s,color .1s linear .12s';
+      w.style.transition='transform .6s cubic-bezier(.16,1,.3,1) .08s,color .1s linear .06s';
       w.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale(1)';
       w.style.color='#000';
       h.classList.add('viaja');
       h.classList.remove('entra');
-      setTimeout(function(){h.classList.remove('viaja');if(an.parentNode)an.parentNode.removeChild(an);},1120);
+      setTimeout(function(){h.classList.remove('viaja');if(an.parentNode)an.parentNode.removeChild(an);},720);
     });
   }catch(err){h.classList.remove('entra','viaja');}
 })();
@@ -587,7 +590,7 @@ h3{font-size:1.18rem;font-weight:700;line-height:1.15}
   /* Lo que queda por debajo de la pantalla entra al asomar */
   secciones.forEach(function(s){if(s.getBoundingClientRect().top>innerHeight*.85)s.classList.add('pre');});
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.remove('pre');});},{threshold:.16});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.remove('pre');});},{threshold:0});
     var activa=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)enciende(escudo,e.target.getAttribute('data-el'));});},{rootMargin:'-50% 0px -50% 0px'});
     secciones.forEach(function(s){io.observe(s);activa.observe(s);});
   }else{secciones.forEach(function(s){s.classList.remove('pre');});}
@@ -685,6 +688,20 @@ h3{font-size:1.18rem;font-weight:700;line-height:1.15}
   });
 
   addEventListener('keydown',function(e){if(e.key==='Escape'){cierraFicha();cierraMenu();}});
+  /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
+     con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */
+  (function(d,w){
+    var f=[].slice.call(d.querySelectorAll('img[loading="lazy"]'));
+    f.forEach(function(im){
+      if(im.complete&&im.naturalWidth)return;
+      function ver(){im.classList.remove('sin-llegar');}
+      im.classList.add('sin-llegar');
+      im.addEventListener('load',function(){if(im.decode)im.decode().then(ver,ver);else ver();},{once:true});
+      im.addEventListener('error',ver,{once:true});
+    });
+    function pide(){setTimeout(function(){f.forEach(function(im){im.loading='eager';});},150);}
+    if(d.readyState==='complete')pide();else w.addEventListener('load',pide,{once:true});
+  })(document,window);
   window.__animOk=true;
 })();
 </script>

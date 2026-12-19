@@ -111,17 +111,19 @@ h2{font-size:clamp(32px,3.6vw,56px);line-height:1}
 .servicio li+li::before{content:" · "}
 
 /* entradas suaves: suben un poco y aparecen */
-.sube{transition:opacity .9s var(--suave), transform .9s var(--suave)}
+.sube{transition:opacity .5s cubic-bezier(.2,.7,.2,1), transform .9s var(--suave)}
 .js .pre .sube{opacity:0;transform:translateY(14px);transition:none}
 
 /* fotos */
 .fotos{min-width:0;height:100%;max-height:660px;display:grid;gap:12px}
 .foto{margin:0;min-width:0;min-height:0;display:flex;flex-direction:column}
 .marco{position:relative;overflow:hidden;background:var(--mesa) var(--ph) center/cover no-repeat;flex:1;min-height:0}
-.marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s var(--suave), transform 1.4s var(--suave)}
+.marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s var(--suave), transform 1.6s var(--suave)}
 .marco.contiene{background:var(--papel)}
 .marco.contiene img{object-fit:contain;background:var(--papel)}
-.js .marco.espera img{opacity:0;transform:scale(1.04)}
+/* fotos y mapa: siempre a la vista; al asomar solo se asientan con una escala leve dentro de su marco */
+.js .marco.espera img{transform:scale(1.07)}
+.js img.sin-llegar{opacity:0!important}
 .foto figcaption{display:flex;justify-content:space-between;gap:12px;font:500 11px/1.3 var(--mono);letter-spacing:.04em;color:var(--gris);padding-top:7px;text-transform:uppercase}
 .foto figcaption b{font-weight:500;color:var(--tinta)}
 .foto:hover .marco img{transform:scale(1.03)}
@@ -570,7 +572,7 @@ h2{font-size:clamp(32px,3.6vw,56px);line-height:1}
         s.classList.add('pre');
         [].forEach.call(s.querySelectorAll('.marco'), function (m) { m.classList.add('espera'); });
       }
-      [].forEach.call(s.querySelectorAll('.sube'), function (el, i) { el.style.transitionDelay = (i * 90) + 'ms'; });
+      [].forEach.call(s.querySelectorAll('.sube'), function (el, i) { el.style.transitionDelay = (Math.min(i, 8) * 45) + 'ms'; });
       [].forEach.call(s.querySelectorAll('.carta i'), function (el, i) { el.style.transitionDelay = (200 + i * 35) + 'ms'; });
     });
     var io = new IntersectionObserver(function (ents) {
@@ -578,19 +580,11 @@ h2{font-size:clamp(32px,3.6vw,56px);line-height:1}
         if (!en.isIntersecting) return;
         var s = en.target; io.unobserve(s);
         s.classList.remove('pre');
-        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m, i) { revelar(m, 150 + i * 120); });
+        [].forEach.call(s.querySelectorAll('.marco.espera'), function (m) { m.classList.remove('espera'); });
         setTimeout(function () { [].forEach.call(s.querySelectorAll('.sube'), function (el) { el.style.transitionDelay = ''; }); }, 1800);
       });
-    }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     secciones.forEach(function (s) { if (s.classList.contains('pre')) io.observe(s); });
-  }
-  /* una foto aparece solo cuando ya está descodificada; hasta entonces, su marcador */
-  function revelar(m, retraso) {
-    var img = m.querySelector('img');
-    function va() { setTimeout(function () { m.classList.remove('espera'); }, retraso); }
-    function lista() { (img.decode ? img.decode() : Promise.resolve()).then(va, va); }
-    if (img.complete && img.naturalWidth) lista();
-    else { img.loading = 'eager'; img.addEventListener('load', lista, { once: true }); img.addEventListener('error', va, { once: true }); }
   }
 
   /* ---- sección activa en la tira ---- */
@@ -608,6 +602,20 @@ h2{font-size:clamp(32px,3.6vw,56px);line-height:1}
   window.addEventListener('resize', alBajar);
   alBajar();
 
+  /* Las fotos no esperan a asomar: se piden todas en cuanto la portada está lista (Safari apura demasiado
+     con loading="lazy"); la que llegue tarde se funde sobre su marcador borroso */
+  (function(d,w){
+    var f=[].slice.call(d.querySelectorAll('img[loading="lazy"]'));
+    f.forEach(function(im){
+      if(im.complete&&im.naturalWidth)return;
+      function ver(){im.classList.remove('sin-llegar');}
+      im.classList.add('sin-llegar');
+      im.addEventListener('load',function(){if(im.decode)im.decode().then(ver,ver);else ver();},{once:true});
+      im.addEventListener('error',ver,{once:true});
+    });
+    function pide(){setTimeout(function(){f.forEach(function(im){im.loading='eager';});},150);}
+    if(d.readyState==='complete')pide();else w.addEventListener('load',pide,{once:true});
+  })(document,window);
   window.__animOk = true;
 })();
 </script>

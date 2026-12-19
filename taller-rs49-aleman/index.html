@@ -1051,5 +1051,7 @@ button{font:inherit}
 })();
 </script>
 
+<script>/* Safari apura demasiado con loading="lazy": las fotos se piden en cuanto la página está lista */
+window.addEventListener('load',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager';});},150);});</script>
 </body>
 </html>
