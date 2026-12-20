@@ -34,9 +34,14 @@ d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk){h.classLis
   --g:clamp(12px,1.8vw,28px);--d:clamp(12px,2.2vw,36px);--m:calc(var(--g) + var(--d));--cab:72px;
   --sans:"Schibsted","Helvetica Neue",Arial,sans-serif;--maq:"Sometype",ui-monospace,Consolas,monospace;--serif:"Corben","Cooper Std",Georgia,serif;
   --curva:cubic-bezier(.2,.7,.2,1);--regla:cubic-bezier(.65,.05,.2,1);
+  --vh:1vh;--bar:0px;
 }
+/* --vh: alto visible con la barra del navegador puesta; --bar: lo que ocupa esa barra */
+@supports (height:1svh){:root{--vh:1svh;--bar:calc(100lvh - 100svh)}}
+/* REGLA: ninguna foto deduce su ancho de aspect-ratio dentro de una columna «auto»: Safari usa el tamaño natural de la imagen,
+   ensancha la página y el iPhone la encoge entera. El ancho va siempre escrito. */
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--tinta);-webkit-text-size-adjust:100%}
+html{background:var(--fondo);-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);font-size:16.5px;line-height:1.55;color:var(--tinta);background:var(--fondo);overflow-x:hidden}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
@@ -83,7 +88,7 @@ ul,ol{list-style:none}
 .corto{display:none}
 
 /* ---------- secciones ---------- */
-main>section{position:relative;min-height:100vh;min-height:100svh}
+main>section{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
 .h2{font-weight:400;font-size:clamp(34px,3.5vw,54px);line-height:1.06;letter-spacing:-.03em}
 .rev{transition:opacity .95s var(--curva),transform .95s var(--curva)}
 .rev[style*="--i"]{transition-delay:calc(var(--i) * .1s)}
@@ -123,8 +128,8 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 .h-cab{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(20px,3.6vh,38px) var(--d)}
 .h-cab>.ln{bottom:0}
 .celdas{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
-.celda{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:center;padding:clamp(14px,2.2vh,24px) var(--d);transition:background-color .45s;--alto:clamp(150px,calc(50vh - 172px),268px);--alto:clamp(150px,calc(50svh - 172px),268px)}
-.celda .marco{height:var(--alto);aspect-ratio:3/4}
+.celda{position:relative;display:grid;grid-template-columns:calc(var(--alto)*.75) minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:center;padding:clamp(14px,2.2vh,24px) var(--d);transition:background-color .45s;--alto:clamp(150px,calc(50*var(--vh) - 172px),268px)}
+.celda .marco{width:100%;height:var(--alto)}
 .c-tx{align-self:stretch;display:flex;flex-direction:column;padding:4px 0}
 .c-tx strong{font-weight:400;font-size:clamp(21px,1.75vw,26px);line-height:1.12;letter-spacing:-.022em}
 .c-tx span{font-size:14.5px;line-height:1.42;color:var(--gris);margin-top:9px}
@@ -153,7 +158,7 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 .js .paso:not(.act) .pa-p{grid-template-rows:0fr;opacity:0}
 .pasos .botones{margin-top:clamp(12px,2vh,20px);align-items:center}
 .pa-nota{font-size:14.5px;color:var(--gris)}
-.pila{position:relative;height:min(760px,calc(100vh - var(--cab) - 72px));height:min(760px,calc(100svh - var(--cab) - 72px));aspect-ratio:4/5;border-radius:8px;background:var(--arena) var(--ph) center/cover}
+.pila{--ph-alto:min(760px,calc(100*var(--vh) - var(--cab) - 72px));position:relative;height:var(--ph-alto);width:calc(var(--ph-alto)*.8);border-radius:8px;background:var(--arena) var(--ph) center/cover}
 .pila img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;z-index:0}
 .pila img.antes{z-index:1}
 .pila img.ahora{z-index:2}
@@ -174,7 +179,7 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 .fichas button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:none}
 .tira{position:relative;display:flex;gap:clamp(12px,1.4vw,20px);margin-top:clamp(16px,2.6vh,28px);padding:0 var(--m);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--m);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .tira::-webkit-scrollbar{display:none}
-.obra{position:relative;flex:none;scroll-snap-align:start;height:clamp(300px,calc(100vh - var(--cab) - 236px),600px);height:clamp(300px,calc(100svh - var(--cab) - 236px),600px);aspect-ratio:3/4}
+.obra{position:relative;flex:none;scroll-snap-align:start;--oh:clamp(300px,calc(100*var(--vh) - var(--cab) - 236px),600px);height:var(--oh);width:calc(var(--oh)*.75)}
 .obra .marco{width:100%;height:100%}
 .rot{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:#fff;border-radius:6px;padding:10px 15px 11px 16px;box-shadow:inset 0 0 0 0 var(--rojo);transition:box-shadow .5s var(--curva),color .5s}
 .rot b{display:block;font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.25}
@@ -304,17 +309,17 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 @media (max-width:1240px){.nav{display:none}.marca{margin-right:auto}}
 @media (max-width:1100px){
   .celdas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .celda{--alto:clamp(130px,calc(33svh - 120px),240px)}
+  .celda{--alto:clamp(130px,calc(33*var(--vh) - 120px),240px)}
   .celdas>.ln.c1{left:50%}.celdas>.ln.c2{display:none}
   .celdas>.ln.f1{top:33.3333%}.celdas>.ln.f2{display:block;top:66.6667%}
   .pasos{gap:36px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-  .pila{height:auto;width:100%}
+  .pila{height:auto;width:100%;aspect-ratio:4/5}
   .op-car{width:min(540px,52vw)}
 }
 .celdas>.ln.c1{left:33.3333%}.celdas>.ln.c2{left:66.6667%}.celdas>.ln.f1{top:50%}.celdas>.ln.f2{display:none}
 @media (max-width:1100px){.celdas>.ln.c1{left:50%}.celdas>.ln.c2{display:none}.celdas>.ln.f1{top:33.3333%}.celdas>.ln.f2{display:block;top:66.6667%}}
 
-@media (min-width:761px) and (max-width:1000px){.p-banda b{font-size:22px;white-space:nowrap}}
+@media (min-width:761px) and (max-width:1000px){.p-banda b{font-size:22px;white-space:nowrap}.datos>div{grid-template-columns:78px minmax(0,1fr)}.datos .nw{white-space:normal}}
 @media (min-width:761px) and (max-width:1000px) and (orientation:portrait){
   .pasos{grid-template-columns:minmax(0,1fr);align-content:center}
   .pila{order:-1;aspect-ratio:auto;height:40svh}
@@ -337,7 +342,8 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
   .cab .bt .ico{width:16px;height:16px}
   .largo{display:none}.corto{display:inline}
   .h2{font-size:clamp(27px,7.4vw,34px)}
-  .portada{--banda:84px;min-height:520px}
+  .portada{--bb:84px;--banda:calc(var(--bb) + var(--bar));height:calc(100*var(--vh) + var(--bar));min-height:520px}
+  .p-banda{padding-bottom:var(--bar)}
   .p-foto img{object-position:50% 40%}
   .p-velo{background:linear-gradient(0deg,rgba(23,16,14,.84) 0%,rgba(23,16,14,.62) 36%,rgba(23,16,14,.4) 56%,rgba(23,16,14,.04) 76%,rgba(23,16,14,0) 100%)}
   .p-arriba{top:calc(var(--cab) + 14px)}
@@ -354,15 +360,14 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
   .p-banda span{font-size:13px;margin-top:2px}
   .h-cab{padding:16px var(--d) 14px}
   .h-cab .bt{display:none}
-  .celdas{grid-template-columns:minmax(0,1fr)}
-  .celda{--alto:min(88px,calc((100svh - 208px)*.1667 - 14px));gap:14px;padding:7px var(--d);border-bottom:1px solid var(--lin)}
-  .celda:last-of-type{border-bottom:0}
-  .celda .marco{aspect-ratio:1/1;border-radius:6px}
+  .celdas{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:10px;align-content:center;padding:12px var(--d)}
+  .celda{--alto:clamp(132px,calc((100*var(--vh) - 234px)*.3333 - 7px),270px);display:block;width:100%;height:var(--alto);padding:0}
+  .celda .marco{position:absolute;left:0;top:0;height:100%}
   .celdas>.ln{display:none!important}
-  .c-tx{justify-content:center;position:relative;padding-right:26px}
-  .c-tx strong{font-size:19px}
-  .c-tx span{font-size:13.5px;line-height:1.32;margin-top:3px}
-  .c-tx .enlace{position:absolute;right:0;top:50%;margin:0;padding:0;transform:translateY(-50%)}
+  .c-tx{position:absolute;left:8px;right:8px;bottom:8px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-radius:6px;padding:10px 10px 10px 13px}
+  .c-tx strong{font-size:17px;line-height:1.15}
+  .c-tx>span{display:none}
+  .c-tx .enlace{margin:0;padding:0;flex:none}
   .c-tx .enlace .et{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .c-tx .enlace svg{width:18px;height:18px}
   .h-pie{padding:11px var(--d);font-size:13.5px;line-height:1.4}
@@ -370,7 +375,7 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
   .pasos .h2{margin-bottom:2px}
   .pa-tx{display:contents}
   .pasos .h2{order:0}.pila{order:1}.lista{order:2;margin-top:0}.pasos .botones{order:3;margin-top:0}
-  .pila{aspect-ratio:auto;height:min(30vh,270px);height:min(30svh,270px);min-height:150px}
+  .pila{aspect-ratio:auto;height:clamp(150px,calc(100*var(--vh) - 505px),360px)}
   .paso{grid-template-columns:32px minmax(0,1fr);gap:13px;padding-bottom:9px}
   .paso::before,.paso::after{left:15.25px;top:32px}
   .num{width:32px;height:32px;font-size:14px}
@@ -382,7 +387,7 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
   .o-cab .h2{white-space:nowrap;font-size:clamp(22px,7.2vw,34px)}
   .o-cab .ctl{gap:7px}
   .o-cab .ctl button{width:clamp(34px,10.5vw,40px);height:clamp(34px,10.5vw,40px)}
-  .obra{height:min(112vw,calc(100svh - var(--cab) - 220px));min-height:290px}
+  .obra{--oh:max(290px,min(112vw,calc(100*var(--vh) - var(--cab) - 220px)))}
   .fichas button{min-height:38px;padding:0 14px;font-size:14.5px}
   .opi{grid-template-columns:minmax(0,1fr);align-content:end;gap:20px;padding:calc(var(--cab) + 20px) var(--m) 24px}
   .op-foto img{object-position:40% 0}
@@ -419,10 +424,9 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
 @media (max-width:760px) and (max-height:700px){
   .p-texto h1{font-size:clamp(38px,11.6vw,46px)}
   .p-texto p{font-size:14px;margin-top:10px}
-  .portada{--banda:74px}
-  .c-tx span{display:none}
+  .portada{--bb:74px}
+  .celda{--alto:clamp(126px,calc((100*var(--vh) - 152px)*.3333 - 7px),270px)}
   .h-pie{display:none}
-  .pila{height:24svh}
   .pasos{gap:12px;padding-top:calc(var(--cab) + 12px);padding-bottom:14px}
   .paso{padding-bottom:5px}
   .op-tx h2{font-size:32px}
@@ -500,7 +504,7 @@ main>section{position:relative;min-height:100vh;min-height:100svh}
     <button class="celda" type="button" data-cat="cocinas"><span class="marco" style="--ph:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoVABwAPu1kq04ppaQiMAgBMB2JZwDLaBk3hK2dLsed9Gd5N+GqI92yAAD9i7MDMUnk6T8Q4nafYRBbppOmRimgJBlkTk39IepHrOV4QXvUxkzs9aFed8a6Plu6h+TDnIAAAA==)"><img class="foto" src="assets/img/s-cocinas.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></span><span class="c-tx"><strong>Cocinas</strong><span>Instalación completa, de los muebles a la encimera.</span><em class="enlace" style="font-style:normal"><i class="et" style="font-style:normal">Ver cocinas</i><svg aria-hidden="true"><use href="#fd"/></svg></em></span></button>
     <button class="celda" type="button" data-cat="banos"><span class="marco" style="--ph:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAwBQCdASoVABwAPu1orU+ppaQiMBgIATAdiWkAAC5tfMYaXtmd1sBSMHB1eQpNN7kGAADhbSEuNu82RgQAb2Nip5MGziy9pDo5ub2rPversOWUmTIfCJefK1HbHylWosm8Vb1qrhkgAAAA)"><img class="foto" src="assets/img/s-banos.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></span><span class="c-tx"><strong>Baños</strong><span>Ducha o bañera, mueble, sanitarios, toallero y luz.</span><em class="enlace" style="font-style:normal"><i class="et" style="font-style:normal">Ver baños</i><svg aria-hidden="true"><use href="#fd"/></svg></em></span></button>
     <button class="celda" type="button" data-cat="suelos"><span class="marco" style="--ph:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwBACdASoVABwAPu1urlKppiQiqAgBMB2JQBOgAe0PTN7gEjyX3P+x8e7nBwgAAP7eujdYk2xRCGyebci6V4u6T9UDeu64KPxL7GbgE9opi3NwfPRp5ml9rBJoFZy1NJu4AAAA)"><img class="foto" src="assets/img/s-suelos.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></span><span class="c-tx"><strong>Suelos</strong><span>Parquet, tarima y solados, con su rodapié a juego.</span><em class="enlace" style="font-style:normal"><i class="et" style="font-style:normal">Ver suelos</i><svg aria-hidden="true"><use href="#fd"/></svg></em></span></button>
-    <button class="celda" type="button" data-cat="armarios"><span class="marco" style="--ph:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoVABwAPu1qq1CppaOiqAqpMB2JZQC7ABEIs+tcGFNX4EmwEQ8gbBL6zsAA+IIDx3mXSsGXeMKVx5LQiZiaWEmqZYcOolfQ5zQrIzFF/QGfiWk5RUrYKmnljU+wM8ZyjEgAAA==)"><img class="foto" src="assets/img/s-armarios.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></span><span class="c-tx"><strong>Armarios y puertas</strong><span>Empotrados, correderas, librerías y escritorios.</span><em class="enlace" style="font-style:normal"><i class="et" style="font-style:normal">Ver armarios</i><svg aria-hidden="true"><use href="#fd"/></svg></em></span></button>
+    <button class="celda" type="button" data-cat="armarios"><span class="marco" style="--ph:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoVABwAPu1qq1CppaOiqAqpMB2JZQC7ABEIs+tcGFNX4EmwEQ8gbBL6zsAA+IIDx3mXSsGXeMKVx5LQiZiaWEmqZYcOolfQ5zQrIzFF/QGfiWk5RUrYKmnljU+wM8ZyjEgAAA==)"><img class="foto" src="assets/img/s-armarios.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></span><span class="c-tx"><strong>Armarios<i class="largo" style="font-style:normal"> y puertas</i></strong><span>Empotrados, correderas, librerías y escritorios.</span><em class="enlace" style="font-style:normal"><i class="et" style="font-style:normal">Ver armarios</i><svg aria-hidden="true"><use href="#fd"/></svg></em></span></button>
     <button class="celda" type="button" data-cat="ventanas"><span class="marco" style="--ph:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwBACdASoVABwAPuVepk2pJSOiMAwBIByJZwDLpFOWYProWblmTRFsaIUHt1QAAP6BQTv2Z2PMR8PEs3/TvHdnA080xsyxWkQ8MgDPR3GO+cz23oZaqNy7oAA=)"><img class="foto" src="assets/img/s-ventanas.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></span><span class="c-tx"><strong>Ventanas</strong><span>Oscilantes, mallorquinas y cierres de terraza.</span><em class="enlace" style="font-style:normal"><i class="et" style="font-style:normal">Ver ventanas</i><svg aria-hidden="true"><use href="#fd"/></svg></em></span></button>
     <button class="celda" type="button" data-cat="pintura"><span class="marco" style="--ph:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASoVABwAPu1kqU2ppaQiMBgMATAdiWMAuKg0aCP5prUwYfWdT/m3yFpFXmGAAP7iUjvs1lNa06FDMQwevxYVIzY5Vk1OT4Qjwaj2cS5NwQfkJERJeGoUhnon3JvPJsPAAAA=)"><img class="foto" src="assets/img/s-pintura.webp" width="480" height="640" alt="" loading="lazy" decoding="async"></span><span class="c-tx"><strong>Pintura</strong><span>Quitar gotelé, alisar, lacar y microcemento.</span><em class="enlace" style="font-style:normal"><i class="et" style="font-style:normal">Ver pintura</i><svg aria-hidden="true"><use href="#fd"/></svg></em></span></button>
   </div>
