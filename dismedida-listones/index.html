@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dismedida · Ebanistería a medida en Alcorcón, Madrid</title>
+<meta name="description" content="Separadores de listones, librerías, muebles de baño y mobiliario para negocios, hechos a medida en Alcorcón. Presupuesto gratis por WhatsApp o en el 646 11 77 85.">
+<meta name="theme-color" content="#141312">
+<script>
+(function(d){var h=d.documentElement;h.classList.add('js');
+var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!location.hash&&!r&&(window.scrollY||0)<10)h.classList.add('entra');
+d.addEventListener('DOMContentLoaded',function(){if(!window.__animOk)h.classList.remove('js','entra','arranca');});})(document);
+</script>
+<!--s--><link rel="icon" href="assets/logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/portada.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="assets/img/portada-m.webp" media="(max-width: 760px)"><!--/s-->
+<style>
+/* Dismedida · «Listones»
+   Mezcla de dos webs reales del mueble a medida, elegida por el usuario:
+   - Henrybuilt (Seattle): portada a pantalla completa con el texto abajo, mitades de foto y texto, claro y oscuro.
+   - Rimadesio (Italia): letra muy fina y colección en tira que se pasa de lado. Suisse -> Hanken Grotesk.
+   Color: negro cálido, papel y blanco. El naranja #EF7F2D solo en el logo, la chincheta y los filetes. */
+@font-face{font-family:Hanken;src:url(assets/fonts/hanken.woff2) format("woff2");font-weight:200 600;font-display:swap}
+@property --l{syntax:"<percentage>";inherits:false;initial-value:0%}
+:root{--n:#141312;--p:#efede8;--b:#fff;--na:#ef7f2d;--g:34px;--cab:76px;--c:cubic-bezier(.22,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--p);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.5 Hanken,"Helvetica Neue",Arial,sans-serif;color:var(--n);background:var(--p);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--na);outline-offset:3px}
+h2{font-weight:200;font-size:clamp(38px,4.4vw,66px);line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
+section{position:relative;overflow:hidden}
+.txt{font-size:20px;font-weight:300;line-height:1.5;max-width:29em}
+.osc{background:var(--n);color:#f4f1ea}
+
+/* botones: al pasar, los listones se cierran */
+.bt{--f:var(--n);--t:#fff;--lis:#fff;--tl:var(--n);display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:54px;padding:12px 24px;font-size:18px;line-height:1.2;text-decoration:none;color:var(--t);
+ background:repeating-linear-gradient(90deg,var(--lis) 0 var(--l),transparent var(--l) 12.5%) var(--f);border:1px solid var(--f);transition:--l .55s var(--c),color .3s .12s;white-space:nowrap}
+.bt.cl{--f:#fff;--t:var(--n);--lis:var(--n);--tl:#fff}
+.bt.li{--f:transparent;--t:currentColor;border-color:currentColor;--lis:#fff;--tl:var(--n)}
+.bt svg{width:22px;height:22px;flex:none;fill:currentColor}
+@media (hover:hover){.bt:hover{--l:12.6%;color:var(--tl)}}
+
+/* cabecera */
+.cab{position:fixed;z-index:20;inset:0 0 auto;height:var(--cab);padding:0 var(--g);display:flex;align-items:center;gap:30px;color:#fff;transition:background .5s}
+.cab.fija{background:var(--n)}
+.cab .lg{height:42px;width:188px;flex:none}.cab .lg img{object-fit:contain}
+.cab .tl{margin-left:auto;font-size:18px;text-decoration:none;cursor:pointer}
+.cab .bt{min-height:48px;padding:8px 20px}
+.cab .bt.cl{margin-left:0}
+
+/* portada */
+.p{height:100vh;height:100svh;min-height:560px;color:#fff;background:#2a1a0c}
+.p-foto,.p-foto img,.velo{position:absolute;inset:0}
+.velo{background:linear-gradient(0deg,rgba(12,8,4,.86) 0,rgba(12,8,4,.5) 34%,rgba(12,8,4,0) 62%),linear-gradient(180deg,rgba(12,8,4,.62) 0,rgba(12,8,4,0) 24%)}
+.p-t{position:absolute;left:var(--g);right:var(--g);bottom:clamp(30px,5.4vh,56px)}
+.p h1{font-weight:200;font-size:clamp(50px,7vw,108px);line-height:.98;letter-spacing:-.03em}
+.p h1 span{display:block}
+.p-b{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px}
+.p-b p{font-size:20px;font-weight:300;max-width:27em}
+.p-b div{display:flex;gap:12px;flex:none}
+.sep{display:none}
+
+/* separadores: mitades */
+.mit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100vh;height:100svh;min-height:640px;max-height:1100px}
+.mit>.a{padding:calc(var(--cab) + 34px) 56px 48px var(--g);display:flex;flex-direction:column}
+.mit .txt{margin-top:22px}
+.acab{margin-top:auto}
+.acab p{font-size:17px;margin-bottom:12px;color:#c9c3b8}
+.acab div{display:flex;gap:7px;height:clamp(130px,25vh,230px)}
+.acab button{flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .8s var(--c)}
+.acab button[aria-pressed=true]{flex-grow:4.2}
+.acab img{width:420px;max-width:none}
+.mit .bt{margin-top:24px;align-self:flex-start}
+.pila{position:relative;overflow:hidden;background:#2b2926}
+.pila img{position:absolute;inset:0;opacity:0;transition:opacity 1s}
+.pila img.ahora{opacity:1;z-index:1}
+.pau{width:48px;height:48px;border:1px solid currentColor;display:grid;place-items:center;flex:none}
+.pau svg,.fl svg{width:22px;height:22px;fill:currentColor}
+.pila .pau{position:absolute;z-index:2;right:20px;bottom:20px;background:var(--n);color:#fff;border-color:var(--n)}
+
+/* librería: puertas correderas */
+.pu{height:100vh;height:100svh;min-height:600px;max-height:1200px;background:#d8d2c8}
+.pu .f{position:absolute;inset:0}
+.pu .ab{clip-path:inset(0 52.4% 0 47.6%);transition:clip-path 1.5s cubic-bezier(.6,.05,.2,1)}
+.pu.abierta .ab{clip-path:inset(0 0 0 0)}
+.pu .ta{position:absolute;left:0;bottom:0;width:min(520px,100%);background:var(--p);padding:34px 40px 36px var(--g)}
+.pu h2{font-size:clamp(34px,3.3vw,48px)}
+.pu .txt{margin:14px 0 22px}
+.dos{display:inline-flex;border:1px solid var(--n)}
+.dos button{min-height:50px;padding:8px 26px;transition:background .5s,color .5s}
+.dos button[aria-pressed=true]{background:var(--n);color:#fff}
+
+/* trabajos: tira */
+.tr{padding:calc(var(--cab) + 30px) 0 54px}
+.tr-c{padding:0 var(--g);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.tr-m{display:flex;gap:8px}
+.fl{width:48px;height:48px;border:1px solid currentColor;display:grid;place-items:center}
+.cat{display:flex;gap:28px;padding:22px var(--g) 0;overflow-x:auto;scrollbar-width:none}
+.cat::-webkit-scrollbar,.tira::-webkit-scrollbar{display:none}
+.cat button{min-height:46px;white-space:nowrap;border-bottom:2px solid transparent;transition:border-color .4s}
+.cat button[aria-pressed=true]{border-color:var(--na)}
+.tira{position:relative;display:flex;gap:14px;margin-top:18px;padding:0 var(--g);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:var(--g);--an:min(calc((100svh - 372px)*.8),30vw)}
+.ob{flex:none;width:max(280px,var(--an));scroll-snap-align:start}
+.ob .foto{width:100%;aspect-ratio:4/5;overflow:hidden;background:#d8d3c9}
+.ob h3{font-weight:400;font-size:19px;line-height:1.3;margin-top:14px}
+.ob p{font-weight:300;font-size:17px;color:#5d5850}
+
+/* cómo trabajamos */
+.co{background:var(--b);padding:calc(var(--cab) + 30px) var(--g) 64px}
+.co-c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.pasos{list-style:none;padding:0;margin-bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.pasos .foto{width:100%;height:min(48vh,31vw);overflow:hidden;background:#e9e7e2}
+.pasos h3{font-weight:300;font-size:27px;line-height:1.2;margin:18px 0 6px}
+.pasos p{font-weight:300;font-size:18px;max-width:24em}
+
+/* cómics */
+.cm{background:#000;color:#f4f1ea;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:100vh;min-height:min(100svh,1000px)}
+.cm .a{padding:calc(var(--cab) + 20px) 20px 50px var(--g);align-self:center;position:relative;z-index:2}
+.cm .txt{margin:22px 0 28px}
+.cm .pila{width:100%;height:100%;min-height:0;background:#000}
+.cm .pila img{object-fit:contain;object-position:100% 0}.cm .pila img:nth-child(2){object-position:100% 100%}.cm .pila img:nth-child(3){object-position:50% 50%}
+.cm .pila .pau{left:20px;right:auto;background:#000;border-color:#6b665e}
+
+/* contacto */
+.ct{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.ct .a{padding:calc(var(--cab) + 30px) 50px 40px var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 16px}
+.chips button{min-height:46px;padding:8px 17px;border:1px solid #a8a196;transition:background .35s,color .35s}
+.chips button[aria-pressed=true]{background:var(--n);color:#fff;border-color:var(--n)}
+.men{background:#fff;padding:18px 20px;font-weight:300;font-size:19px;max-width:33em;min-height:96px}
+.ct .bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dat{display:grid;grid-template-columns:auto 1fr;gap:9px 26px;margin-top:30px;font-size:18px}
+.dat dt{color:#5d5850}.dat a{text-decoration:none;cursor:pointer}
+.mapa{position:relative;overflow:hidden;min-height:420px;background:#e4e1da}
+.mapa picture{position:absolute;inset:0}
+.pin{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;background:var(--na);border:5px solid #fff;outline:1px solid var(--n)}
+.pin b{position:absolute;left:34px;top:-12px;background:var(--n);color:#fff;font-weight:400;font-size:17px;padding:5px 12px;white-space:nowrap}
+.mapa .bt{position:absolute;left:24px;bottom:24px}
+.osm{position:absolute;right:0;bottom:0;background:#fff;font-size:12px;padding:3px 8px;color:#333}
+
+/* menú: dos mitades */
+.me{position:fixed;z-index:40;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);color:#fff;visibility:hidden;transition:visibility 0s .8s}
+.me>div{background:var(--n);transition:transform .8s cubic-bezier(.6,.05,.2,1);overflow:auto}
+.me .iz{transform:translateY(-101%);padding:calc(var(--cab) + 16px) var(--g) 30px;display:flex;flex-direction:column;justify-content:center}
+.me .de{transform:translateY(101%);position:relative;overflow:hidden}
+.abierto .me{visibility:visible;transition-delay:0s}.abierto .me>div{transform:none}
+.mi{display:block;width:100%;font-weight:200;font-size:clamp(34px,min(5vw,8.4vh),68px);line-height:1.06;letter-spacing:-.02em;padding:7px 0;border-bottom:1px solid #3a3733;transition:padding .5s var(--c)}
+.mi[aria-current=true]{border-color:var(--na)}
+@media (hover:hover){.mi:hover{padding-left:22px}}
+.me .de .foto{position:absolute;inset:0}
+.me .de .c{position:absolute;left:0;right:0;bottom:0;padding:60px var(--g) 34px;background:linear-gradient(0deg,rgba(12,8,4,.9),rgba(12,8,4,0));display:flex;gap:12px;flex-wrap:wrap}
+.me .cerrar{position:absolute;z-index:2;right:var(--g);top:14px}
+
+/* ficha del teléfono y barra del móvil */
+.ficha{position:fixed;z-index:50;inset:0;display:none;place-items:center;background:rgba(12,8,4,.6);padding:20px}
+.ficha.ver{display:grid}
+.ficha>div{background:var(--p);padding:36px 40px;width:min(440px,100%)}
+.ficha strong{display:block;font-weight:200;font-size:46px;letter-spacing:-.02em;line-height:1.1;margin:6px 0 10px}
+.ficha .bts{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.bar{display:none}
+
+/* apariciones: las fotos nunca se esconden */
+.js .rev{transition:opacity 1s,transform 1s var(--c);transition-delay:calc(var(--k,0)*110ms)}
+.js .rev.pre{opacity:0;transform:translateY(16px)}
+.foto img{transition:scale 1.6s var(--c)}
+.js .foto.pre img{scale:1.07}
+
+/* entrada: se pasa por detrás de un separador de listones */
+.entra .sep{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;will-change:transform}
+.sep i{position:absolute;top:-1%;height:102%;width:5.6vw;background:linear-gradient(90deg,rgba(10,5,0,.72) 0 22%,rgba(10,5,0,.12) 23% 90%,rgba(255,220,170,.2)),linear-gradient(rgba(98,50,16,.62),rgba(74,36,10,.7)),url(assets/img/m6.webp) 50%/420px}
+.sep i:nth-child(1){left:2vw}.sep i:nth-child(2){left:13vw}.sep i:nth-child(3){left:24vw}.sep i:nth-child(4){left:35vw}.sep i:nth-child(5){left:46vw}.sep i:nth-child(6){left:57vw}.sep i:nth-child(7){left:68vw}.sep i:nth-child(8){left:79vw}.sep i:nth-child(9){left:90vw}
+.entra .p-foto img{transform:translateX(3.4%) scale(1.09)}
+.entra .p h1 span,.entra .p-b,.entra .cab{opacity:0}
+.arranca .sep{animation:pasa 2.7s cubic-bezier(.55,.06,.3,1) .3s both}
+.arranca .p-foto img{animation:anda 3.1s cubic-bezier(.45,.05,.2,1) .3s both}
+.arranca .p h1 span,.arranca .p-b{animation:sube 1.05s var(--c) both}
+.arranca .p h1 span{animation-delay:1.95s}.arranca .p h1 span+span{animation-delay:2.07s}.arranca .p-b{animation-delay:2.25s}
+.arranca .cab{animation:asoma .9s 2.4s both}
+@keyframes pasa{to{transform:translate3d(-98vw,0,0)}}
+@keyframes anda{to{transform:none}}
+@keyframes sube{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes asoma{from{opacity:0}to{opacity:1}}
+
+@media (max-width:1080px){.cab .tl{display:none}.cab .bt.cl{margin-left:auto}}
+@media (max-width:760px){
+ :root{--g:20px;--cab:66px}
+ .cab .lg{height:35px;width:157px}.cab .bt.cl{display:none}.cab .bt.li{margin-left:auto;min-height:46px;padding:6px 18px}
+ .p{height:100lvh}
+ .p-t{bottom:calc(100lvh - 100svh + 26px)}
+ .p h1{font-size:clamp(46px,14.4vw,62px)}
+ .p-b{display:block;margin-top:16px}.p-b p{font-size:18px;line-height:1.42}.p-b div{margin-top:20px;gap:8px;flex-wrap:wrap}.p-b .bt.li{flex:1 1 auto}
+ .p-b .bt{padding:12px 13px;font-size:17px;gap:9px}.p-b .bt:first-child{flex:1 1 auto}
+ .velo{background:linear-gradient(0deg,rgba(12,8,4,.93) 0,rgba(12,8,4,.7) 40%,rgba(12,8,4,0) 74%),linear-gradient(180deg,rgba(12,8,4,.66) 0,rgba(12,8,4,0) 20%)}
+ .sep i{width:10vw}
+ .sep i:nth-child(1){left:3vw}.sep i:nth-child(2){left:24vw}.sep i:nth-child(3){left:45vw}.sep i:nth-child(4){left:66vw}.sep i:nth-child(5){left:87vw}.sep i:nth-child(n+6){display:none}
+ .mit{display:flex;flex-direction:column-reverse;height:auto;min-height:0;max-height:none}
+ .mit>.a{padding:32px var(--g) 40px}.mit>.pila{width:100%;height:58svh}
+ .acab{margin-top:28px}.acab div{height:130px;gap:5px}.mit .bt{align-self:stretch;white-space:normal}
+ .txt{font-size:19px}
+ .pu{height:auto;min-height:0;max-height:none}.pu .f{position:relative;width:100%;height:88vw}.pu .ab{position:absolute;inset:0 0 auto;clip-path:inset(0 40.7% 0 59.3%)}
+ .pu .ta{position:relative;width:100%;padding:28px var(--g) 40px}
+ .dos{display:flex}.dos button{flex:1;text-align:center}
+ .tr{padding:calc(var(--cab) + 22px) 0 48px}.tr-c{display:block}.tr-m{display:none}.cat{gap:24px;padding-top:14px}
+ .tira{--an:74vw;gap:10px}
+ .co{padding:calc(var(--cab) + 22px) 0 52px}.co-c{display:block;padding:0 var(--g)}.co-c .txt{margin-top:16px}
+ .pasos{display:flex;gap:10px;margin-top:26px;padding:0 var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);scrollbar-width:none}
+ .pasos::-webkit-scrollbar{display:none}
+ .pasos li{flex:none;width:78vw;scroll-snap-align:start}.pasos .foto{height:78vw}
+ .cm{display:flex;flex-direction:column-reverse;min-height:0}.cm .a{padding:32px var(--g) 44px;width:100%;align-self:auto}.cm .pila{height:100vw}
+ .cm .bt{width:100%}
+ .ct{display:block}.ct .a{padding:calc(var(--cab) + 22px) var(--g) 36px}.ct .bts .bt{flex:1 1 100%}
+ .dat{gap:6px 18px}.mapa{height:74svh;width:100%}
+ .osm{bottom:auto;top:0}
+ .me{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
+ .me .de{overflow:visible}.me .de .foto{display:none}.me .de .c{position:static;background:none;padding:6px var(--g) calc(24px + env(safe-area-inset-bottom))}.me .de .bt{flex:1}
+ .mi{font-size:clamp(28px,5.6svh,42px)}
+ .bar{position:fixed;z-index:19;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.5fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--n);transform:translateY(110%);visibility:hidden;transition:transform .6s var(--c),visibility 0s .6s}
+ .bar.ver{transform:none;visibility:visible;transition-delay:0s}
+ .bar .bt{border:0;min-height:58px;padding:8px 10px}
+}
+@media (max-width:760px) and (max-height:600px){.p-b p .x{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.960.78.79-2.880-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.680-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.970-.14.16-.29.18-.54.060-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.110-.5.110-.11.25-.29.37-.43.120-.15.160-.25.250-.41.080-.17.040-.31-.02-.43-.06-.12-.55-1.330-.76-1.820-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.060-.65.310-.23.250-.86.840-.86 2.050s.88 2.380 1 2.540c.12.170 1.730 2.640 4.190 3.700.59.250 1.040.4 1.400.52.590.19 1.120.16 1.540.1.470-.07 1.460-.6 1.660-1.170.210-.58.210-1.070.150-1.180-.06-.1-.22-.16-.47-.28Z"/></symbol></svg>
+
+<header class="cab">
+ <button type="button" class="lg" data-ir="inicio" aria-label="Dismedida, volver al inicio"><img src="assets/logo.svg" alt="Dismedida" width="1500" height="335"></button>
+ <a class="tl tel" href="tel:+34646117785">646 11 77 85</a>
+ <a class="bt cl" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20un%20mueble%20a%20medida."><svg aria-hidden="true"><use href="#wa"/></svg>Presupuesto por WhatsApp</a>
+ <button type="button" class="bt li b-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+
+<main>
+<section class="p" id="inicio">
+ <picture class="p-foto"><source media="(max-width: 760px)" srcset="assets/img/portada-m.webp"><img src="assets/img/portada.webp" width="2000" height="1250" alt="Estantería de madera a medida con luz en cada balda" fetchpriority="high"></picture>
+ <div class="velo"></div>
+ <div class="p-t">
+  <h1><span>La madera,</span><span>a tu medida</span></h1>
+  <div class="p-b"><p>Ebanistería en Alcorcón. Diseñamos en 3D, fabricamos y montamos. <span class="x">Con un 4,8 en Google y 65 reseñas.</span></p>
+  <div><a class="bt cl" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20un%20mueble%20a%20medida."><svg aria-hidden="true"><use href="#wa"/></svg>Presupuesto por WhatsApp</a><a class="bt li tel" href="tel:+34646117785">Llamar</a></div></div>
+ </div>
+ <div class="sep" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="mit osc" id="separadores">
+ <div class="a">
+  <h2 class="rev">Separar sin cerrar</h2>
+  <p class="txt rev" style="--k:1">Listones que dividen el salón de la entrada y dejan pasar la luz. En madera natural barnizada, melamina o lacado, fijados al techo, a la pared o sueltos.</p>
+  <div class="acab"><p>Algunos acabados</p><div>
+   <button type="button" aria-pressed="false" aria-label="Acabado 1 de 6"><img src="assets/img/m1.webp" width="420" height="560" alt="" loading="lazy"></button>
+   <button type="button" aria-pressed="true" aria-label="Acabado 2 de 6"><img src="assets/img/m2.webp" width="420" height="560" alt="" loading="lazy"></button>
+   <button type="button" aria-pressed="false" aria-label="Acabado 3 de 6"><img src="assets/img/m3.webp" width="420" height="560" alt="" loading="lazy"></button>
+   <button type="button" aria-pressed="false" aria-label="Acabado 4 de 6"><img src="assets/img/m4.webp" width="420" height="560" alt="" loading="lazy"></button>
+   <button type="button" aria-pressed="false" aria-label="Acabado 5 de 6"><img src="assets/img/m5.webp" width="420" height="560" alt="" loading="lazy"></button>
+   <button type="button" aria-pressed="false" aria-label="Acabado 6 de 6"><img src="assets/img/m6.webp" width="420" height="560" alt="" loading="lazy"></button>
+  </div></div>
+  <a class="bt li rev" style="--k:3" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20un%20separador%20de%20listones."><svg aria-hidden="true"><use href="#wa"/></svg>Pedir precio de un separador</a>
+ </div>
+ <div class="pila foto" data-ms="2800">
+  <img class="ahora" src="assets/img/s1.webp" width="1100" height="1300" alt="Separador de listones oscuros entre la entrada y la cocina" loading="lazy">
+  <img src="assets/img/s2.webp" width="1100" height="1300" alt="Separador de listones junto al sofá" loading="lazy">
+  <img src="assets/img/s3.webp" width="1100" height="1300" alt="Listones entre la entrada y el salón" loading="lazy">
+  <button type="button" class="pau" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg></button>
+ </div>
+</section>
+
+<section class="pu" id="librerias">
+ <picture class="f"><source media="(max-width: 760px)" srcset="assets/img/cerrada-m.webp"><img src="assets/img/cerrada.webp" width="1820" height="1274" alt="Librería a medida con las puertas de madera cerradas" loading="lazy"></picture>
+ <picture class="f ab"><source media="(max-width: 760px)" srcset="assets/img/abierta-m.webp"><img src="assets/img/abierta.webp" width="1820" height="1274" alt="La misma librería abierta: aparece la televisión" loading="lazy"></picture>
+ <div class="ta">
+  <h2 class="rev">Una librería que esconde la tele</h2>
+  <p class="txt rev" style="--k:1">Dos puertas correderas. Hacia el centro, solo se ven la madera y los libros. Hacia los lados, aparece la pantalla.</p>
+  <div class="dos rev" style="--k:2" role="group" aria-label="Puertas de la librería"><button type="button" aria-pressed="true" data-p="0">Cerrada</button><button type="button" aria-pressed="false" data-p="1">Abierta</button></div>
+ </div>
+</section>
+
+<section class="tr" id="trabajos">
+ <div class="tr-c"><h2 class="rev">Trabajos hechos</h2>
+  <div class="tr-m"><button type="button" class="fl ant" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.500 4.500 8 12l7.500 7.500 1.400-1.400L10.800 12l6.100-6.100z"/></svg></button><button type="button" class="pau" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg></button><button type="button" class="fl sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.500 4.500-1.400 1.400 6.100 6.100-6.100 6.100 1.400 1.400L16 12z"/></svg></button></div></div>
+ <div class="cat"><button type="button" data-cat="s" aria-pressed="true">Separadores</button><button type="button" data-cat="l">Librerías</button><button type="button" data-cat="b">Baños</button><button type="button" data-cat="n">Negocios</button><button type="button" data-cat="d">Dormitorio y terraza</button></div>
+ <ul class="tira">
+  <li class="ob" data-cat="s"><div class="foto"><img src="assets/img/t-pie.webp" width="720" height="900" alt="Separador de listones con luz en la base" loading="lazy"></div><h3>Listones con luz al pie</h3><p>Separador</p></li>
+  <li class="ob" data-cat="s"><div class="foto"><img src="assets/img/t-cocina.webp" width="900" height="1125" alt="Cocina con un separador de listones oscuros al fondo" loading="lazy"></div><h3>Junto a la cocina</h3><p>Separador</p></li>
+  <li class="ob" data-cat="s"><div class="foto"><img src="assets/img/t-blanco.webp" width="900" height="1125" alt="Listones blancos entre el paso y una cocina negra" loading="lazy"></div><h3>Listones blancos</h3><p>Separador</p></li>
+  <li class="ob" data-cat="l"><div class="foto"><img src="assets/img/t-libreria.webp" width="720" height="900" alt="Librería clara de pared a pared con hueco para la televisión" loading="lazy"></div><h3>De pared a pared</h3><p>Librería de salón</p></li>
+  <li class="ob" data-cat="l"><div class="foto"><img src="assets/img/t-luz.webp" width="720" height="900" alt="Estantería de madera con baldas iluminadas" loading="lazy"></div><h3>Baldas con luz</h3><p>Estantería</p></li>
+  <li class="ob" data-cat="b"><div class="foto"><img src="assets/img/t-verde.webp" width="720" height="900" alt="Mueble de baño verde con dos cajones" loading="lazy"></div><h3>Verde, con dos cajones</h3><p>Mueble de baño</p></li>
+  <li class="ob" data-cat="b"><div class="foto"><img src="assets/img/t-doble.webp" width="720" height="900" alt="Mueble de baño blanco para dos lavabos" loading="lazy"></div><h3>Para dos lavabos</h3><p>Mueble de baño</p></li>
+  <li class="ob" data-cat="b"><div class="foto"><img src="assets/img/t-negra.webp" width="720" height="900" alt="Mueble de baño con frente de madera y encimera negra" loading="lazy"></div><h3>Madera y encimera negra</h3><p>Mueble de baño</p></li>
+  <li class="ob" data-cat="n"><div class="foto"><img src="assets/img/t-curvo.webp" width="720" height="900" alt="Mostrador curvo de listones en una oficina" loading="lazy"></div><h3>Mostrador curvo de listones</h3><p>Recepción</p></li>
+  <li class="ob" data-cat="n"><div class="foto"><img src="assets/img/t-despacho.webp" width="720" height="900" alt="Recepción de un despacho de abogados con panel de madera" loading="lazy"></div><h3>Recepción iluminada</h3><p>Despacho de abogados</p></li>
+  <li class="ob" data-cat="n"><div class="foto"><img src="assets/img/t-oficina.webp" width="720" height="900" alt="Tabiques de listones en una oficina" loading="lazy"></div><h3>Tabiques de listones</h3><p>Oficina</p></li>
+  <li class="ob" data-cat="d"><div class="foto"><img src="assets/img/t-cama.webp" width="900" height="1125" alt="Cabecero alto de tablas de madera con listones blancos" loading="lazy"></div><h3>Cabecero de tablas</h3><p>Dormitorio</p></li>
+  <li class="ob" data-cat="d"><div class="foto"><img src="assets/img/t-terraza.webp" width="720" height="900" alt="Terraza con suelo y barandilla de madera" loading="lazy"></div><h3>Terraza de madera</h3><p>Exterior</p></li>
+ </ul>
+</section>
+
+<section class="co" id="proceso">
+ <div class="co-c"><h2 class="rev">Lo ves antes de que exista</h2><p class="txt rev" style="--k:1">El asesoramiento, el diseño en 3D y el presupuesto son gratis. Tú decides después.</p></div>
+ <ol class="pasos">
+  <li><div class="foto"><img src="assets/img/p1.webp" width="760" height="760" alt="Mesa de trabajo con el diseño de un mueble en pantalla y muestras de madera" loading="lazy"></div><h3>Nos cuentas la idea</h3><p>Mándanos por WhatsApp unas fotos del sitio y las medidas.</p></li>
+  <li><div class="foto"><img src="assets/img/p2.webp" width="760" height="760" alt="Dibujo en 3D de un mueble de baño con el cajón abierto" loading="lazy"></div><h3>Lo ves en 3D</h3><p>El mueble dibujado con sus medidas, los cajones y las puertas.</p></li>
+  <li><div class="foto"><img src="assets/img/p3.webp" width="760" height="760" alt="Mueble de baño blanco de dos cajones ya montado" loading="lazy"></div><h3>Lo hacemos y lo montamos</h3><p>Del taller a tu casa: fabricación, transporte y montaje.</p></li>
+ </ol>
+</section>
+
+<section class="cm" id="comics">
+ <div class="a">
+  <h2 class="rev">Una guarida para tus cómics</h2>
+  <p class="txt rev" style="--k:1">Cajones hondos con guías resistentes, cierre amortiguado y frente de vidrio para enseñar la portada que quieras. Del tamaño y el color que necesite tu colección.</p>
+  <a class="bt cl rev" style="--k:2" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20un%20mueble%20de%20c%C3%B3mics."><svg aria-hidden="true"><use href="#wa"/></svg>Pedir precio del mueble</a>
+ </div>
+ <div class="pila foto" data-ms="2800">
+  <img class="ahora" src="assets/img/c1.webp" width="1400" height="1400" alt="Cajón gris abierto, lleno de cómics" loading="lazy">
+  <img src="assets/img/c2.webp" width="1400" height="1400" alt="Cajón blanco con frente de vidrio y un montón de cómics" loading="lazy">
+  <img src="assets/img/c3.webp" width="1400" height="1400" alt="Mueble gris con dos cómics en el frente" loading="lazy">
+  <button type="button" class="pau" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg></button>
+ </div>
+</section>
+
+<section class="ct" id="contacto">
+ <div class="a">
+  <h2 class="rev">¿Qué quieres hacer?</h2>
+  <div class="chips rev" style="--k:1" role="group" aria-label="Qué necesitas"><button type="button" aria-pressed="true" data-m="un separador de listones">Separador</button><button type="button" aria-pressed="false" data-m="una librería">Librería</button><button type="button" aria-pressed="false" data-m="un mueble de baño">Baño</button><button type="button" aria-pressed="false" data-m="un mueble para cómics">Cómics</button><button type="button" aria-pressed="false" data-m="mobiliario para mi negocio">Negocio</button><button type="button" aria-pressed="false" data-m="otro mueble a medida">Otra cosa</button></div>
+  <p class="men rev" style="--k:2" aria-live="polite">Hola, quería presupuesto para un separador de listones. Os mando fotos y medidas.</p>
+  <div class="bts rev" style="--k:3"><a class="bt wa-m" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20presupuesto%20para%20un%20separador%20de%20listones.%20Os%20mando%20fotos%20y%20medidas."><svg aria-hidden="true"><use href="#wa"/></svg>Enviar por WhatsApp</a><a class="bt li tel" style="--lis:var(--n);--tl:#fff" href="tel:+34646117785">Llamar al 646 11 77 85</a></div>
+  <dl class="dat rev" style="--k:4"><dt>Fijo</dt><dd><a class="so" href="tel:+34910270121">91 027 01 21</a></dd><dt>Correo</dt><dd><a class="so" href="mailto:info@dismedida.com">info@dismedida.com</a></dd><dt>Taller</dt><dd>Calle Minas, 22, 28923 Alcorcón</dd><dt>Horario</dt><dd>De lunes a jueves, de 7:00 a 15:00. Viernes, pregunta antes</dd><dt>Autobús</dt><dd>513 en Polvoranca y 511 en Institutos, a menos de 300 metros en línea recta</dd></dl>
+ </div>
+ <div class="mapa"><picture><source media="(max-width: 760px)" srcset="assets/img/mapa-m.webp"><img src="assets/img/mapa.webp" width="1600" height="1200" alt="Mapa del polígono de Alcorcón con el taller en la calle Minas, 22" loading="lazy"></picture>
+  <span class="pin"><b>Calle Minas, 22</b></span>
+  <a class="bt" href="https://www.google.com/maps/dir/?api=1&destination=Dismedida%2C%20Calle%20Minas%2022%2C%2028923%20Alcorc%C3%B3n">Cómo llegar</a><span class="osm">© OpenStreetMap</span></div>
+</section>
+</main>
+
+<div class="me" id="menu" role="dialog" aria-label="Menú">
+ <div class="iz"><button type="button" class="mi" data-ir="inicio">Inicio</button><button type="button" class="mi" data-ir="separadores">Separadores</button><button type="button" class="mi" data-ir="librerias">Librerías</button><button type="button" class="mi" data-ir="trabajos">Trabajos</button><button type="button" class="mi" data-ir="proceso">Cómo trabajamos</button><button type="button" class="mi" data-ir="comics">Cómics</button><button type="button" class="mi" data-ir="contacto">Contacto</button></div>
+ <div class="de"><div class="foto"><img src="assets/img/t-oficina.webp" width="720" height="900" alt="" loading="lazy"></div><div class="c"><a class="bt cl" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20un%20mueble%20a%20medida."><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="bt li tel" href="tel:+34646117785">Llamar</a></div></div>
+ <button type="button" class="bt cl cerrar">Cerrar</button>
+</div>
+
+<div class="bar"><a class="bt cl" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20un%20mueble%20a%20medida."><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a><a class="bt tel" href="tel:+34646117785">Llamar</a></div>
+
+<div class="ficha" role="dialog" aria-label="Teléfono"><div><p>Llama al taller</p><strong>646 11 77 85</strong><p>De lunes a jueves, de 7:00 a 15:00. Viernes, pregunta antes.</p><div class="bts"><button type="button" class="bt copiar">Copiar el número</button><button type="button" class="bt li fuera" style="--lis:var(--n);--tl:#fff">Cerrar</button></div></div></div>
+
+<script>
+(function(){
+  var d=document,h=d.documentElement,w=window,$=function(s,r){return (r||d).querySelector(s);},$$=function(s,r){return [].slice.call((r||d).querySelectorAll(s));};
+  var reducido=w.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var movil=/Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent);
+  var secs=$$('main > section'),mis=$$('.mi'),relojes=[];
+  function revisa(){relojes.forEach(function(f){f();});}
+
+  /* saltos: botones con desplazamiento propio */
+  var anim=null;function para(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+  ['wheel','touchstart','keydown'].forEach(function(e){w.addEventListener(e,para,{passive:true});});
+  function irA(id){
+    var el=d.getElementById(id);if(!el)return;var y0=w.scrollY,y1=Math.round(el.getBoundingClientRect().top+y0),q=y1-y0;
+    if(reducido||Math.abs(q)<2){w.scrollTo(0,y1);return;}
+    var dur=Math.min(1700,Math.max(900,Math.abs(q)*.42)),t0=null,hubo=false;para();
+    function paso(t){hubo=true;if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;w.scrollTo(0,y0+q*e);anim=p<1?requestAnimationFrame(paso):null;}
+    anim=requestAnimationFrame(paso);setTimeout(function(){if(!hubo){para();w.scrollTo(0,y1);}},150);
+  }
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-ir]');if(b){cierra();irA(b.getAttribute('data-ir'));}});
+
+  /* menú */
+  var bM=$('.b-menu'),menu=$('#menu');
+  bM.addEventListener('click',function(){h.classList.add('abierto');bM.setAttribute('aria-expanded','true');revisa();setTimeout(function(){$('.cerrar',menu).focus({preventScroll:true});},500);});
+  function cierra(){if(!h.classList.contains('abierto'))return;h.classList.remove('abierto');bM.setAttribute('aria-expanded','false');revisa();}
+  $('.cerrar',menu).addEventListener('click',function(){cierra();bM.focus({preventScroll:true});});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'){cierra();cierraF();}});
+
+  /* teléfono: en el ordenador, ficha con el número */
+  var ficha=$('.ficha'),de=null;
+  function cierraF(){if(ficha.classList.contains('ver')){ficha.classList.remove('ver');if(de)de.focus({preventScroll:true});}}
+  if(!movil)$$('a.so').forEach(function(a){a.removeAttribute('href');a.style.cursor='text';});
+  if(!movil)$$('a.tel').forEach(function(a){
+    a.removeAttribute('href');a.setAttribute('role','button');a.setAttribute('tabindex','0');
+    function abre(){de=menu.contains(a)?bM:a;cierra();ficha.classList.add('ver');$('.copiar').focus({preventScroll:true});}
+    a.addEventListener('click',abre);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre();}});
+  });
+  ficha.addEventListener('click',function(e){if(e.target===ficha||e.target.closest('.fuera'))cierraF();});
+  $('.copiar').addEventListener('click',function(){
+    var b=this;function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar el número';},1600);}
+    function viejo(){var t=d.createElement('textarea');t.value='646117785';d.body.appendChild(t);t.select();var si=false;try{si=d.execCommand('copy');}catch(_){}d.body.removeChild(t);if(si)ok();}
+    if(navigator.clipboard&&w.isSecureContext)navigator.clipboard.writeText('646117785').then(ok,viejo);else viejo();
+  });
+
+  /* apariciones: solo lo que está por debajo de la pantalla */
+  if(!reducido&&'IntersectionObserver' in w){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);(e.target.__r||[]).forEach(function(x){x.classList.remove('pre');});}});},{rootMargin:'0px 0px -8% 0px'});
+    $$('.rev,.foto').forEach(function(el){if(el.getBoundingClientRect().top>w.innerHeight*.96&&!menu.contains(el)){var t=el.closest('.ta')||el;el.classList.add('pre');(t.__r=t.__r||[]).push(el);io.observe(t);}});
+  }
+
+  /* cabecera, sección actual y barra del móvil */
+  var cab=$('.cab'),bar=$('.bar'),act=-1,pend=false;
+  function marco(){
+    pend=false;var vh=w.innerHeight,i=0,y=w.scrollY;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=vh*.45)i=k;});
+    cab.classList.toggle('fija',y>vh*.55);bar.classList.toggle('ver',y>vh*.7&&secs[secs.length-1].getBoundingClientRect().top>vh*.75);
+    if(i!==act){act=i;mis.forEach(function(m){if(m.getAttribute('data-ir')===secs[i].id)m.setAttribute('aria-current','true');else m.removeAttribute('aria-current');});}
+  }
+  function pide(){if(!pend){pend=true;requestAnimationFrame(marco);}}
+  w.addEventListener('scroll',pide,{passive:true});w.addEventListener('resize',pide);marco();
+
+  /* reloj común: solo si se ve, sin menú y sin pausa */
+  function reloj(caja,ms,fn,bP){
+    var id=null,ve=false,quieto=reducido,tregua=0;
+    function rev(){clearInterval(id);id=null;if(ve&&!quieto&&!d.hidden&&!h.classList.contains('abierto'))id=setInterval(function(){if(Date.now()>tregua)fn();},ms);}
+    function ic(){if(bP){$('.pp',bP).setAttribute('d',quieto?'M8 5.5v13l10.5-6.5z':'M8 6h3v12H8zM13 6h3v12h-3z');bP.setAttribute('aria-label',quieto?'Seguir':'Pausar');}}
+    if(bP)bP.addEventListener('click',function(){quieto=!quieto;ic();rev();});
+    if('IntersectionObserver' in w)new IntersectionObserver(function(es){ve=es[es.length-1].isIntersecting;rev();},{threshold:.4}).observe(caja);
+    ic();relojes.push(rev);return function(n){tregua=Date.now()+n;};
+  }
+  d.addEventListener('visibilitychange',revisa);
+
+  /* fotos que se relevan */
+  $$('.pila').forEach(function(p){var f=$$('img',p),k=0;reloj(p,+p.getAttribute('data-ms'),function(){f[k].classList.remove('ahora');k=(k+1)%f.length;f[k].classList.add('ahora');},$('.pau',p));});
+
+  /* un botón elegido de varios */
+  function elige(bs,fn){bs.forEach(function(b){b.addEventListener('click',function(){marca(bs,b);if(fn)fn(b);});});}
+  function marca(bs,b){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});}
+  elige($$('.acab button'));
+
+  /* librería: las puertas se abren y se cierran */
+  var pu=$('.pu'),pb=$$('.dos button');
+  function puertas(si){pu.classList.toggle('abierta',si);marca(pb,pb[si?1:0]);}
+  var tP=reloj(pu,3600,function(){puertas(!pu.classList.contains('abierta'));});
+  elige(pb,function(b){puertas(b.getAttribute('data-p')==='1');tP(15000);});
+
+  /* tira de trabajos */
+  var tira=$('.tira'),obs=$$('.ob'),cs=$$('.cat button'),n=0,mueve=null,solo=false;
+  function x0(){return obs[0].offsetLeft;}function tope(){return tira.scrollWidth-tira.clientWidth;}
+  function cat(i){var b=cs.filter(function(c){return c.getAttribute('data-cat')===obs[i].getAttribute('data-cat');})[0];marca(cs,b);var c=b.parentNode;if(c.scrollWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-c.clientWidth/2+b.offsetWidth/2;}
+  function a(i){
+    n=i;cat(i);var x=Math.min(tope(),obs[i].offsetLeft-x0()),de=tira.scrollLeft,t0=null,hubo=false;if(mueve)cancelAnimationFrame(mueve);
+    if(reducido||Math.abs(x-de)<2){tira.scrollLeft=x;return;}
+    var dur=Math.min(1300,700+Math.abs(x-de)*.18);solo=true;tira.style.scrollSnapType='none';
+    function fin(){mueve=null;tira.style.scrollSnapType='';setTimeout(function(){solo=false;},180);}
+    function p(t){hubo=true;if(t0===null)t0=t;var k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;tira.scrollLeft=de+(x-de)*e;if(k<1)mueve=requestAnimationFrame(p);else fin();}
+    mueve=requestAnimationFrame(p);setTimeout(function(){if(!hubo){cancelAnimationFrame(mueve);tira.scrollLeft=x;fin();}},200);
+  }
+  function sig(){a(tira.scrollLeft>=tope()-4?0:Math.min(n+1,obs.length-1));}
+  function ant(){a(n<=0?obs.length-1:n-1);}
+  var tT=reloj(tira,2400,sig,$('.tr-m .pau'));
+  $('.sig').addEventListener('click',function(){sig();tT(5000);});$('.ant').addEventListener('click',function(){ant();tT(5000);});
+  cs.forEach(function(b){b.addEventListener('click',function(){for(var i=0;i<obs.length;i++)if(obs[i].getAttribute('data-cat')===b.getAttribute('data-cat')){a(i);break;}marca(cs,b);tT(8000);});});
+  ['touchstart','pointerdown','wheel'].forEach(function(e){tira.addEventListener(e,function(){tT(8000);},{passive:true});});
+  var tS=null;tira.addEventListener('scroll',function(){if(solo)return;clearTimeout(tS);tS=setTimeout(function(){var x=tira.scrollLeft+x0(),m=0,q=1e9;obs.forEach(function(o,i){var z=Math.abs(o.offsetLeft-x);if(z<q){q=z;m=i;}});n=m;cat(m);},130);},{passive:true});
+
+  /* mensaje de WhatsApp ya escrito */
+  elige($$('.chips button'),function(b){var t='Hola, quería presupuesto para '+b.getAttribute('data-m')+'. Os mando fotos y medidas.';$('.men').textContent=t;$('.wa-m').href='https://wa.me/34646117785?text='+encodeURIComponent(t);});
+
+  /* entrada: espera a la foto y a la letra (700 ms como mucho); luego todo es CSS */
+  if(h.classList.contains('entra')){
+    var ya=false,ip=$('.p-foto img'),arranca=function(){if(!ya){ya=true;requestAnimationFrame(function(){h.classList.add('arranca');});}};
+    var recoge=function(){h.classList.remove('entra','arranca');};
+    Promise.all([d.fonts&&d.fonts.load?d.fonts.load('200 80px Hanken'):0,ip.decode?ip.decode().catch(function(){}):0]).then(arranca,arranca);setTimeout(arranca,700);
+    var fin=0;[cab,ip].forEach(function(el){el.addEventListener('animationend',function(e){if(e.target===el&&++fin===2)recoge();});});setTimeout(recoge,5200);
+  }
+  function todas(){setTimeout(function(){$$('img[loading="lazy"]').forEach(function(i){i.loading='eager';});},150);}
+  if(d.readyState==='complete')todas();else w.addEventListener('load',todas,{once:true});
+  w.__animOk=true;
+})();
+</script>
+</body>
+</html>
