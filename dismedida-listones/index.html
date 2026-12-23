@@ -64,7 +64,7 @@ section{position:relative;overflow:hidden}
 .p-b{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px}
 .p-b p{font-size:20px;font-weight:300;max-width:27em}
 .p-b div{display:flex;gap:12px;flex:none}
-.sep{display:none}
+.luz{display:none}
 
 /* separadores: mitades */
 .mit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100vh;height:100svh;min-height:640px;max-height:1100px}
@@ -114,9 +114,15 @@ section{position:relative;overflow:hidden}
 /* cómo trabajamos */
 .co{background:var(--b);padding:calc(var(--cab) + 30px) var(--g) 64px}
 .co-c{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
-.pasos{list-style:none;padding:0;margin-bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
-.pasos .foto{width:100%;height:min(48vh,31vw);overflow:hidden;background:#e9e7e2}
-.pasos h3{font-weight:300;font-size:27px;line-height:1.2;margin:18px 0 6px}
+.vid{position:relative;width:100%;height:min(48vh,31vw);margin-top:38px;overflow:hidden;background:#fbfaf7}
+.vid picture,.vid video{position:absolute;inset:0;width:100%;height:100%}
+.vid video{object-fit:cover;opacity:0;transition:opacity .6s}.vid.va video{opacity:1}
+.vid .pau{position:absolute;right:14px;bottom:14px;background:var(--n);color:#fff;border-color:var(--n)}
+.lin,.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lin button{height:44px;display:flex;align-items:center;background:linear-gradient(#cfcac1,#cfcac1) 0 50%/100% 2px no-repeat}
+.lin i{display:block;width:100%;height:2px;background:var(--na);transform:scaleX(0);transform-origin:0 50%}
+.pasos{list-style:none;padding:0;margin:0}
+.pasos h3{font-weight:300;font-size:27px;line-height:1.2;margin:0 0 6px}
 .pasos p{font-weight:300;font-size:18px;max-width:24em}
 
 /* cómics */
@@ -171,18 +177,21 @@ section{position:relative;overflow:hidden}
 .foto img{transition:scale 1.6s var(--c)}
 .js .foto.pre img{scale:1.07}
 
-/* entrada: se pasa por detrás de un separador de listones */
-.entra .sep{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;will-change:transform}
-.sep i{position:absolute;top:-1%;height:102%;width:5.6vw;background:linear-gradient(90deg,rgba(10,5,0,.72) 0 22%,rgba(10,5,0,.12) 23% 90%,rgba(255,220,170,.2)),linear-gradient(rgba(98,50,16,.62),rgba(74,36,10,.7)),url(assets/img/m6.webp) 50%/420px}
-.sep i:nth-child(1){left:2vw}.sep i:nth-child(2){left:13vw}.sep i:nth-child(3){left:24vw}.sep i:nth-child(4){left:35vw}.sep i:nth-child(5){left:46vw}.sep i:nth-child(6){left:57vw}.sep i:nth-child(7){left:68vw}.sep i:nth-child(8){left:79vw}.sep i:nth-child(9){left:90vw}
-.entra .p-foto img{transform:translateX(3.4%) scale(1.09)}
+/* entrada: la luz recorre las baldas. La foto llena la pantalla desde el primer cuadro, en penumbra;
+   solo se mueven dos capas con transform. Mientras dura, lo de debajo de la portada no se pinta. */
+.entra,.entra body{background:#17100a}
+.entra main>section:not(.p){visibility:hidden}
+.entra .luz{display:block;position:absolute;z-index:1;top:-10%;height:120%;left:0;width:300vw;pointer-events:none;will-change:transform;transform:translate3d(-104vw,0,0) skewX(-8deg);
+ background:linear-gradient(90deg,rgba(255,196,120,0) 0,rgba(255,196,120,.2) 8%,rgba(120,72,30,.34) 14%,rgba(14,8,3,.56) 21%,rgba(10,6,2,.7) 30%)}
+.entra .velo{z-index:2}.entra .p-t{z-index:3}
+.entra .p-foto img{transform:scale(1.12);transform-origin:0 40%;will-change:transform}
 .entra .p h1 span,.entra .p-b,.entra .cab{opacity:0}
-.arranca .sep{animation:pasa 2.7s cubic-bezier(.55,.06,.3,1) .3s both}
-.arranca .p-foto img{animation:anda 3.1s cubic-bezier(.45,.05,.2,1) .3s both}
+.arranca .luz{animation:recorre 2.9s cubic-bezier(.3,.2,.45,1) .15s both}
+.arranca .p-foto img{animation:anda 3.3s cubic-bezier(.35,.05,.2,1) .2s both}
 .arranca .p h1 span,.arranca .p-b{animation:sube 1.05s var(--c) both}
 .arranca .p h1 span{animation-delay:1.95s}.arranca .p h1 span+span{animation-delay:2.07s}.arranca .p-b{animation-delay:2.25s}
 .arranca .cab{animation:asoma .9s 2.4s both}
-@keyframes pasa{to{transform:translate3d(-98vw,0,0)}}
+@keyframes recorre{to{transform:translate3d(112vw,0,0) skewX(-8deg)}}
 @keyframes anda{to{transform:none}}
 @keyframes sube{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes asoma{from{opacity:0}to{opacity:1}}
@@ -191,14 +200,10 @@ section{position:relative;overflow:hidden}
 @media (max-width:760px){
  :root{--g:20px;--cab:66px}
  .cab .lg{height:35px;width:157px}.cab .bt.cl{display:none}.cab .bt.li{margin-left:auto;min-height:46px;padding:6px 18px}
- .p{height:100lvh}
- .p-t{bottom:calc(100lvh - 100svh + 26px)}
  .p h1{font-size:clamp(46px,14.4vw,62px)}
  .p-b{display:block;margin-top:16px}.p-b p{font-size:18px;line-height:1.42}.p-b div{margin-top:20px;gap:8px;flex-wrap:wrap}.p-b .bt.li{flex:1 1 auto}
  .p-b .bt{padding:12px 13px;font-size:17px;gap:9px}.p-b .bt:first-child{flex:1 1 auto}
- .velo{background:linear-gradient(0deg,rgba(12,8,4,.93) 0,rgba(12,8,4,.7) 40%,rgba(12,8,4,0) 74%),linear-gradient(180deg,rgba(12,8,4,.66) 0,rgba(12,8,4,0) 20%)}
- .sep i{width:10vw}
- .sep i:nth-child(1){left:3vw}.sep i:nth-child(2){left:24vw}.sep i:nth-child(3){left:45vw}.sep i:nth-child(4){left:66vw}.sep i:nth-child(5){left:87vw}.sep i:nth-child(n+6){display:none}
+ .velo{background:linear-gradient(0deg,rgba(12,8,4,.93) 90px,rgba(12,8,4,.72) calc(35% + 90px),rgba(12,8,4,0) calc(64% + 90px)),linear-gradient(180deg,rgba(12,8,4,.66) 0,rgba(12,8,4,0) 20%)}
  .mit{display:flex;flex-direction:column-reverse;height:auto;min-height:0;max-height:none}
  .mit>.a{padding:32px var(--g) 40px}.mit>.pila{width:100%;height:58svh}
  .acab{margin-top:28px}.acab div{height:130px;gap:5px}.mit .bt{align-self:stretch;white-space:normal}
@@ -208,10 +213,11 @@ section{position:relative;overflow:hidden}
  .dos{display:flex}.dos button{flex:1;text-align:center}
  .tr{padding:calc(var(--cab) + 22px) 0 48px}.tr-c{display:block}.tr-m{display:none}.cat{gap:24px;padding-top:14px}
  .tira{--an:74vw;gap:10px}
- .co{padding:calc(var(--cab) + 22px) 0 52px}.co-c{display:block;padding:0 var(--g)}.co-c .txt{margin-top:16px}
- .pasos{display:flex;gap:10px;margin-top:26px;padding:0 var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);scrollbar-width:none}
- .pasos::-webkit-scrollbar{display:none}
- .pasos li{flex:none;width:78vw;scroll-snap-align:start}.pasos .foto{height:78vw}
+ .co{padding:calc(var(--cab) + 22px) 0 44px;display:flex;flex-direction:column}.co-c{display:contents}.co h2,.co .txt{margin:0 var(--g)}.co .txt{order:9;margin-top:20px}
+ .vid{height:78vw;max-height:44svh;margin-top:20px}.lin{gap:8px;padding:0 var(--g)}
+ .pasos{display:block;padding:0 var(--g)}.pasos li+li{margin-top:18px}
+ .js .pasos{display:grid;grid-template-columns:minmax(0,1fr)}.js .pasos li{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+ .js .pasos li.es{opacity:1;visibility:visible;transition-delay:0s}
  .cm{display:flex;flex-direction:column-reverse;min-height:0}.cm .a{padding:32px var(--g) 44px;width:100%;align-self:auto}.cm .pila{height:100vw}
  .cm .bt{width:100%}
  .ct{display:block}.ct .a{padding:calc(var(--cab) + 22px) var(--g) 36px}.ct .bts .bt{flex:1 1 100%}
@@ -223,6 +229,12 @@ section{position:relative;overflow:hidden}
  .bar{position:fixed;z-index:19;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.5fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--n);transform:translateY(110%);visibility:hidden;transition:transform .6s var(--c),visibility 0s .6s}
  .bar.ver{transform:none;visibility:visible;transition-delay:0s}
  .bar .bt{border:0;min-height:58px;padding:8px 10px}
+}
+/* teléfono y tableta: la foto sigue 90px por debajo de la pantalla más alta posible, para que al abrir nunca asome la sección
+   siguiente detrás de la barra del navegador; el texto se coloca con la pantalla más baja */
+@media (max-width:760px),(hover:none){
+ .p{height:calc(100vh + 90px);height:calc(100lvh + 90px)}
+ .p-t{bottom:180px;bottom:calc(100% - 100svh + 26px)}
 }
 @media (max-width:760px) and (max-height:600px){.p-b p .x{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}}
@@ -241,13 +253,13 @@ section{position:relative;overflow:hidden}
 <main>
 <section class="p" id="inicio">
  <picture class="p-foto"><source media="(max-width: 760px)" srcset="assets/img/portada-m.webp"><img src="assets/img/portada.webp" width="2000" height="1250" alt="Estantería de madera a medida con luz en cada balda" fetchpriority="high"></picture>
+ <div class="luz" aria-hidden="true"></div>
  <div class="velo"></div>
  <div class="p-t">
   <h1><span>La madera,</span><span>a tu medida</span></h1>
   <div class="p-b"><p>Ebanistería en Alcorcón. Diseñamos en 3D, fabricamos y montamos. <span class="x">Con un 4,8 en Google y 65 reseñas.</span></p>
   <div><a class="bt cl" href="https://wa.me/34646117785?text=Hola%2C%20quer%C3%ADa%20pedir%20presupuesto%20para%20un%20mueble%20a%20medida."><svg aria-hidden="true"><use href="#wa"/></svg>Presupuesto por WhatsApp</a><a class="bt li tel" href="tel:+34646117785">Llamar</a></div></div>
  </div>
- <div class="sep" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 
 <section class="mit osc" id="separadores">
@@ -305,10 +317,16 @@ section{position:relative;overflow:hidden}
 
 <section class="co" id="proceso">
  <div class="co-c"><h2 class="rev">Lo ves antes de que exista</h2><p class="txt rev" style="--k:1">El asesoramiento, el diseño en 3D y el presupuesto son gratis. Tú decides después.</p></div>
+ <div class="vid foto">
+  <picture><source media="(max-width: 760px)" srcset="assets/img/pasos-m.webp"><img src="assets/img/pasos.webp" width="1856" height="530" alt="Mueble de baño de roble entre una estantería y un separador de listones" loading="lazy"></picture>
+  <video muted loop playsinline preload="none" tabindex="-1" aria-label="Animación: las medidas en la pared, el mueble en 3D y el mueble montado" data-src="assets/vid/pasos.mp4" data-m="assets/vid/pasos-m.mp4"></video>
+  <button type="button" class="pau" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg></button>
+ </div>
+ <div class="lin" role="group" aria-label="Pasos del vídeo"><button type="button" aria-label="Ver: Nos cuentas la idea"><i></i></button><button type="button" aria-label="Ver: Lo ves en 3D"><i></i></button><button type="button" aria-label="Ver: Lo hacemos y lo montamos"><i></i></button></div>
  <ol class="pasos">
-  <li><div class="foto"><img src="assets/img/p1.webp" width="760" height="760" alt="Mesa de trabajo con el diseño de un mueble en pantalla y muestras de madera" loading="lazy"></div><h3>Nos cuentas la idea</h3><p>Mándanos por WhatsApp unas fotos del sitio y las medidas.</p></li>
-  <li><div class="foto"><img src="assets/img/p2.webp" width="760" height="760" alt="Dibujo en 3D de un mueble de baño con el cajón abierto" loading="lazy"></div><h3>Lo ves en 3D</h3><p>El mueble dibujado con sus medidas, los cajones y las puertas.</p></li>
-  <li><div class="foto"><img src="assets/img/p3.webp" width="760" height="760" alt="Mueble de baño blanco de dos cajones ya montado" loading="lazy"></div><h3>Lo hacemos y lo montamos</h3><p>Del taller a tu casa: fabricación, transporte y montaje.</p></li>
+  <li class="es"><h3>Nos cuentas la idea</h3><p>Mándanos por WhatsApp unas fotos del sitio y las medidas.</p></li>
+  <li><h3>Lo ves en 3D</h3><p>El mueble dibujado con sus medidas, los cajones y las puertas.</p></li>
+  <li><h3>Lo hacemos y lo montamos</h3><p>Del taller a tu casa: fabricación, transporte y montaje.</p></li>
  </ol>
 </section>
 
@@ -395,7 +413,7 @@ section{position:relative;overflow:hidden}
 
   /* apariciones: solo lo que está por debajo de la pantalla */
   if(!reducido&&'IntersectionObserver' in w){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);(e.target.__r||[]).forEach(function(x){x.classList.remove('pre');});}});},{rootMargin:'0px 0px -8% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);(e.target.__r||[]).forEach(function(x){x.classList.remove('pre');});}});},{rootMargin:'0px 0px 6% 0px'});
     $$('.rev,.foto').forEach(function(el){if(el.getBoundingClientRect().top>w.innerHeight*.96&&!menu.contains(el)){var t=el.closest('.ta')||el;el.classList.add('pre');(t.__r=t.__r||[]).push(el);io.observe(t);}});
   }
 
@@ -422,6 +440,34 @@ section{position:relative;overflow:hidden}
 
   /* fotos que se relevan */
   $$('.pila').forEach(function(p){var f=$$('img',p),k=0;reloj(p,+p.getAttribute('data-ms'),function(){f[k].classList.remove('ahora');k=(k+1)%f.length;f[k].classList.add('ahora');},$('.pau',p));});
+
+  /* vídeo de los pasos: se carga al acercarse y corre solo mientras se ve */
+  (function(){
+    var c=$('.vid'),v=$('video',c),bP=$('.pau',c),bs=$$('.lin button'),li=$$('.pasos li'),F=[0,3.3,7.6,15],ve=false,quieto=reducido,puesto=false,en=-1;
+    function pon(){
+      if(puesto)return;puesto=true;var s=v.getAttribute(matchMedia('(max-width: 760px)').matches&&v.hasAttribute('data-m')?'data-m':'data-src');
+      if(s.slice(0,5)==='data:'){var b=atob(s.split(',')[1]),n=b.length,u=new Uint8Array(n);while(n--)u[n]=b.charCodeAt(n);s=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}
+      v.muted=true;v.src=s;
+    }
+    function ic(){$('.pp',bP).setAttribute('d',quieto?'M8 5.5v13l10.5-6.5z':'M8 6h3v12H8zM13 6h3v12h-3z');bP.setAttribute('aria-label',quieto?'Ver el vídeo':'Pausar');}
+    function rev(){
+      if(ve&&!quieto&&!d.hidden&&!h.classList.contains('abierto')){pon();var p=v.play();if(p&&p.catch)p.catch(function(e){if(e.name==='NotAllowedError'){quieto=true;ic();}});}
+      else if(!v.paused)v.pause();
+    }
+    function marcaPaso(){
+      var t=v.currentTime,k=t<F[1]?0:t<F[2]?1:2;bs.forEach(function(b,i){b.firstChild.style.transform='scaleX('+Math.max(0,Math.min(1,(t-F[i])/(F[i+1]-F[i])))+')';});
+      if(k!==en){en=k;li.forEach(function(x,i){x.classList.toggle('es',i===k);});}
+      if(!v.paused)requestAnimationFrame(marcaPaso);
+    }
+    v.addEventListener('playing',function(){c.classList.add('va');marcaPaso();});v.addEventListener('seeked',marcaPaso);
+    bP.addEventListener('click',function(){quieto=!quieto;ic();rev();});
+    bs.forEach(function(b,i){b.addEventListener('click',function(){pon();function ve2(){v.currentTime=F[i]+.02;}if(v.readyState)ve2();else v.addEventListener('loadedmetadata',ve2,{once:true});quieto=false;ic();ve=true;rev();});});
+    if('IntersectionObserver' in w){
+      new IntersectionObserver(function(es){ve=es[es.length-1].isIntersecting;rev();},{threshold:.35}).observe(c);
+      if(!reducido){var cerca=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){cerca.disconnect();pon();v.preload='auto';}},{rootMargin:'120% 0px'});cerca.observe(c);}
+    }
+    ic();relojes.push(rev);
+  })();
 
   /* un botón elegido de varios */
   function elige(bs,fn){bs.forEach(function(b){b.addEventListener('click',function(){marca(bs,b);if(fn)fn(b);});});}
@@ -463,6 +509,7 @@ section{position:relative;overflow:hidden}
     var recoge=function(){h.classList.remove('entra','arranca');};
     Promise.all([d.fonts&&d.fonts.load?d.fonts.load('200 80px Hanken'):0,ip.decode?ip.decode().catch(function(){}):0]).then(arranca,arranca);setTimeout(arranca,700);
     var fin=0;[cab,ip].forEach(function(el){el.addEventListener('animationend',function(e){if(e.target===el&&++fin===2)recoge();});});setTimeout(recoge,5200);
+    w.addEventListener('scroll',function baja(){if(w.scrollY>30){w.removeEventListener('scroll',baja);recoge();}},{passive:true});
   }
   function todas(){setTimeout(function(){$$('img[loading="lazy"]').forEach(function(i){i.loading='eager';});},150);}
   if(d.readyState==='complete')todas();else w.addEventListener('load',todas,{once:true});
